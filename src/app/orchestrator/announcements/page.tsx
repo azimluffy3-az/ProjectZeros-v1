@@ -1,6 +1,9 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
+import { Paperclip } from 'lucide-react';
 
 export default function AnnouncementsPage() {
   return (
@@ -18,11 +21,18 @@ export default function AnnouncementsPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <form>
+          <form className="space-y-4">
             <Textarea
               placeholder="Type your announcement here..."
               className="min-h-[150px]"
             />
+             <div className="space-y-2">
+                <Label htmlFor="file" className="flex items-center gap-2 cursor-pointer">
+                    <Paperclip className="h-4 w-4" />
+                    Attach a file (optional)
+                </Label>
+                <Input id="file" type="file" />
+            </div>
           </form>
         </CardContent>
         <CardFooter className="flex justify-end">
