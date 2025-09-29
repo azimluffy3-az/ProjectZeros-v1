@@ -43,7 +43,7 @@ export default function ScoreSubmissionPage({ params }: { params: { id: string }
             </div>
             <div className="space-y-2">
               <Label className="text-muted-foreground">Deliverable</Label>
-              {submission.content && <Link href={submission.content} target="_blank" className="text-accent underline break-all">{submission.content}</Link>}
+              {submission.content && <a href={submission.content} target="_blank" rel="noopener noreferrer" className="text-accent underline break-all">{submission.content}</a>}
               {submission.fileUrl && <Button variant="outline" asChild><Link href={submission.fileUrl} download>Download File</Link></Button>}
             </div>
           </CardContent>
