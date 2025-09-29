@@ -1,9 +1,10 @@
 'use client';
 import { DashboardLayout } from '@/components/dashboard/dashboard-layout';
-import { LayoutDashboard, BrainCircuit, ListChecks } from 'lucide-react';
+import { LayoutDashboard, Users } from 'lucide-react';
 
 const navItems = [
   { href: '/orchestrator/dashboard', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/orchestrator/users', label: 'Users', icon: Users },
 ];
 
 export default function OrchestratorLayout({ children }: { children: React.ReactNode }) {
