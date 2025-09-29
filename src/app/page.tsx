@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle, Users, Briefcase, Award, Rocket } from 'lucide-react';
+import { CheckCircle, Users, Briefcase, Award, Rocket, FileText } from 'lucide-react';
 import { Logo } from '@/components/logo';
 
 function MainNav() {
@@ -31,7 +31,7 @@ function HeroSection() {
           Welcome to Zeros Journey
         </h1>
         <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl mt-6">
-          From Zero to Ready: Fast-tracking careers in tech.
+          A launchpad for ambitious tech talent. We provide the structure, you bring the drive.
         </p>
         <div className="mt-8 flex justify-center gap-4">
           <Button size="lg" className="bg-gradient-to-r from-accent to-purple-600 text-accent-foreground hover:opacity-90 transition-opacity" asChild>
@@ -100,10 +100,37 @@ function ProgramPlaybook() {
   );
 }
 
+function OnboardingSection() {
+  return (
+    <section id="onboarding" className="w-full py-12 md:py-24 lg:py-32">
+      <div className="container px-4 md:px-6">
+        <div className="flex flex-col items-center justify-center space-y-4 text-center">
+          <div className="space-y-2">
+            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Onboarding</div>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">Start Your Journey</h2>
+            <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+              Ready to take the first step? Complete the onboarding module to declare your intent and officially join the ZEROS program.
+            </p>
+          </div>
+          <div className="mt-8">
+            <Button size="lg" asChild>
+              <Link href="/onboarding">
+                <FileText className="mr-2 h-5 w-5" />
+                Start Onboarding
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+
 function RolesSection() {
     const roles = [
     {
-      icon: Users,
+      icon: Briefcase,
       name: "Program Orchestrator",
       description: "Oversees the entire program, creates tasks, makes announcements, and gains AI-driven insights into apprentice performance."
     },
@@ -163,6 +190,7 @@ export default function Home() {
       <main className="flex-1">
         <HeroSection />
         <ProgramPlaybook />
+        <OnboardingSection />
         <RolesSection />
       </main>
       <footer className="bg-primary text-primary-foreground py-6">
