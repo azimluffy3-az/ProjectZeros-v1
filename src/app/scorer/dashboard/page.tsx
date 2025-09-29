@@ -1,0 +1,78 @@
+import { submissions, tasks, users } from '@/lib/data';
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table"
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import Link from 'next/link';
+import { format } from 'date-fns';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+
+export default function ScorerDashboard() {
+  const scorer = users.find(u => u.role === 'Scorer');
+  if (!scorer) return <div>Scorer role not found.</div>;
+
+  const submissionsToScore = submissions.filter(s => s.status === 'Submitted' || s.scorerId === scorer.id);
+
+  const getApprentice = (id: string) => users.find(u => u.id === id);
+  const getTask = (id: string) => tasks.find(t => t.id === id);
+
+  return (
+    <div className="container mx-auto p-4 md:p-6">
+      <h1 className="text-3xl font-bold mb-2">Scoring Dashboard</h1>
+      <p className="text-muted-foreground mb-8">Submissions ready for your evaluation.</p>
+      
+      <div className="rounded-lg border">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Apprentice</TableHead>
+              <TableHead>Task</TableHead>
+              <TableHead>Submitted At</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead className="text-right">Action</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {submissionsToScore.map(sub => {
+              const apprentice = getApprentice(sub.apprenticeId);
+              const task = getTask(sub.taskId);
+              return (
+                <TableRow key={sub.id}>
+                  <TableCell>
+                    <div className="flex items-center gap-2">
+                      <Avatar className="h-8 w-8">
+                        <AvatarImage src={apprentice?.avatar} alt={apprentice?.name} />
+                        <AvatarFallback>{apprentice?.name.charAt(0)}</AvatarFallback>
+                      </Avatar>
+                      <span className="font-medium">{apprentice?.name}</span>
+                    </div>
+                  </TableCell>
+                  <TableCell>{task?.title}</TableCell>
+                  <TableCell>{format(new Date(sub.submittedAt), "PPP")}</TableCell>
+                  <TableCell>
+                    <Badge variant={sub.status === 'Scored' ? 'default' : 'secondary'}>
+                      {sub.status}
+                    </Badge>
+                  </TableCell>
+                  <TableCell className="text-right">
+                    <Button asChild variant="outline" size="sm">
+                      <Link href={`/scorer/submissions/${sub.id}`}>
+                        {sub.status === 'Scored' ? 'View Score' : 'Score'}
+                      </Link>
+                    </Button>
+                  </TableCell>
+                </TableRow>
+              );
+            })}
+          </TableBody>
+        </Table>
+      </div>
+    </div>
+  );
+}

@@ -1,0 +1,69 @@
+import type { User, Task, Submission } from '@/lib/types';
+
+export const users: User[] = [
+  { id: 'user-1', name: 'Alice', email: 'alice@example.com', avatar: 'https://picsum.photos/seed/1/100/100', role: 'Orchestrator' },
+  { id: 'user-2', name: 'Bob', email: 'bob@example.com', avatar: 'https://picsum.photos/seed/2/100/100', role: 'Operator' },
+  { id: 'user-3', name: 'Charlie', email: 'charlie@example.com', avatar: 'https://picsum.photos/seed/3/100/100', role: 'Scorer' },
+  { id: 'user-4', name: 'David', email: 'david@example.com', avatar: 'https://picsum.photos/seed/4/100/100', role: 'Apprentice' },
+  { id: 'user-5', name: 'Eve', email: 'eve@example.com', avatar: 'https://picsum.photos/seed/5/100/100', role: 'Apprentice' },
+];
+
+export const tasks: Task[] = [
+  {
+    id: 'task-1',
+    title: 'Market Research Analysis',
+    description: 'Conduct a thorough market research on the a new emerging technology. Prepare a presentation summarizing your findings. Focus on market size, key players, and potential opportunities.',
+    deadline: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'In Progress',
+  },
+  {
+    id: 'task-2',
+    title: 'Competitor SWOT Analysis',
+    description: 'Perform a SWOT analysis on our top 3 competitors. The deliverable should be a detailed report with actionable insights.',
+    deadline: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'Pending',
+  },
+  {
+    id: 'task-3',
+    title: 'Prototype UI/UX Design',
+    description: 'Design a high-fidelity prototype for the new mobile app feature. Submit the Figma link for review.',
+    linkUrl: 'https://figma.com',
+    deadline: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(),
+    status: 'Completed',
+  },
+];
+
+export const submissions: Submission[] = [
+  {
+    id: 'sub-1',
+    taskId: 'task-3',
+    apprenticeId: 'user-4',
+    submittedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    content: 'https://www.figma.com/file/project_id_1',
+    status: 'Scored',
+    scorerId: 'user-3',
+    score: {
+      depth: 8,
+      relevance: 9,
+      applicability: 7,
+      authenticity: 8,
+      packaging: 9,
+    },
+  },
+  {
+    id: 'sub-2',
+    taskId: 'task-3',
+    apprenticeId: 'user-5',
+    submittedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    content: 'https://www.figma.com/file/project_id_2',
+    status: 'Submitted',
+  },
+  {
+    id: 'sub-3',
+    taskId: 'task-1',
+    apprenticeId: 'user-4',
+    submittedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+    fileUrl: '/path/to/submission.pdf',
+    status: 'Submitted',
+  },
+];

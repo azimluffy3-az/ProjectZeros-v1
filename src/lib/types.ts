@@ -1,0 +1,39 @@
+export type Role = "Orchestrator" | "Operator" | "Scorer" | "Apprentice";
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  avatar: string;
+  role: Role;
+}
+
+export interface Task {
+  id: string;
+  title: string;
+  description: string;
+  fileUrl?: string;
+  linkUrl?: string;
+  deadline: string;
+  status: "Pending" | "In Progress" | "Completed";
+}
+
+export interface Score {
+  depth: number;
+  relevance: number;
+  applicability: number;
+  authenticity: number;
+  packaging: number;
+}
+
+export interface Submission {
+  id: string;
+  taskId: string;
+  apprenticeId: string;
+  submittedAt: string;
+  fileUrl?: string;
+  content?: string;
+  status: "Submitted" | "Scored";
+  score?: Score;
+  scorerId?: string;
+}
