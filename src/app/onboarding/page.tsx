@@ -1,17 +1,10 @@
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
+import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import Link from 'next/link';
 import { Logo } from '@/components/logo';
-
-const roles = [
-    { id: 'apprentice', label: 'Apprentice Zero', description: 'Embark on a journey of accelerated learning and skill development.' },
-    { id: 'scorer', label: 'Scorer', description: 'Evaluate apprentice submissions and provide crucial feedback.' },
-    { id: 'operator', label: 'Program Operator', description: 'Manage the operational aspects of the program.' },
-    { id: 'orchestrator', label: 'Program Orchestrator', description: 'Oversee the entire program and drive its success.' },
-];
 
 export default function OnboardingPage() {
   return (
@@ -23,25 +16,15 @@ export default function OnboardingPage() {
         </div>
       <Card className="w-full max-w-2xl">
         <CardHeader>
-          <CardTitle className="text-2xl">Welcome to the ZEROS Program!</CardTitle>
+          <CardTitle className="text-2xl">Welcome, Apprentice Zero!</CardTitle>
           <CardDescription>
-            Please confirm your intent to join and select your primary role. This is a voluntary program designed to fast-track your career in tech.
+            You are about to embark on a journey of accelerated learning and skill development. Please confirm your intent to join the program.
           </CardDescription>
         </CardHeader>
         <CardContent className="space-y-8">
             <div className="space-y-4">
-                <h3 className="font-semibold text-lg">Select Your Role</h3>
-                <RadioGroup defaultValue="apprentice" className="space-y-2">
-                    {roles.map(role => (
-                         <Label key={role.id} htmlFor={role.id} className="flex items-start space-x-4 rounded-md border p-4 hover:bg-accent/50 has-[[data-state=checked]]:border-primary transition-colors">
-                            <RadioGroupItem value={role.id} id={role.id} />
-                            <div className="grid gap-1.5">
-                                <div className="font-bold">{role.label}</div>
-                                <p className="text-sm text-muted-foreground">{role.description}</p>
-                            </div>
-                        </Label>
-                    ))}
-                </RadioGroup>
+                <Label htmlFor="name">Full Name</Label>
+                <Input id="name" placeholder="Enter your full name" />
             </div>
             <div className="space-y-4">
                 <h3 className="font-semibold text-lg">Confirmation</h3>
