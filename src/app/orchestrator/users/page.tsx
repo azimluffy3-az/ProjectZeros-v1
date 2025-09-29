@@ -1,4 +1,8 @@
-import { users } from '@/lib/data';
+'use client';
+
+import { useState } from 'react';
+import { users as initialUsers } from '@/lib/data';
+import type { User } from '@/lib/types';
 import {
   Table,
   TableBody,
@@ -6,18 +10,120 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@/components/ui/table"
+} from '@/components/ui/table';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from '@/components/ui/dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
+import { PlusCircle, Trash2 } from 'lucide-react';
+
+function AddApprenticeForm({ onAdd }: { onAdd: (user: User) => void }) {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [isOpen, setIsOpen] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const newId = `emp-${Math.floor(Math.random() * 1000)}`;
+    const newUser: User = {
+      id: newId,
+      name,
+      email,
+      role: 'Apprentice',
+      avatar: `https://picsum.photos/seed/${newId}/100/100`,
+    };
+    onAdd(newUser);
+    setName('');
+    setEmail('');
+    setIsOpen(false);
+  };
+
+  return (
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogTrigger asChild>
+        <Button>
+          <PlusCircle className="mr-2 h-4 w-4" />
+          Add Apprentice
+        </Button>
+      </DialogTrigger>
+      <DialogContent className="sm:max-w-[425px]">
+        <form onSubmit={handleSubmit}>
+          <DialogHeader>
+            <DialogTitle>Add New Apprentice</DialogTitle>
+            <DialogDescription>
+              Enter the details of the new apprentice.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="grid gap-4 py-4">
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="name" className="text-right">
+                Name
+              </Label>
+              <Input
+                id="name"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                className="col-span-3"
+                required
+              />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="email" className="text-right">
+                Email
+              </Label>
+              <Input
+                id="email"
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="col-span-3"
+                required
+              />
+            </div>
+          </div>
+          <DialogFooter>
+            <Button type="submit">Add Apprentice</Button>
+          </DialogFooter>
+        </form>
+      </DialogContent>
+    </Dialog>
+  );
+}
 
 export default function OrchestratorUsersPage() {
-  const apprentices = users.filter(user => user.role === 'Apprentice');
+  const [allUsers, setAllUsers] = useState<User[]>(initialUsers);
+
+  const handleAddApprentice = (newUser: User) => {
+    setAllUsers((prevUsers) => [...prevUsers, newUser]);
+  };
+
+  const handleRemoveApprentice = (userId: string) => {
+    setAllUsers((prevUsers) => prevUsers.filter((user) => user.id !== userId));
+  };
+  
+  const apprentices = allUsers.filter((user) => user.role === 'Apprentice');
 
   return (
     <div className="container mx-auto p-4 md:p-6">
-      <h1 className="text-3xl font-bold mb-2">Apprentices</h1>
-      <p className="text-muted-foreground mb-8">A list of all apprentices in the program.</p>
-      
+      <div className="flex items-center justify-between mb-8">
+        <div>
+            <h1 className="text-3xl font-bold mb-2">Apprentices</h1>
+            <p className="text-muted-foreground">
+            A list of all apprentices in the program.
+            </p>
+        </div>
+        <AddApprenticeForm onAdd={handleAddApprentice} />
+      </div>
+
       <div className="rounded-lg border">
         <Table>
           <TableHeader>
@@ -25,23 +131,33 @@ export default function OrchestratorUsersPage() {
               <TableHead>User</TableHead>
               <TableHead>Email</TableHead>
               <TableHead>Employee ID</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {apprentices.map(user => (
-                <TableRow key={user.id}>
-                  <TableCell>
-                    <div className="flex items-center gap-3">
-                      <Avatar className="h-9 w-9">
-                        <AvatarImage src={user.avatar} alt={user.name} />
-                        <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
-                      </Avatar>
-                      <div className="font-medium">{user.name}</div>
-                    </div>
-                  </TableCell>
-                  <TableCell>{user.email}</TableCell>
-                  <TableCell>{user.id}</TableCell>
-                </TableRow>
+            {apprentices.map((user) => (
+              <TableRow key={user.id}>
+                <TableCell>
+                  <div className="flex items-center gap-3">
+                    <Avatar className="h-9 w-9">
+                      <AvatarImage src={user.avatar} alt={user.name} />
+                      <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <div className="font-medium">{user.name}</div>
+                  </div>
+                </TableCell>
+                <TableCell>{user.email}</TableCell>
+                <TableCell>{user.id}</TableCell>
+                <TableCell className="text-right">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={() => handleRemoveApprentice(user.id)}
+                  >
+                    <Trash2 className="h-4 w-4 text-red-500" />
+                  </Button>
+                </TableCell>
+              </TableRow>
             ))}
           </TableBody>
         </Table>
