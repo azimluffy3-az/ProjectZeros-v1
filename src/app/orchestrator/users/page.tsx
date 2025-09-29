@@ -11,11 +11,12 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 
 export default function OrchestratorUsersPage() {
+  const apprentices = users.filter(user => user.role === 'Apprentice');
 
   return (
     <div className="container mx-auto p-4 md:p-6">
-      <h1 className="text-3xl font-bold mb-2">Users</h1>
-      <p className="text-muted-foreground mb-8">A list of all users in the system.</p>
+      <h1 className="text-3xl font-bold mb-2">Apprentices</h1>
+      <p className="text-muted-foreground mb-8">A list of all apprentices in the program.</p>
       
       <div className="rounded-lg border">
         <Table>
@@ -24,11 +25,10 @@ export default function OrchestratorUsersPage() {
               <TableHead>User</TableHead>
               <TableHead>Email</TableHead>
               <TableHead>User ID</TableHead>
-              <TableHead>Role</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
-            {users.map(user => (
+            {apprentices.map(user => (
                 <TableRow key={user.id}>
                   <TableCell>
                     <div className="flex items-center gap-3">
@@ -41,9 +41,6 @@ export default function OrchestratorUsersPage() {
                   </TableCell>
                   <TableCell>{user.email}</TableCell>
                   <TableCell>{user.id}</TableCell>
-                  <TableCell>
-                    <Badge variant="secondary">{user.role}</Badge>
-                  </TableCell>
                 </TableRow>
             ))}
           </TableBody>
