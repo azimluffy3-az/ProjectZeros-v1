@@ -11,7 +11,6 @@ import {
   SidebarMenuButton,
   SidebarFooter,
   SidebarInset,
-  SidebarTrigger,
 } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { LogOut } from 'lucide-react';
@@ -37,7 +36,6 @@ export function DashboardLayout({ children, navItems, userRole }: DashboardLayou
         <SidebarHeader>
            <div className="flex items-center justify-between">
             <Logo />
-            <SidebarTrigger />
           </div>
         </SidebarHeader>
         <SidebarContent>
