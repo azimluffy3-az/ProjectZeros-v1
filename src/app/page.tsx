@@ -35,7 +35,7 @@ function HeroSection() {
         </p>
         <div className="mt-8 flex justify-center gap-4">
           <Button size="lg" className="bg-gradient-to-r from-accent to-purple-600 text-accent-foreground hover:opacity-90 transition-opacity" asChild>
-            <Link href="/login">Begin Your Journey</Link>
+            <Link href="#playbook">Begin Your Journey</Link>
           </Button>
         </div>
       </div>
