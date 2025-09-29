@@ -4,7 +4,6 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { format } from 'date-fns';
-import Link from 'next/link';
 
 const scoringMetrics = [
     { id: 'depth', label: 'Depth Score' },
@@ -41,10 +40,10 @@ export default function ScoreSubmissionPage({ params }: { params: { id: string }
               <Label className="text-muted-foreground">Submitted At</Label>
               <p>{format(new Date(submission.submittedAt), "PPPp")}</p>
             </div>
-            <div className="space-y-2">
+            <div className="space-y-2 flex flex-col items-start">
               <Label className="text-muted-foreground">Deliverable</Label>
               {submission.content && <a href={submission.content} target="_blank" rel="noopener noreferrer" className="text-accent underline break-all">{submission.content}</a>}
-              {submission.fileUrl && <Button variant="outline" asChild><Link href={submission.fileUrl} download>Download File</Link></Button>}
+              {submission.fileUrl && <Button variant="outline" asChild><a href={submission.fileUrl} target="_blank" rel="noopener noreferrer" download>Download File</a></Button>}
             </div>
           </CardContent>
         </Card>
