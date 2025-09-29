@@ -24,7 +24,7 @@ export default function OrchestratorUsersPage() {
             <TableRow>
               <TableHead>User</TableHead>
               <TableHead>Email</TableHead>
-              <TableHead>User ID</TableHead>
+              <TableHead>Employee ID</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
