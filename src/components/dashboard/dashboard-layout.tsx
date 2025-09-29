@@ -4,19 +4,15 @@ import { usePathname } from 'next/navigation';
 import {
   SidebarProvider,
   Sidebar,
-  SidebarHeader,
   SidebarContent,
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
   SidebarInset,
-  SidebarTrigger,
 } from '@/components/ui/sidebar';
-import { Button } from '@/components/ui/button';
 import { LogOut } from 'lucide-react';
 import { Header } from '@/components/dashboard/header';
-import { Logo } from '../logo';
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -34,12 +30,6 @@ export function DashboardLayout({ children, navItems, userRole }: DashboardLayou
   return (
     <SidebarProvider>
       <Sidebar>
-        <SidebarHeader>
-           <div className="flex items-center justify-between">
-            <Logo />
-            
-          </div>
-        </SidebarHeader>
         <SidebarContent>
           <SidebarMenu>
             {navItems.map((item) => (
