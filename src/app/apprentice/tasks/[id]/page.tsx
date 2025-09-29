@@ -33,7 +33,7 @@ export default function TaskSubmissionPage({ params }: { params: { id: string } 
                 <AlertTitle>Submission Complete!</AlertTitle>
                 <AlertDescription>
                   You submitted this task on {format(new Date(submission.submittedAt), "PPPp")}.
-                  {submission.content && <p className="mt-2">Link: <a href={submission.content} className="underline">{submission.content}</a></p>}
+                  {submission.content && <p className="mt-2">Link: <a href={submission.content} target="_blank" rel="noopener noreferrer" className="underline">{submission.content}</a></p>}
                   {submission.fileUrl && <p className="mt-2">File: {submission.fileUrl}</p>}
                 </AlertDescription>
             </Alert>
