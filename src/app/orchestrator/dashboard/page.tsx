@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/table"
 import { Badge } from '@/components/ui/badge';
 import { format } from 'date-fns';
-import { PlusCircle, MoreHorizontal } from 'lucide-react';
+import { MoreHorizontal } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -19,7 +19,6 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { CreateTaskForm } from '@/components/dashboard/create-task-form';
-import { AIAnalysisClient } from '@/components/dashboard/ai-analysis-client';
 
 function TasksTab() {
   return (
@@ -109,19 +108,15 @@ export default function OrchestratorDashboard() {
       <p className="text-muted-foreground mb-8">Oversee, manage, and analyze the ZEROS program from here.</p>
 
       <Tabs defaultValue="tasks">
-        <TabsList className="grid w-full grid-cols-3">
+        <TabsList className="grid w-full grid-cols-2">
           <TabsTrigger value="tasks">Tasks</TabsTrigger>
           <TabsTrigger value="submissions">Submissions</TabsTrigger>
-          <TabsTrigger value="ai-analysis">AI Analysis</TabsTrigger>
         </TabsList>
         <TabsContent value="tasks" className="mt-6">
           <TasksTab />
         </TabsContent>
         <TabsContent value="submissions" className="mt-6">
           <SubmissionsTab />
-        </TabsContent>
-        <TabsContent value="ai-analysis" className="mt-6">
-          <AIAnalysisClient />
         </TabsContent>
       </Tabs>
     </div>
