@@ -30,8 +30,8 @@ export function DashboardLayout({ children, navItems, userRole }: DashboardLayou
   return (
     <SidebarProvider>
       <Sidebar>
-        <SidebarContent>
-          <SidebarMenu>
+        <SidebarContent className="flex flex-col">
+          <SidebarMenu className="flex-1">
             {navItems.map((item) => (
               <SidebarMenuItem key={item.href}>
                 <Link href={item.href}>
@@ -43,19 +43,17 @@ export function DashboardLayout({ children, navItems, userRole }: DashboardLayou
               </SidebarMenuItem>
             ))}
           </SidebarMenu>
+          <SidebarMenu>
+              <SidebarMenuItem>
+                  <Link href="/login">
+                      <SidebarMenuButton>
+                          <LogOut />
+                          Logout
+                      </SidebarMenuButton>
+                  </Link>
+              </SidebarMenuItem>
+          </SidebarMenu>
         </SidebarContent>
-        <SidebarFooter>
-            <SidebarMenu>
-                <SidebarMenuItem>
-                    <Link href="/login">
-                        <SidebarMenuButton>
-                            <LogOut />
-                            Logout
-                        </SidebarMenuButton>
-                    </Link>
-                </SidebarMenuItem>
-            </SidebarMenu>
-        </SidebarFooter>
       </Sidebar>
       <SidebarInset>
         <div className="flex h-full flex-col">
