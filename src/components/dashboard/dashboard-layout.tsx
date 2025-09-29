@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/sidebar';
 import { LogOut } from 'lucide-react';
 import { Header } from '@/components/dashboard/header';
+import { Logo } from '../logo';
 
 interface DashboardLayoutProps {
   children: React.ReactNode;
@@ -31,18 +32,20 @@ export function DashboardLayout({ children, navItems, userRole }: DashboardLayou
     <SidebarProvider>
       <Sidebar>
         <SidebarContent className="flex flex-col">
-          <SidebarMenu className="flex-1">
-            {navItems.map((item) => (
-              <SidebarMenuItem key={item.href}>
-                <Link href={item.href}>
-                  <SidebarMenuButton isActive={pathname === item.href} tooltip={item.label}>
-                    <item.icon />
-                    {item.label}
-                  </SidebarMenuButton>
-                </Link>
-              </SidebarMenuItem>
-            ))}
-          </SidebarMenu>
+          <div className="flex-1">
+            <SidebarMenu>
+              {navItems.map((item) => (
+                <SidebarMenuItem key={item.href}>
+                  <Link href={item.href}>
+                    <SidebarMenuButton isActive={pathname === item.href} tooltip={item.label}>
+                      <item.icon />
+                      {item.label}
+                    </SidebarMenuButton>
+                  </Link>
+                </SidebarMenuItem>
+              ))}
+            </SidebarMenu>
+          </div>
           <SidebarMenu>
               <SidebarMenuItem>
                   <Link href="/login">
