@@ -31,7 +31,7 @@ function HeroSection() {
           Welcome to Zeros Journey
         </h1>
         <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl mt-6">
-          A transformative platform designed to structure and automate the entire ZEROS apprenticeship program.
+          From Zero to Ready: Fast-tracking careers in tech.
         </p>
         <div className="mt-8 flex justify-center gap-4">
           <Button size="lg" className="bg-gradient-to-r from-accent to-purple-600 text-accent-foreground hover:opacity-90 transition-opacity" asChild>
