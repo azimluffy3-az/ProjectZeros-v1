@@ -130,7 +130,6 @@ export default function OrchestratorUsersPage() {
             <TableRow>
               <TableHead>User</TableHead>
               <TableHead>Email</TableHead>
-              <TableHead>Employee ID</TableHead>
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
           </TableHeader>
@@ -147,7 +146,6 @@ export default function OrchestratorUsersPage() {
                   </div>
                 </TableCell>
                 <TableCell>{user.email}</TableCell>
-                <TableCell>{user.id}</TableCell>
                 <TableCell className="text-right">
                   <Button
                     variant="ghost"
