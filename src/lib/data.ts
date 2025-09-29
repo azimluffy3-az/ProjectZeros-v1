@@ -1,7 +1,7 @@
 import type { User, Task, Submission } from '@/lib/types';
 
 export const users: User[] = [
-  { id: 'user-1', name: 'Alice', email: 'admin@gmail.com', avatar: 'https://picsum.photos/seed/1/100/100', role: 'Orchestrator' },
+  { id: 'user-1', name: 'Prafulla', email: 'admin@gmail.com', avatar: 'https://picsum.photos/seed/1/100/100', role: 'Orchestrator' },
   { id: 'user-2', name: 'Bob', email: 'operator@gmail.com', avatar: 'https://picsum.photos/seed/2/100/100', role: 'Operator' },
   { id: 'user-3', name: 'Charlie', email: 'scorer@gmail.com', avatar: 'https://picsum.photos/seed/3/100/100', role: 'Scorer' },
   { id: 'user-4', name: 'David', email: 'apprentice1@gmail.com', avatar: 'https://picsum.photos/seed/4/100/100', role: 'Apprentice' },
