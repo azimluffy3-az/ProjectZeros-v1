@@ -17,7 +17,10 @@ export default function ScorerDashboard() {
   const scorer = users.find(u => u.role === 'Scorer');
   if (!scorer) return <div>Scorer role not found.</div>;
 
-  const submissionsToScore = submissions.filter(s => s.status === 'Submitted' || s.scorerId === scorer.id || s.status === 'Scoring in Progress');
+  const submissionsToScore = submissions.filter(s => 
+    s.status === 'Submitted' || 
+    (s.status === 'Scoring in Progress' && s.scores && !s.scores.find(score => score.scorerId === scorer.id))
+  );
 
   const getApprentice = (id: string) => users.find(u => u.id === id);
   const getTask = (id: string) => tasks.find(t => t.id === id);

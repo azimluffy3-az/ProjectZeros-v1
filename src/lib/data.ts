@@ -32,18 +32,18 @@ export const users: User[] = [
 ];
 
 export const tasks: Task[] = [
-    {
+  {
     id: 'task-1',
     title: 'Market Research Analysis',
     description: 'Conduct a thorough market research on the a new emerging technology. Prepare a presentation summarizing your findings. Focus on market size, key players, and potential opportunities.',
-    deadline: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+    deadline: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(), // In Progress
     status: 'In Progress',
   },
   {
     id: 'task-2',
     title: 'Competitor SWOT Analysis',
     description: 'Perform a SWOT analysis on our top 3 competitors. The deliverable should be a detailed report with actionable insights.',
-    deadline: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+    deadline: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(), // Pending
     status: 'Pending',
   },
   {
@@ -51,21 +51,21 @@ export const tasks: Task[] = [
     title: 'Prototype UI/UX Design',
     description: 'Design a high-fidelity prototype for the new mobile app feature. Submit the Figma link for review.',
     linkUrl: 'https://figma.com',
-    deadline: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+    deadline: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(), // Completed
     status: 'Completed',
   },
     {
     id: 'task-4',
     title: 'Backend API Development',
     description: 'Develop the initial backend API for user authentication. The deliverable should be a link to the public GitHub repository.',
-    deadline: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+    deadline: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(), // For 'Submitted'
     status: 'Completed',
   },
   {
     id: 'task-5',
     title: 'Database Schema Design',
     description: 'Design the database schema for the project. Submit an ERD diagram.',
-    deadline: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(),
+    deadline: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(), // For 'Scoring in Progress'
     status: 'Completed',
   }
 ];
@@ -73,12 +73,8 @@ export const tasks: Task[] = [
 const apprentices = users.filter(u => u.role === 'Apprentice');
 export const submissions: Submission[] = [];
 
-// Create submissions for each apprentice
 apprentices.forEach((apprentice, index) => {
-    // Task for "In Progress" status - NO submission
-    // Task for "Pending" status (deadline over, not submitted) - NO submission record
-
-    // Task for "Completed" status (submitted, fully scored)
+    // Task 3: "Scored" status (submitted, fully scored by 3 scorers)
     submissions.push({
         id: `sub-${apprentice.id}-task-3`,
         taskId: 'task-3',
@@ -93,22 +89,22 @@ apprentices.forEach((apprentice, index) => {
         ],
     });
 
-    // Task for "Scoring in Progress" status (1 scorer)
+    // Task 4: "Submitted" status (no scores yet)
      submissions.push({
         id: `sub-${apprentice.id}-task-4`,
         taskId: 'task-4',
         apprenticeId: apprentice.id,
         submittedAt: new Date(Date.now() - (6 + index) * 24 * 60 * 60 * 1000).toISOString(),
         content: `https://github.com/repo/backend-api/${apprentice.id}`,
-        status: 'Scoring in Progress',
-        scores: [
-            { scorerId: 'user-3', score: { depth: 8, relevance: 7, applicability: 9, authenticity: 6, packaging: 8 } },
+        status: 'Submitted', // New status
+        scores: [ // Empty scores
+            { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
             { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
             { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
         ]
     });
     
-    // Task for "Scoring in Progress" status (2 scorers)
+    // Task 5: "Scoring in Progress" status (1 or 2 scorers)
      submissions.push({
         id: `sub-${apprentice.id}-task-5`,
         taskId: 'task-5',
@@ -118,7 +114,8 @@ apprentices.forEach((apprentice, index) => {
         status: 'Scoring in Progress',
         scores: [
             { scorerId: 'user-4', score: { depth: 7, relevance: 9, applicability: 8, authenticity: 8, packaging: 7 } },
-            { scorerId: 'user-5', score: { depth: 9, relevance: 8, applicability: 7, authenticity: 9, packaging: 8 } },
+            // Only one score for this one to show "Scoring in Progress"
+            { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
             { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
         ]
     });
@@ -177,4 +174,3 @@ export const messages: Message[] = [
         createdAt: new Date(Date.now() - 30 * 60 * 1000).toISOString(),
     },
 ];
-
