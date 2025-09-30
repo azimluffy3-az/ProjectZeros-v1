@@ -24,13 +24,13 @@ export default function OnboardingPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4 gap-8">
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-background p-4">
        <div className="absolute top-8 left-8">
           <Link href="/">
             <Logo />
           </Link>
       </div>
-      <Card className="w-full max-w-2xl">
+      <Card className="w-full max-w-2xl mt-24">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">Welcome, Apprentice Zero!</CardTitle>
           <CardDescription>
