@@ -49,6 +49,7 @@ export interface Announcement {
 export interface Message {
     id: string;
     senderId: string;
+    recipientId?: string; // For direct messages
     content: string;
     createdAt: string;
 }

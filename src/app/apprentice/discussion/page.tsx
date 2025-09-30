@@ -30,11 +30,12 @@ export default function ApprenticeDiscussionPage() {
 
     const handleSendMessage = (e: React.FormEvent) => {
         e.preventDefault();
-        if (!newMessage.trim() || !currentUser) return;
+        if (!newMessage.trim() || !currentUser || !orchestrator) return;
 
         const message: Message = {
             id: `msg-${Date.now()}`,
             senderId: currentUser.id,
+            recipientId: orchestrator.id,
             content: newMessage,
             createdAt: new Date().toISOString(),
         };
@@ -44,6 +45,15 @@ export default function ApprenticeDiscussionPage() {
     };
 
     const getUser = (userId: string) => users.find(u => u.id === userId);
+
+    const filteredMessages = messages.filter(msg => {
+        const isFromOrchestrator = msg.senderId === orchestrator?.id && msg.recipientId === currentUser?.id;
+        const isToOrchestrator = msg.senderId === currentUser?.id && msg.recipientId === orchestrator?.id;
+        // Also include older messages without recipientId that were from/to the current user or orchestrator
+        const isLegacyMessage = !msg.recipientId && (msg.senderId === currentUser?.id || msg.senderId === orchestrator?.id);
+
+        return isFromOrchestrator || isToOrchestrator || isLegacyMessage;
+    });
 
     return (
         <div className="container mx-auto p-4 md:p-6">
@@ -56,7 +66,7 @@ export default function ApprenticeDiscussionPage() {
                 <CardContent className="p-0">
                     <div className="flex flex-col h-[70vh]">
                         <div className="flex-1 overflow-y-auto p-6 space-y-6">
-                            {messages.map((message) => {
+                            {filteredMessages.map((message) => {
                                 const sender = getUser(message.senderId);
                                 const isCurrentUser = sender?.id === currentUser?.id;
                                 return (
