@@ -37,3 +37,11 @@ export interface Submission {
   score?: Score;
   scorerId?: string;
 }
+
+export interface Announcement {
+  id: string;
+  authorId: string;
+  content: string;
+  createdAt: string;
+  attachmentUrl?: string;
+}

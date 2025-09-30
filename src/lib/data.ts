@@ -1,4 +1,4 @@
-import type { User, Task, Submission } from '@/lib/types';
+import type { User, Task, Submission, Announcement } from '@/lib/types';
 
 export const users: User[] = [
   { id: 'user-1', name: 'Prafulla', email: 'admin@gmail.com', avatar: 'https://picsum.photos/seed/1/100/100', role: 'Orchestrator' },
@@ -84,4 +84,26 @@ export const submissions: Submission[] = [
     fileUrl: '/path/to/submission.pdf',
     status: 'Submitted',
   },
+];
+
+export const announcements: Announcement[] = [
+  {
+    id: 'ann-1',
+    authorId: 'user-1',
+    content: 'Reminder: The deadline for the "Market Research Analysis" task is this Friday. Please make sure to submit your work on time.',
+    createdAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+  },
+  {
+    id: 'ann-2',
+    authorId: 'user-1',
+    content: 'A new task "Competitor SWOT Analysis" has been assigned. Please check your dashboards for details. The attached document contains useful resources.',
+    createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
+    attachmentUrl: '/path/to/swot-resources.pdf',
+  },
+    {
+    id: 'ann-3',
+    authorId: 'user-1',
+    content: 'Welcome to the ZEROS program! We are excited to have you on board. Your first task will be assigned shortly.',
+    createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+  }
 ];
