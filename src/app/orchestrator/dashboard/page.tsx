@@ -34,7 +34,6 @@ function TasksTab() {
           <TableHeader>
             <TableRow>
               <TableHead>Title</TableHead>
-              <TableHead>Status</TableHead>
               <TableHead>Deadline</TableHead>
               <TableHead className="text-right">Actions</TableHead>
             </TableRow>
@@ -43,7 +42,6 @@ function TasksTab() {
             {tasks.map(task => (
               <TableRow key={task.id}>
                 <TableCell className="font-medium">{task.title}</TableCell>
-                <TableCell><Badge variant="secondary">{task.status}</Badge></TableCell>
                 <TableCell>{format(new Date(task.deadline), 'PPP')}</TableCell>
                 <TableCell className="text-right">
                   <DropdownMenu>
