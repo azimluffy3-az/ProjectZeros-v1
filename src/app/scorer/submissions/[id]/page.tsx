@@ -8,10 +8,11 @@ import { Label } from '@/components/ui/label';
 import { Slider } from '@/components/ui/slider';
 import { format } from 'date-fns';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { useState } from 'react';
-import type { Score } from '@/lib/types';
+import { useState, useEffect } from 'react';
+import type { Score, ScoreRecord, User } from '@/lib/types';
 import { useParams, useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
 
 const scoringMetrics = [
     { id: 'depth', label: 'Depth Score' },
@@ -21,11 +22,18 @@ const scoringMetrics = [
     { id: 'packaging', label: 'Packaging' },
 ];
 
-function ScoreTab({ score, isScored, index }: { score: Score | undefined, isScored: boolean, index: number }) {
-    const [currentScores, setCurrentScores] = useState(score || { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 });
+function ScoreTab({
+    score,
+    isScored,
+    onScoreChange,
+  }: {
+    score: Score;
+    isScored: boolean;
+    onScoreChange: (metricId: string, value: number) => void;
+  }) {
 
     const handleSliderChange = (metricId: string, value: number[]) => {
-        setCurrentScores(prev => ({...prev!, [metricId]: value[0]}));
+        onScoreChange(metricId, value[0]);
     };
     
     return (
@@ -33,12 +41,12 @@ function ScoreTab({ score, isScored, index }: { score: Score | undefined, isScor
             {scoringMetrics.map(metric => (
               <div key={metric.id} className="space-y-2">
                 <div className="flex justify-between items-center">
-                    <Label htmlFor={`${metric.id}-${index}`}>{metric.label}</Label>
-                    <span className="text-lg font-bold w-12 text-center">{currentScores[metric.id as keyof Score]}</span>
+                    <Label htmlFor={`${metric.id}`}>{metric.label}</Label>
+                    <span className="text-lg font-bold w-12 text-center">{score[metric.id as keyof Score]}</span>
                 </div>
                 <Slider
-                  id={`${metric.id}-${index}`}
-                  defaultValue={[currentScores[metric.id as keyof Score]]}
+                  id={`${metric.id}`}
+                  value={[score[metric.id as keyof Score]]}
                   onValueChange={(value) => handleSliderChange(metric.id, value)}
                   max={10}
                   step={1}
@@ -53,8 +61,30 @@ function ScoreTab({ score, isScored, index }: { score: Score | undefined, isScor
 export default function ScoreSubmissionPage() {
     const params = useParams();
     const router = useRouter();
+    const { toast } = useToast();
     const id = params.id as string;
     const submission = submissions.find(s => s.id === id);
+
+    const [currentUser, setCurrentUser] = useState<User | null>(null);
+
+    useEffect(() => {
+        if (typeof window !== 'undefined') {
+            const userEmail = localStorage.getItem('userEmail');
+            if (userEmail) {
+                const user = users.find(u => u.email === userEmail);
+                setCurrentUser(user || null);
+            }
+        }
+    }, []);
+
+    const initialScores = submission?.scores || [
+        { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
+        { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
+        { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
+    ];
+    
+    const [scores, setScores] = useState<ScoreRecord[]>(initialScores);
+    const [activeTab, setActiveTab] = useState('score1');
 
     if (!submission) return <div>Submission not found</div>;
 
@@ -62,9 +92,49 @@ export default function ScoreSubmissionPage() {
     const apprentice = users.find(u => u.id === submission.apprenticeId);
     
     const isScored = submission.status === 'Scored';
-    
-    const scores = submission.scores || [];
 
+    const handleScoreChange = (tabIndex: number, metricId: string, value: number) => {
+        const newScores = [...scores];
+        newScores[tabIndex] = {
+            ...newScores[tabIndex],
+            score: {
+                ...newScores[tabIndex].score,
+                [metricId]: value,
+            }
+        };
+        setScores(newScores);
+    };
+
+    const handleSaveScores = () => {
+        if (!currentUser) {
+            toast({ title: 'Error', description: 'Could not identify scorer.', variant: 'destructive' });
+            return;
+        }
+        
+        // This is a mock implementation. In a real app, you would send this to a server.
+        console.log('Saving scores:', scores);
+
+        const tabIndex = parseInt(activeTab.replace('score', '')) - 1;
+        
+        const updatedScores = [...scores];
+        updatedScores[tabIndex].scorerId = currentUser.id;
+
+        // Find the submission in the mock data and update it
+        const submissionIndex = submissions.findIndex(s => s.id === id);
+        if (submissionIndex !== -1) {
+            submissions[submissionIndex].scores = updatedScores;
+            // For simplicity, let's mark it as 'Scored' if at least one score is saved.
+            submissions[submissionIndex].status = 'Scored';
+        }
+
+        toast({
+            title: 'Scores Saved!',
+            description: `The scores for ${apprentice?.name}'s submission have been saved successfully.`,
+        });
+
+        router.push('/scorer/dashboard');
+    };
+    
   return (
     <div className="container mx-auto p-4 md:p-6">
         <div className="flex items-center gap-4 mb-6">
@@ -108,25 +178,37 @@ export default function ScoreSubmissionPage() {
                     <CardDescription>Use the sliders to score the submission based on the defined metrics (0-10).</CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <Tabs defaultValue="score1" className="w-full">
+                    <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                     <TabsList className="grid w-full grid-cols-3">
                         <TabsTrigger value="score1">Score 1</TabsTrigger>
                         <TabsTrigger value="score2">Score 2</TabsTrigger>
                         <TabsTrigger value="score3">Score 3</TabsTrigger>
                     </TabsList>
                     <TabsContent value="score1" className="mt-6">
-                        <ScoreTab score={scores[0]?.score} isScored={isScored} index={1} />
+                        <ScoreTab
+                            score={scores[0].score}
+                            isScored={isScored || !!scores[0].scorerId}
+                            onScoreChange={(metric, value) => handleScoreChange(0, metric, value)}
+                         />
                     </TabsContent>
                     <TabsContent value="score2" className="mt-6">
-                        <ScoreTab score={scores[1]?.score} isScored={isScored} index={2} />
+                         <ScoreTab
+                            score={scores[1].score}
+                            isScored={isScored || !!scores[1].scorerId}
+                            onScoreChange={(metric, value) => handleScoreChange(1, metric, value)}
+                         />
                     </TabsContent>
                     <TabsContent value="score3" className="mt-6">
-                        <ScoreTab score={scores[2]?.score} isScored={isScored} index={3} />
+                        <ScoreTab
+                            score={scores[2].score}
+                            isScored={isScored || !!scores[2].scorerId}
+                            onScoreChange={(metric, value) => handleScoreChange(2, metric, value)}
+                        />
                     </TabsContent>
                     </Tabs>
                 </CardContent>
                 <CardFooter>
-                    {submission.status !== 'Scored' && <Button className="w-full">Save Scores</Button>}
+                    {!isScored && <Button className="w-full" onClick={handleSaveScores}>Save Scores</Button>}
                 </CardFooter>
                 </Card>
             </div>
