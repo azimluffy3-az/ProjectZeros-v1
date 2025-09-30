@@ -39,7 +39,7 @@ export interface Submission {
   submittedAt: string;
   fileUrl?: string;
   content?: string;
-  status: "Submitted" | "Scored";
+  status: "Submitted" | "Scoring in Progress" | "Scored";
   scores?: ScoreRecord[];
   scorerId?: string; // Keep for now for compatibility, can be removed later
 }

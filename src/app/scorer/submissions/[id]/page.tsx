@@ -1,5 +1,3 @@
-
-
 'use client';
 
 import { submissions, tasks, users } from '@/lib/data';
@@ -97,7 +95,7 @@ export default function ScoreSubmissionPage() {
     const task = tasks.find(t => t.id === submission.taskId);
     const apprentice = users.find(u => u.id === submission.apprenticeId);
     
-    const isScored = submission.status === 'Scored';
+    const hasBeenFullyScored = submission.status === 'Scored';
 
     const handleScoreChange = (tabIndex: number, metricId: string, value: number) => {
         const newScores = [...scores];
@@ -117,25 +115,28 @@ export default function ScoreSubmissionPage() {
             return;
         }
         
-        // This is a mock implementation. In a real app, you would send this to a server.
         console.log('Saving scores:', scores);
 
         const tabIndex = parseInt(activeTab.replace('score', '')) - 1;
         
         const updatedScores = [...scores];
         updatedScores[tabIndex].scorerId = currentUser.id;
-
-        // Find the submission in the mock data and update it
+        
         const submissionIndex = submissions.findIndex(s => s.id === id);
         if (submissionIndex !== -1) {
             submissions[submissionIndex].scores = updatedScores;
-            // For simplicity, let's mark it as 'Scored' if at least one score is saved.
-            submissions[submissionIndex].status = 'Scored';
+            
+            const filledScores = updatedScores.filter(s => s.scorerId).length;
+            if (filledScores === 3) {
+                 submissions[submissionIndex].status = 'Scored';
+            } else if (filledScores > 0) {
+                submissions[submissionIndex].status = 'Scoring in Progress';
+            }
         }
 
         toast({
             title: 'Scores Saved!',
-            description: `The scores for ${apprentice?.name}'s submission have been saved successfully.`,
+            description: `Your scores for ${apprentice?.name}'s submission have been saved successfully.`,
         });
 
         router.push('/scorer/dashboard');
@@ -193,28 +194,28 @@ export default function ScoreSubmissionPage() {
                     <TabsContent value="score1" className="mt-6">
                         <ScoreTab
                             score={scores[0].score}
-                            isScored={isScored || !!scores[0].scorerId}
+                            isScored={hasBeenFullyScored || !!scores[0].scorerId}
                             onScoreChange={(metric, value) => handleScoreChange(0, metric, value)}
                          />
                     </TabsContent>
                     <TabsContent value="score2" className="mt-6">
                          <ScoreTab
                             score={scores[1].score}
-                            isScored={isScored || !!scores[1].scorerId}
+                            isScored={hasBeenFullyScored || !!scores[1].scorerId}
                             onScoreChange={(metric, value) => handleScoreChange(1, metric, value)}
                          />
                     </TabsContent>
                     <TabsContent value="score3" className="mt-6">
                         <ScoreTab
                             score={scores[2].score}
-                            isScored={isScored || !!scores[2].scorerId}
+                            isScored={hasBeenFullyScored || !!scores[2].scorerId}
                             onScoreChange={(metric, value) => handleScoreChange(2, metric, value)}
                         />
                     </TabsContent>
                     </Tabs>
                 </CardContent>
                 <CardFooter>
-                    {!isScored && <Button className="w-full" onClick={handleSaveScores}>Save Scores</Button>}
+                    {!hasBeenFullyScored && <Button className="w-full" onClick={handleSaveScores}>Save Scores</Button>}
                 </CardFooter>
                 </Card>
             </div>
@@ -222,4 +223,3 @@ export default function ScoreSubmissionPage() {
     </div>
   );
 }
-

@@ -17,7 +17,7 @@ export default function ScorerDashboard() {
   const scorer = users.find(u => u.role === 'Scorer');
   if (!scorer) return <div>Scorer role not found.</div>;
 
-  const submissionsToScore = submissions.filter(s => s.status === 'Submitted' || s.scorerId === scorer.id);
+  const submissionsToScore = submissions.filter(s => s.status === 'Submitted' || s.scorerId === scorer.id || s.status === 'Scoring in Progress');
 
   const getApprentice = (id: string) => users.find(u => u.id === id);
   const getTask = (id: string) => tasks.find(t => t.id === id);
@@ -42,6 +42,7 @@ export default function ScorerDashboard() {
             {submissionsToScore.map(sub => {
               const apprentice = getApprentice(sub.apprenticeId);
               const task = getTask(sub.taskId);
+              const isFullyScored = sub.status === 'Scored';
               return (
                 <TableRow key={sub.id}>
                   <TableCell>
@@ -56,14 +57,14 @@ export default function ScorerDashboard() {
                   <TableCell>{task?.title}</TableCell>
                   <TableCell>{format(new Date(sub.submittedAt), "PPP")}</TableCell>
                   <TableCell>
-                    <Badge variant={sub.status === 'Scored' ? 'default' : 'secondary'}>
+                    <Badge variant={isFullyScored ? 'default' : 'secondary'}>
                       {sub.status}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right">
                     <Button asChild variant="outline" size="sm">
                       <Link href={`/scorer/submissions/${sub.id}`}>
-                        {sub.status === 'Scored' ? 'View Score' : 'Score'}
+                        {isFullyScored ? 'View Score' : 'Score'}
                       </Link>
                     </Button>
                   </TableCell>

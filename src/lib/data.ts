@@ -60,7 +60,7 @@ export const submissions: Submission[] = [];
 
 // Create submissions so each apprentice has one of each status
 apprentices.forEach((apprentice, index) => {
-    // Completed Task
+    // Task 3: Completed -> Scored
     submissions.push({
         id: `sub-${apprentice.id}-task-3`,
         taskId: 'task-3',
@@ -68,35 +68,33 @@ apprentices.forEach((apprentice, index) => {
         submittedAt: new Date(Date.now() - (10 + index) * 24 * 60 * 60 * 1000).toISOString(),
         content: `https://www.figma.com/file/project_id_${apprentice.id}`,
         status: 'Scored',
-        scorerId: 'user-3',
-        scores: [{
-            scorerId: 'user-3',
-            score: {
-                depth: 7 + (index % 4),
-                relevance: 8 + (index % 3),
-                applicability: 7,
-                authenticity: 8,
-                packaging: 9,
-            }
-        }],
+        scorerId: 'user-3', // Legacy
+        scores: [
+            { scorerId: 'user-3', score: { depth: 7 + (index % 3), relevance: 8, applicability: 7, authenticity: 8, packaging: 9 } },
+            { scorerId: 'user-4', score: { depth: 8, relevance: 7 + (index % 4), applicability: 8, authenticity: 7, packaging: 8 } },
+            { scorerId: 'user-5', score: { depth: 9, relevance: 9, applicability: 6 + (index % 5), authenticity: 9, packaging: 7 } },
+        ],
     });
 
-    // In-progress task - no submission yet for task-1
-    
-    // Pending task - no submission yet for task-2
+    // Task 2: Pending -> Submitted (but not scored)
+    if (index % 3 === 0) { // Have some apprentices not submit the overdue task
+        submissions.push({
+            id: `sub-${apprentice.id}-task-2`,
+            taskId: 'task-2',
+            apprenticeId: apprentice.id,
+            submittedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+            content: `https://document.link/swot/${apprentice.id}`,
+            status: 'Submitted',
+            scores: [
+                { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
+                { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
+                { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
+            ]
+        });
+    }
+
+    // Task 1: In Progress -> No submission yet
 });
-
-// Add one submitted but not scored task for demonstration
-if (apprentices.length > 0) {
-    submissions.push({
-        id: `sub-${apprentices[0].id}-task-2`,
-        taskId: 'task-2', // This is the pending task
-        apprenticeId: apprentices[0].id,
-        submittedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
-        content: `https://document.link/swot/${apprentices[0].id}`,
-        status: 'Submitted',
-    });
-}
 
 
 export const announcements: Announcement[] = [
