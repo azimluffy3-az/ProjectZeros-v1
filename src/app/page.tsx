@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CheckCircle, Users, Briefcase, Award, Rocket, FileText } from 'lucide-react';
+import { CircleCheckBig, Briefcase, Award, Rocket, FileText } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { HeroSection } from '@/components/landing/hero-section';
 
@@ -59,7 +59,7 @@ function ProgramPlaybook() {
                     <ul className="space-y-4">
                         {objectives.map((obj, index) => (
                             <li key={index} className="flex items-start gap-3">
-                                <CheckCircle className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
+                                <CircleCheckBig className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
                                 <span>{obj}</span>
                             </li>
                         ))}
@@ -75,7 +75,7 @@ function ProgramPlaybook() {
                 </CardHeader>
                 <CardContent className="space-y-4 text-muted-foreground">
                     <p>The program is structured into distinct modules, each with specific learning goals and deliverables. Apprentices progress through these modules, receiving continuous feedback and evaluation. </p>
-                    <p>Our platform automates task assignment, submission, and scoring, ensuring a seamless and efficient experience for all participants.</p>
+                    <p>This platform automates task assignment, submission, and scoring, ensuring a seamless and efficient experience for all participants.</p>
                 </CardContent>
             </Card>
         </div>
@@ -189,3 +189,6 @@ export default function Home() {
     </div>
   );
 }
+
+import { ThemeToggle } from '@/components/theme-toggle';
+import { Users } from 'lucide-react';
