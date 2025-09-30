@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CircleCheckBig, Briefcase, Award, Rocket, FileText } from 'lucide-react';
+import { CircleCheckBig, Briefcase, Award, Rocket, FileText, Users } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { HeroSection } from '@/components/landing/hero-section';
 
@@ -91,7 +91,7 @@ function RolesSection() {
     {
       icon: Briefcase,
       name: "Program Orchestrator",
-      description: "Oversees the entire program, creates tasks, makes announcements, and gains AI-driven insights into apprentice performance."
+      description: "Oversees the entire program, creates tasks, makes announcements, and monitors apprentice performance."
     },
     {
       icon: Users,
@@ -191,4 +191,3 @@ export default function Home() {
 }
 
 import { ThemeToggle } from '@/components/theme-toggle';
-import { Users } from 'lucide-react';
