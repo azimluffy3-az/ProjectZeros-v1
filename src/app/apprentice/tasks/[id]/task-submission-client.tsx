@@ -5,14 +5,16 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { Clock, FileText, Link as LinkIcon, CheckCircle } from 'lucide-react';
+import { Clock, FileText, Link as LinkIcon, CheckCircle, ArrowLeft } from 'lucide-react';
 import { format } from 'date-fns';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { useEffect, useState } from 'react';
 import type { User, Submission, Task } from '@/lib/types';
+import { useRouter } from 'next/navigation';
 
 export default function TaskSubmissionClient({ task, submissions }: { task: Task, submissions: Submission[] }) {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const router = useRouter();
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -30,6 +32,13 @@ export default function TaskSubmissionClient({ task, submissions }: { task: Task
 
   return (
     <div className="container mx-auto p-4 md:p-6">
+      <div className="flex items-center gap-4 mb-6">
+        <Button variant="outline" size="icon" onClick={() => router.back()}>
+          <ArrowLeft className="h-4 w-4" />
+          <span className="sr-only">Back</span>
+        </Button>
+        <h1 className="text-2xl font-bold">{task.title}</h1>
+      </div>
       <Card>
         <CardHeader>
           <CardTitle className="text-2xl">{task.title}</CardTitle>
