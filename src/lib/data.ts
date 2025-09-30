@@ -58,17 +58,16 @@ export const tasks: Task[] = [
 const apprentices = users.filter(u => u.role === 'Apprentice');
 export const submissions: Submission[] = [];
 
-// Create submissions so each apprentice has one of each status
+// Create submissions for each apprentice
 apprentices.forEach((apprentice, index) => {
-    // Task 3: Completed -> Scored
+    // Task for "Completed" status (already scored)
     submissions.push({
         id: `sub-${apprentice.id}-task-3`,
         taskId: 'task-3',
         apprenticeId: apprentice.id,
-        submittedAt: new Date(Date.now() - (10 + index) * 24 * 60 * 60 * 1000).toISOString(),
+        submittedAt: new Date(Date.now() - (12 + index) * 24 * 60 * 60 * 1000).toISOString(),
         content: `https://www.figma.com/file/project_id_${apprentice.id}`,
         status: 'Scored',
-        scorerId: 'user-3', // Legacy
         scores: [
             { scorerId: 'user-3', score: { depth: 7 + (index % 3), relevance: 8, applicability: 7, authenticity: 8, packaging: 9 } },
             { scorerId: 'user-4', score: { depth: 8, relevance: 7 + (index % 4), applicability: 8, authenticity: 7, packaging: 8 } },
@@ -76,25 +75,44 @@ apprentices.forEach((apprentice, index) => {
         ],
     });
 
-    // Task 2: Pending -> Submitted (but not scored)
-    if (index % 3 === 0) { // Have some apprentices not submit the overdue task
-        submissions.push({
-            id: `sub-${apprentice.id}-task-2`,
-            taskId: 'task-2',
-            apprenticeId: apprentice.id,
-            submittedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
-            content: `https://document.link/swot/${apprentice.id}`,
-            status: 'Submitted',
-            scores: [
-                { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
-                { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
-                { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
-            ]
-        });
-    }
-
-    // Task 1: In Progress -> No submission yet
+    // Task for "Pending" status (submitted)
+    submissions.push({
+        id: `sub-${apprentice.id}-task-2`,
+        taskId: 'task-2',
+        apprenticeId: apprentice.id,
+        submittedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+        content: `https://document.link/swot/${apprentice.id}`,
+        status: 'Submitted',
+        scores: [
+            { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
+            { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
+            { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
+        ]
+    });
 });
+
+// Special cases for "Scoring in Progress"
+// Case 1: One scorer for David's task 2
+const davidTask2Index = submissions.findIndex(s => s.apprenticeId === 'emp-1' && s.taskId === 'task-2');
+if (davidTask2Index !== -1) {
+    submissions[davidTask2Index].status = 'Scoring in Progress';
+    if(submissions[davidTask2Index].scores){
+        submissions[davidTask2Index].scores![0].scorerId = 'user-3';
+        submissions[davidTask2Index].scores![0].score = { depth: 8, relevance: 7, applicability: 9, authenticity: 6, packaging: 8 };
+    }
+}
+
+// Case 2: Two scorers for Eve's task 2
+const eveTask2Index = submissions.findIndex(s => s.apprenticeId === 'emp-2' && s.taskId === 'task-2');
+if (eveTask2Index !== -1) {
+    submissions[eveTask2Index].status = 'Scoring in Progress';
+    if(submissions[eveTask2Index].scores) {
+        submissions[eveTask2Index].scores![0].scorerId = 'user-4';
+        submissions[eveTask2Index].scores![0].score = { depth: 7, relevance: 9, applicability: 8, authenticity: 8, packaging: 7 };
+        submissions[eveTask2Index].scores![1].scorerId = 'user-5';
+        submissions[eveTask2Index].scores![1].score = { depth: 9, relevance: 8, applicability: 7, authenticity: 9, packaging: 8 };
+    }
+}
 
 
 export const announcements: Announcement[] = [
