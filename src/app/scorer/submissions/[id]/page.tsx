@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { submissions, tasks, users } from '@/lib/data';
@@ -66,6 +67,11 @@ export default function ScoreSubmissionPage() {
     const submission = submissions.find(s => s.id === id);
 
     const [currentUser, setCurrentUser] = useState<User | null>(null);
+    const [isClient, setIsClient] = useState(false);
+
+    useEffect(() => {
+      setIsClient(true);
+    }, []);
 
     useEffect(() => {
         if (typeof window !== 'undefined') {
@@ -161,7 +167,7 @@ export default function ScoreSubmissionPage() {
                     </div>
                     <div>
                     <Label className="text-muted-foreground">Submitted At</Label>
-                    <p>{format(new Date(submission.submittedAt), "PPPp")}</p>
+                    {isClient ? <p>{format(new Date(submission.submittedAt), "PPPp")}</p> : <div className="h-5 w-48 bg-muted animate-pulse rounded" />}
                     </div>
                     <div className="space-y-2 flex flex-col items-start">
                     <Label className="text-muted-foreground">Deliverable</Label>
@@ -216,3 +222,4 @@ export default function ScoreSubmissionPage() {
     </div>
   );
 }
+

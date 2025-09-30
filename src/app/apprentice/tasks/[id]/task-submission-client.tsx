@@ -14,9 +14,11 @@ import { useRouter } from 'next/navigation';
 
 export default function TaskSubmissionClient({ task, submissions }: { task: Task, submissions: Submission[] }) {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [isClient, setIsClient] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
+    setIsClient(true);
     if (typeof window !== 'undefined') {
       const userEmail = localStorage.getItem('userEmail');
       if (userEmail) {
@@ -47,7 +49,7 @@ export default function TaskSubmissionClient({ task, submissions }: { task: Task
         <CardContent className="space-y-6">
           <div className="flex items-center text-muted-foreground">
             <Clock className="h-5 w-5 mr-2" />
-            <span>Deadline: {format(new Date(task.deadline), "PPPp")}</span>
+            {isClient ? <span>Deadline: {format(new Date(task.deadline), "PPPp")}</span> : <div className="h-5 w-48 bg-muted animate-pulse rounded" />}
           </div>
 
           {submission ? (
@@ -55,7 +57,7 @@ export default function TaskSubmissionClient({ task, submissions }: { task: Task
                 <CheckCircle className="h-4 w-4 !text-green-600" />
                 <AlertTitle>Submission Complete!</AlertTitle>
                 <AlertDescription>
-                  You submitted this task on {format(new Date(submission.submittedAt), "PPPp")}.
+                  You submitted this task on {isClient ? format(new Date(submission.submittedAt), "PPPp") : '...'}
                   {submission.content && <p className="mt-2">Link: <a href={submission.content} target="_blank" rel="noopener noreferrer" className="underline">{submission.content}</a></p>}
                   {submission.fileUrl && <p className="mt-2">File: {submission.fileUrl}</p>}
                 </AlertDescription>
