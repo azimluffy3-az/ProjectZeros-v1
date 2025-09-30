@@ -31,14 +31,14 @@ export const tasks: Task[] = [
     id: 'task-1',
     title: 'Market Research Analysis',
     description: 'Conduct a thorough market research on the a new emerging technology. Prepare a presentation summarizing your findings. Focus on market size, key players, and potential opportunities.',
-    deadline: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
+    deadline: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(), // In Progress
     status: 'In Progress',
   },
   {
     id: 'task-2',
     title: 'Competitor SWOT Analysis',
     description: 'Perform a SWOT analysis on our top 3 competitors. The deliverable should be a detailed report with actionable insights.',
-    deadline: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString(),
+    deadline: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(), // Pending
     status: 'Pending',
   },
   {
@@ -55,7 +55,7 @@ export const submissions: Submission[] = [
   {
     id: 'sub-1',
     taskId: 'task-3',
-    apprenticeId: 'emp-1',
+    apprenticeId: 'emp-1', // David's submission for the design task
     submittedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
     content: 'https://www.figma.com/file/project_id_1',
     status: 'Scored',
@@ -71,19 +71,12 @@ export const submissions: Submission[] = [
   {
     id: 'sub-2',
     taskId: 'task-3',
-    apprenticeId: 'emp-2',
+    apprenticeId: 'emp-2', // Eve's submission
     submittedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
     content: 'https://www.figma.com/file/project_id_2',
     status: 'Submitted',
   },
-  {
-    id: 'sub-3',
-    taskId: 'task-1',
-    apprenticeId: 'emp-1',
-    submittedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
-    fileUrl: '/path/to/submission.pdf',
-    status: 'Submitted',
-  },
+   // No submission for task-1 and task-2 for emp-1 (David)
 ];
 
 export const announcements: Announcement[] = [
