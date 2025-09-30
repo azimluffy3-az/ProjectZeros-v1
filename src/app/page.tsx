@@ -26,16 +26,16 @@ function MainNav() {
 
 function HeroSection() {
   return (
-    <section className="relative w-full py-20 md:py-32 lg:py-40 bg-gradient-to-br from-background via-purple-50 to-indigo-100">
+    <section className="relative w-full py-20 md:py-32 lg:py-40 bg-gradient-to-br from-background to-muted">
       <div className="container mx-auto px-4 md:px-6 text-center">
-        <h1 className="text-4xl font-headline font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl text-primary-foreground bg-clip-text text-transparent bg-gradient-to-r from-primary to-accent">
+        <h1 className="text-4xl font-headline font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl text-foreground">
           Welcome to Zeros Journey
         </h1>
         <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl mt-6">
           A launchpad for ambitious tech talent. We provide the structure, you bring the drive.
         </p>
         <div className="mt-8 flex justify-center gap-4">
-          <Button size="lg" className="bg-gradient-to-r from-accent to-purple-600 text-accent-foreground hover:opacity-90 transition-opacity" asChild>
+          <Button size="lg" asChild>
             <Link href="#playbook">Begin Your Journey</Link>
           </Button>
         </div>
@@ -68,7 +68,7 @@ function ProgramPlaybook() {
             <Card>
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                        <Rocket className="w-6 h-6 text-accent"/>
+                        <Rocket className="w-6 h-6 text-primary"/>
                         Program Objectives
                     </CardTitle>
                 </CardHeader>
@@ -86,7 +86,7 @@ function ProgramPlaybook() {
             <Card>
                 <CardHeader>
                     <CardTitle className="flex items-center gap-2">
-                        <Briefcase className="w-6 h-6 text-accent"/>
+                        <Briefcase className="w-6 h-6 text-primary"/>
                         Program Design
                     </CardTitle>
                 </CardHeader>
@@ -101,31 +101,6 @@ function ProgramPlaybook() {
   );
 }
 
-function OnboardingSection() {
-  return (
-    <section id="onboarding" className="w-full py-12 md:py-24 lg:py-32">
-      <div className="container px-4 md:px-6">
-        <div className="flex flex-col items-center justify-center space-y-4 text-center">
-          <div className="space-y-2">
-            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Onboarding</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">Start Your Journey</h2>
-            <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              Ready to take the first step? Complete the onboarding module to declare your intent and officially join the ZEROS program.
-            </p>
-          </div>
-          <div className="mt-8">
-            <Button size="lg" asChild>
-              <Link href="/onboarding">
-                <FileText className="mr-2 h-5 w-5" />
-                Start Onboarding
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 
 function RolesSection() {
@@ -168,8 +143,8 @@ function RolesSection() {
             {roles.map((role, index) => (
                 <Card key={index} className="transform hover:-translate-y-2 transition-transform duration-300">
                     <CardHeader className="flex flex-col items-center text-center">
-                        <div className="p-3 rounded-full bg-accent/10 mb-4">
-                            <role.icon className="h-8 w-8 text-accent" />
+                        <div className="p-3 rounded-full bg-primary/10 mb-4">
+                            <role.icon className="h-8 w-8 text-primary" />
                         </div>
                         <CardTitle>{role.name}</CardTitle>
                     </CardHeader>
@@ -178,6 +153,32 @@ function RolesSection() {
                     </CardContent>
                 </Card>
             ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function OnboardingSection() {
+  return (
+    <section id="onboarding" className="w-full py-12 md:py-24 lg:py-32">
+      <div className="container px-4 md:px-6">
+        <div className="flex flex-col items-center justify-center space-y-4 text-center">
+          <div className="space-y-2">
+            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Onboarding</div>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">Start Your Journey</h2>
+            <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
+              Ready to take the first step? Complete the onboarding module to declare your intent and officially join the ZEROS program.
+            </p>
+          </div>
+          <div className="mt-8">
+            <Button size="lg" asChild>
+              <Link href="/onboarding">
+                <FileText className="mr-2 h-5 w-5" />
+                Start Onboarding
+              </Link>
+            </Button>
+          </div>
         </div>
       </div>
     </section>
