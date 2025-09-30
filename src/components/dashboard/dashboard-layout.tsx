@@ -8,25 +8,48 @@ import {
   SidebarMenu,
   SidebarMenuItem,
   SidebarMenuButton,
+  SidebarMenuBadge,
   SidebarFooter,
   SidebarInset,
 } from '@/components/ui/sidebar';
 import { LogOut } from 'lucide-react';
 import { Header } from '@/components/dashboard/header';
 import { Logo } from '../logo';
+import { useEffect, useState } from 'react';
+import { announcements } from '@/lib/data';
 
+interface NavItem {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+  badge?: boolean;
+}
 interface DashboardLayoutProps {
   children: React.ReactNode;
-  navItems: {
-    href: string;
-    label: string;
-    icon: LucideIcon;
-  }[];
+  navItems: NavItem[];
   userRole: string;
 }
 
 export function DashboardLayout({ children, navItems, userRole }: DashboardLayoutProps) {
   const pathname = usePathname();
+  const [hasNewAnnouncement, setHasNewAnnouncement] = useState(false);
+
+  useEffect(() => {
+    const lastVisited = localStorage.getItem('lastVisitedAnnouncements');
+    if (lastVisited) {
+      const latestAnnouncement = announcements.reduce((latest, current) => {
+        return new Date(current.createdAt) > new Date(latest.createdAt) ? current : latest;
+      });
+      if (new Date(latestAnnouncement.createdAt) > new Date(lastVisited)) {
+        setHasNewAnnouncement(true);
+      }
+    } else {
+      // If never visited, all announcements are new
+      if (announcements.length > 0) {
+        setHasNewAnnouncement(true);
+      }
+    }
+  }, []);
 
   return (
     <SidebarProvider>
@@ -40,6 +63,7 @@ export function DashboardLayout({ children, navItems, userRole }: DashboardLayou
                     <SidebarMenuButton isActive={pathname === item.href} tooltip={item.label}>
                       <item.icon />
                       {item.label}
+                      {item.badge && hasNewAnnouncement && <SidebarMenuBadge />}
                     </SidebarMenuButton>
                   </Link>
                 </SidebarMenuItem>
