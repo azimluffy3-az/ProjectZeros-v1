@@ -1,3 +1,4 @@
+
 'use client';
 
 import Link from 'next/link';
@@ -50,7 +51,7 @@ export default function LoginPage() {
           <Logo />
         </Link>
       </div>
-      <Card className="w-full max-w-md">
+      <Card className="w-full max-w-md mt-20 sm:mt-0">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">Choose Your Role</CardTitle>
           <CardDescription>
