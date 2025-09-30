@@ -5,6 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { CircleCheckBig, Briefcase, Award, Rocket, FileText, Users } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { HeroSection } from '@/components/landing/hero-section';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 function MainNav() {
   return (
@@ -16,6 +17,7 @@ function MainNav() {
           </Link>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
+          <ThemeToggle />
           <Button asChild>
             <Link href="/login">Login</Link>
           </Button>
@@ -91,7 +93,7 @@ function RolesSection() {
     {
       icon: Briefcase,
       name: "Program Orchestrator",
-      description: "Oversees the entire program, creates tasks, makes announcements, and monitors apprentice performance."
+      description: "Oversees the entire program, creates tasks, and makes announcements to monitor apprentice performance."
     },
     {
       icon: Users,
@@ -189,5 +191,3 @@ export default function Home() {
     </div>
   );
 }
-
-import { ThemeToggle } from '@/components/theme-toggle';
