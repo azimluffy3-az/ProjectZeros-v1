@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/table"
 import { Badge } from '@/components/ui/badge';
 import { format } from 'date-fns';
-import { MoreHorizontal } from 'lucide-react';
+import { MoreHorizontal, ChevronDown, ChevronUp } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -22,8 +22,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { CreateTaskForm } from '@/components/dashboard/create-task-form';
 import { EditTaskForm } from '@/components/dashboard/edit-task-form';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
-import { Score, ScoreRecord } from '@/lib/types';
+import { Score, ScoreRecord, Submission } from '@/lib/types';
+import { useState } from 'react';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 
 function TasksTab() {
   return (
@@ -68,32 +69,98 @@ function TasksTab() {
   )
 }
 
+const SubmissionRow = ({ submission }: { submission: Submission }) => {
+    const [isOpen, setIsOpen] = useState(false);
+    const getApprentice = (id: string) => users.find(u => u.id === id);
+    const getTask = (id:string) => tasks.find(t => t.id === id);
+    const getScorer = (id: string | undefined) => users.find(u => u.id === id);
+
+    const calculateTotalScore = (score: Score) => {
+        if (!score) return 0;
+        return Object.values(score).reduce((sum, val) => sum + (val as number), 0);
+    };
+    
+    const getAverageScore = (scores: ScoreRecord[] | undefined) => {
+        if (!scores || scores.length === 0) return 'N/A';
+        const validScores = scores.filter(s => s.scorerId);
+        if (validScores.length === 0) return 'N/A';
+        const total = validScores.reduce((acc, record) => acc + calculateTotalScore(record.score), 0);
+        const average = total / (validScores.length * 50) * 50; // Average out of 50
+        return `${average.toFixed(1)} / 50`;
+    }
+
+    const getScorers = (scores: ScoreRecord[] | undefined) => {
+        if (!scores || scores.length === 0) return 'Not Assigned';
+        const scorerNames = scores.map(record => getScorer(record.scorerId)?.name).filter(Boolean);
+        if(scorerNames.length === 0) return 'Not Assigned';
+        return scorerNames.join(', ');
+    }
+
+    const apprentice = getApprentice(submission.apprenticeId);
+    const task = getTask(submission.taskId);
+    const validScores = submission.scores?.filter(s => s.scorerId) || [];
+
+    return (
+        <Collapsible asChild open={isOpen} onOpenChange={setIsOpen}>
+            <>
+            <TableRow>
+                <TableCell>
+                    <div className="flex items-center gap-2">
+                    <Avatar className="h-8 w-8">
+                        <AvatarImage src={apprentice?.avatar} alt={apprentice?.name} />
+                        <AvatarFallback>{apprentice?.name.charAt(0)}</AvatarFallback>
+                    </Avatar>
+                    <span className="font-medium">{apprentice?.name}</span>
+                    </div>
+                </TableCell>
+                <TableCell>{task?.title}</TableCell>
+                <TableCell>{getScorers(submission.scores)}</TableCell>
+                <TableCell>
+                    <Badge variant={submission.status === 'Scored' ? 'default' : (submission.status === 'Scoring in Progress' ? 'secondary' : 'outline')}>
+                    {submission.status}
+                    </Badge>
+                </TableCell>
+                <TableCell className="text-right font-mono">
+                    {validScores.length > 0 ? (
+                        <CollapsibleTrigger asChild>
+                             <Button variant="ghost" size="sm" className="w-full justify-end">
+                                {getAverageScore(submission.scores)}
+                                {isOpen ? <ChevronUp className="ml-2 h-4 w-4" /> : <ChevronDown className="ml-2 h-4 w-4" />}
+                            </Button>
+                        </CollapsibleTrigger>
+                    ) : 'N/A'}
+                </TableCell>
+            </TableRow>
+            <CollapsibleContent asChild>
+                <TableRow>
+                    <TableCell colSpan={5} className="p-0">
+                        <div className="p-4 bg-muted/50">
+                            <h4 className="font-semibold mb-4 text-base">Detailed Scores</h4>
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                                {validScores.map((record, index) => (
+                                    <div key={index} className="border rounded-lg p-3 bg-background">
+                                        <p className="font-bold mb-2">{getScorer(record.scorerId)?.name} - Total: {calculateTotalScore(record.score)}</p>
+                                        <ul className="text-sm space-y-1">
+                                            {Object.entries(record.score).map(([metric, value]) => (
+                                                <li key={metric} className="flex justify-between">
+                                                    <span className="capitalize text-muted-foreground">{metric}:</span>
+                                                    <span>{value}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </TableCell>
+                </TableRow>
+            </CollapsibleContent>
+            </>
+        </Collapsible>
+    )
+}
+
 function SubmissionsTab() {
-  const getApprentice = (id: string) => users.find(u => u.id === id);
-  const getTask = (id:string) => tasks.find(t => t.id === id);
-  const getScorer = (id: string | undefined) => users.find(u => u.id === id);
-
-  const calculateTotalScore = (score: Score) => {
-    if (!score) return 0;
-    return Object.values(score).reduce((sum, val) => sum + (val as number), 0);
-  };
-
-  const getAverageScore = (scores: ScoreRecord[] | undefined) => {
-    if (!scores || scores.length === 0) return 'N/A';
-    const validScores = scores.filter(s => s.scorerId);
-    if (validScores.length === 0) return 'N/A';
-    const total = validScores.reduce((acc, record) => acc + calculateTotalScore(record.score), 0);
-    const average = total / validScores.length;
-    return `${average.toFixed(1)} / 50`;
-  }
-  
-  const getScorers = (scores: ScoreRecord[] | undefined) => {
-    if (!scores || scores.length === 0) return 'Not Assigned';
-    const scorerNames = scores.map(record => getScorer(record.scorerId)?.name).filter(Boolean);
-    if(scorerNames.length === 0) return 'Not Assigned';
-    return scorerNames.join(', ');
-  }
-
   return (
     <div className="space-y-4">
       <h2 className="text-2xl font-bold">Submissions Overview</h2>
@@ -109,49 +176,9 @@ function SubmissionsTab() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {submissions.map(sub => {
-              const apprentice = getApprentice(sub.apprenticeId);
-              const task = getTask(sub.taskId);
-
-              return (
-                <TableRow key={sub.id}>
-                  <TableCell>
-                    <div className="flex items-center gap-2">
-                      <Avatar className="h-8 w-8">
-                        <AvatarImage src={apprentice?.avatar} alt={apprentice?.name} />
-                        <AvatarFallback>{apprentice?.name.charAt(0)}</AvatarFallback>
-                      </Avatar>
-                      <span className="font-medium">{apprentice?.name}</span>
-                    </div>
-                  </TableCell>
-                  <TableCell>{task?.title}</TableCell>
-                  <TableCell>{getScorers(sub.scores)}</TableCell>
-                  <TableCell>
-                    <Badge variant={sub.status === 'Scored' ? 'default' : (sub.status === 'Scoring in Progress' ? 'secondary' : 'outline')}>
-                      {sub.status}
-                    </Badge>
-                  </TableCell>
-                  <TableCell className="text-right font-mono">
-                    {sub.scores && sub.scores.filter(s => s.scorerId).length > 0 ? (
-                        <TooltipProvider>
-                            <Tooltip>
-                                <TooltipTrigger>{getAverageScore(sub.scores)}</TooltipTrigger>
-                                <TooltipContent>
-                                    <div className="grid gap-y-1">
-                                        {sub.scores.filter(s => s.scorerId).map((record, index) => (
-                                          <div key={index} className="flex justify-between gap-x-4">
-                                            <span>{getScorer(record.scorerId)?.name}:</span><span className="font-bold">{calculateTotalScore(record.score)}</span>
-                                          </div>
-                                        ))}
-                                    </div>
-                                </TooltipContent>
-                            </Tooltip>
-                        </TooltipProvider>
-                    ) : 'N/A'}
-                  </TableCell>
-                </TableRow>
-              );
-            })}
+            {submissions.map(sub => (
+              <SubmissionRow key={sub.id} submission={sub} />
+            ))}
           </TableBody>
         </Table>
       </div>
