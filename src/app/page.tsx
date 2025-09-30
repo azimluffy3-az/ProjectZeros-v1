@@ -1,4 +1,5 @@
 
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -15,6 +16,7 @@ function MainNav() {
           </Link>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
+           <ThemeToggle />
           <Button asChild>
             <Link href="/login">Login</Link>
           </Button>
@@ -184,6 +186,8 @@ function OnboardingSection() {
     </section>
   );
 }
+
+import { ThemeToggle } from '../components/theme-toggle';
 
 export default function Home() {
   return (

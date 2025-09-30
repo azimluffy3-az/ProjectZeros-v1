@@ -1,4 +1,5 @@
 
+
 'use client';
 
 import { useEffect, useState, useRef } from 'react';
@@ -35,8 +36,9 @@ export function SettingsPage() {
         }
       }
       const theme = localStorage.getItem('theme') || 'dark';
-      setIsDarkMode(theme === 'dark');
-      document.documentElement.classList.toggle('dark', theme === 'dark');
+      const root = document.documentElement;
+      const isCurrentlyDark = root.classList.contains('dark');
+      setIsDarkMode(isCurrentlyDark);
     }
   }, []);
 
@@ -123,7 +125,7 @@ export function SettingsPage() {
         <Card className="md:col-span-1">
           <CardHeader>
             <CardTitle>Appearance</CardTitle>
-            <CardDescription>Customize the look and feel of the app.</CardDescription>
+            <CardDescription>Customize the look and feel of the dashboard.</CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex items-center justify-between">
