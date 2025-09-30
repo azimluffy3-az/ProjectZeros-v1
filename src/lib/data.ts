@@ -31,14 +31,14 @@ export const tasks: Task[] = [
     id: 'task-1',
     title: 'Market Research Analysis',
     description: 'Conduct a thorough market research on the a new emerging technology. Prepare a presentation summarizing your findings. Focus on market size, key players, and potential opportunities.',
-    deadline: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(), // In Progress
+    deadline: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(),
     status: 'In Progress',
   },
   {
     id: 'task-2',
     title: 'Competitor SWOT Analysis',
     description: 'Perform a SWOT analysis on our top 3 competitors. The deliverable should be a detailed report with actionable insights.',
-    deadline: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(), // Pending
+    deadline: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
     status: 'Pending',
   },
   {
@@ -46,38 +46,46 @@ export const tasks: Task[] = [
     title: 'Prototype UI/UX Design',
     description: 'Design a high-fidelity prototype for the new mobile app feature. Submit the Figma link for review.',
     linkUrl: 'https://figma.com',
-    deadline: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(),
+    deadline: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
     status: 'Completed',
   },
 ];
 
-export const submissions: Submission[] = [
-  {
-    id: 'sub-1',
-    taskId: 'task-3',
-    apprenticeId: 'emp-1', // David's submission for the design task
-    submittedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-    content: 'https://www.figma.com/file/project_id_1',
-    status: 'Scored',
-    scorerId: 'user-3',
-    score: {
-      depth: 8,
-      relevance: 9,
-      applicability: 7,
-      authenticity: 8,
-      packaging: 9,
-    },
-  },
-  {
-    id: 'sub-2',
-    taskId: 'task-3',
-    apprenticeId: 'emp-2', // Eve's submission
-    submittedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
-    content: 'https://www.figma.com/file/project_id_2',
-    status: 'Submitted',
-  },
-   // No submission for task-1 and task-2 for emp-1 (David)
-];
+const apprentices = users.filter(u => u.role === 'Apprentice');
+export const submissions: Submission[] = [];
+
+apprentices.forEach((apprentice, index) => {
+    // Each apprentice completes one task
+    submissions.push({
+        id: `sub-${apprentice.id}-task-3`,
+        taskId: 'task-3', // Completed task
+        apprenticeId: apprentice.id,
+        submittedAt: new Date(Date.now() - (index + 1) * 24 * 60 * 60 * 1000).toISOString(),
+        content: `https://www.figma.com/file/project_id_${apprentice.id}`,
+        status: 'Scored',
+        scorerId: 'user-3',
+        score: {
+            depth: 7 + (index % 3),
+            relevance: 8 + (index % 2),
+            applicability: 7,
+            authenticity: 8,
+            packaging: 9,
+        },
+    });
+
+    // Submissions for another task to make it scored for some, and just submitted for others.
+    if (index % 2 === 0) {
+         submissions.push({
+            id: `sub-${apprentice.id}-task-2`,
+            taskId: 'task-2', // Overdue task, but submitted by half
+            apprenticeId: apprentice.id,
+            submittedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+            content: `https://document.link/swot/${apprentice.id}`,
+            status: 'Submitted',
+         });
+    }
+});
+
 
 export const announcements: Announcement[] = [
   {
@@ -105,24 +113,28 @@ export const messages: Message[] = [
     {
         id: 'msg-1',
         senderId: 'emp-1',
+        recipientId: 'user-1',
         content: 'I have a question about the Market Research task. Can you clarify the scope of "emerging technology"?',
         createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
     },
     {
         id: 'msg-2',
         senderId: 'user-1',
+        recipientId: 'emp-1',
         content: 'Great question. For this task, please focus on technologies that have gained significant traction in the last 12-18 months. Think AI, blockchain, or quantum computing.',
         createdAt: new Date(Date.now() - 1.5 * 60 * 60 * 1000).toISOString(),
     },
     {
         id: 'msg-3',
         senderId: 'emp-1',
+        recipientId: 'user-1',
         content: 'That helps, thanks! I will focus on AI then.',
         createdAt: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(),
     },
     {
         id: 'msg-4',
         senderId: 'emp-4',
+        recipientId: 'user-1',
         content: 'Hello, I\'m having trouble accessing the figma link for the UI/UX design task.',
         createdAt: new Date(Date.now() - 30 * 60 * 1000).toISOString(),
     },
