@@ -6,23 +6,18 @@ import { Button } from "@/components/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
 import Link from "next/link"
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import type { User } from "@/lib/types";
 import { users } from "@/lib/data";
 
 export function UserNav() {
-  const pathname = usePathname();
   const [currentUser, setCurrentUser] = useState<User | null>(null);
-
-  const settingsPath = `/${pathname.split('/')[1]}/settings`;
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -53,12 +48,6 @@ export function UserNav() {
             </p>
           </div>
         </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        <DropdownMenuGroup>
-          <DropdownMenuItem asChild>
-            <Link href={settingsPath}>Settings</Link>
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
             <Link href="/login">Logout</Link>
