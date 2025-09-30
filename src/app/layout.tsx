@@ -24,12 +24,18 @@ export default function RootLayout({
   const [isDashboard, setIsDashboard] = useState(false);
 
   useEffect(() => {
+    const theme = localStorage.getItem('theme');
+    if (theme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
     const dashboardRoutes = ['/orchestrator', '/operator', '/scorer', '/apprentice'];
     setIsDashboard(dashboardRoutes.some(route => pathname.startsWith(route)));
   }, [pathname]);
 
   return (
-    <html lang="en" className={!isDashboard ? 'dark' : ''}>
+    <html lang="en">
        <head>
         <title>Zeros Journey</title>
         <meta name="description" content="A modular solution that structures and automates the entire ZEROS program." />
