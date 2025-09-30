@@ -9,13 +9,13 @@ import { Logo } from '@/components/logo';
 
 export default function OnboardingPage() {
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center bg-background p-4">
-      <div className="absolute top-8 left-8">
-        <Link href="/">
-          <Logo />
-        </Link>
+    <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4 gap-8">
+       <div className="absolute top-8 left-8">
+          <Link href="/">
+            <Logo />
+          </Link>
       </div>
-      <Card className="w-full max-w-2xl mt-24">
+      <Card className="w-full max-w-2xl">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl">Welcome, Apprentice Zero!</CardTitle>
           <CardDescription>
@@ -26,6 +26,10 @@ export default function OnboardingPage() {
             <div className="space-y-4">
                 <Label htmlFor="name">Full Name</Label>
                 <Input id="name" placeholder="Enter your full name" />
+            </div>
+            <div className="space-y-4">
+                <Label htmlFor="employeeId">Employee ID</Label>
+                <Input id="employeeId" placeholder="Enter your employee ID" />
             </div>
             <div className="space-y-4">
                 <h3 className="font-semibold text-lg">Confirmation</h3>
