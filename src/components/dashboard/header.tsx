@@ -2,6 +2,7 @@ import { SidebarTrigger } from '@/components/ui/sidebar';
 import { UserNav } from '@/components/dashboard/user-nav';
 import { Logo } from '@/components/logo';
 import Link from 'next/link';
+import { ThemeToggle } from '../theme-toggle';
 
 export function Header() {
   return (
@@ -16,6 +17,7 @@ export function Header() {
 
         <div className="flex flex-1 items-center justify-end space-x-4">
           <nav className="flex items-center space-x-1">
+            <ThemeToggle />
             <UserNav />
           </nav>
         </div>
