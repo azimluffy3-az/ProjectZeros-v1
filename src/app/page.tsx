@@ -27,7 +27,7 @@ function MainNav() {
 
 function HeroSection() {
   return (
-    <section className="relative w-full py-20 md:py-32 lg:py-40 bg-gradient-to-br from-indigo-900/20 via-background to-background">
+    <section className="relative w-full py-20 md:py-32 lg:py-40 bg-gradient-to-br from-primary/20 via-background to-background">
       <div className="container mx-auto px-4 md:px-6 text-center">
         <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
           Welcome to Zeros Journey
