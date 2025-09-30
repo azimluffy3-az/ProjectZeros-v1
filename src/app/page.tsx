@@ -1,3 +1,4 @@
+
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -156,7 +157,7 @@ function RolesSection() {
       <div className="container px-4 md:px-6">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
             <div className="space-y-2">
-                <div className="inline-block rounded-lg bg-background px-3 py-1 text-sm">Roles & Responsibilities</div>
+                <div className="inline-block rounded-lg bg-background px-3 py-1 text-sm">Roles &amp; Responsibilities</div>
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">Meet the Stakeholders</h2>
                 <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
                     Each role is critical to the success of the ZEROS program. Our platform provides tailored tools and views for every stakeholder.
@@ -190,8 +191,8 @@ export default function Home() {
       <main className="flex-1">
         <HeroSection />
         <ProgramPlaybook />
-        <OnboardingSection />
         <RolesSection />
+        <OnboardingSection />
       </main>
       <footer className="bg-primary text-primary-foreground py-6">
           <div className="container mx-auto px-4 md:px-6 flex flex-col md:flex-row justify-between items-center">
