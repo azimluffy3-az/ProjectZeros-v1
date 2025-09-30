@@ -1,4 +1,6 @@
 
+'use client';
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -6,8 +8,21 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import Link from 'next/link';
 import { Logo } from '@/components/logo';
+import { useRouter } from 'next/navigation';
+import { useToast } from '@/hooks/use-toast';
 
 export default function OnboardingPage() {
+  const router = useRouter();
+  const { toast } = useToast();
+
+  const handleCompleteOnboarding = () => {
+    toast({
+      title: 'Onboarding Complete!',
+      description: 'Welcome to Zeros Journey. Your adventure begins now.',
+    });
+    router.push('/');
+  };
+
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4 gap-8">
        <div className="absolute top-8 left-8">
@@ -50,9 +65,7 @@ export default function OnboardingPage() {
             </div>
         </CardContent>
         <CardFooter className="flex justify-end">
-          <Button asChild>
-            <Link href="/login">Complete Onboarding</Link>
-          </Button>
+          <Button onClick={handleCompleteOnboarding}>Complete Onboarding</Button>
         </CardFooter>
       </Card>
     </div>
