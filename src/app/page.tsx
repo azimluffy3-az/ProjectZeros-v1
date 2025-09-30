@@ -8,7 +8,7 @@ import { Logo } from '@/components/logo';
 
 function MainNav() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full glassy">
       <div className="container flex h-14 items-center">
         <div className="mr-4 flex">
           <Link href="/" className="mr-6 flex items-center space-x-2">
@@ -27,9 +27,9 @@ function MainNav() {
 
 function HeroSection() {
   return (
-    <section className="relative w-full py-20 md:py-32 lg:py-40 bg-gradient-to-br from-background to-muted">
+    <section className="relative w-full py-20 md:py-32 lg:py-40 bg-gradient-to-br from-indigo-900/20 via-background to-background">
       <div className="container mx-auto px-4 md:px-6 text-center">
-        <h1 className="text-4xl font-headline font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl text-foreground">
+        <h1 className="text-4xl font-bold tracking-tighter sm:text-5xl md:text-6xl lg:text-7xl">
           Welcome to Zeros Journey
         </h1>
         <p className="mx-auto max-w-[700px] text-muted-foreground md:text-xl mt-6">
@@ -142,9 +142,9 @@ function RolesSection() {
         </div>
         <div className="mx-auto grid grid-cols-1 gap-6 pt-12 sm:grid-cols-2 lg:grid-cols-4">
             {roles.map((role, index) => (
-                <Card key={index} className="transform hover:-translate-y-2 transition-transform duration-300">
+                <Card key={index} className="transform hover:-translate-y-2 transition-transform duration-300 bg-card/50">
                     <CardHeader className="flex flex-col items-center text-center">
-                        <div className="p-3 rounded-full bg-primary/10 mb-4">
+                        <div className="p-3 rounded-full bg-primary/10 mb-4 border border-primary/20">
                             <role.icon className="h-8 w-8 text-primary" />
                         </div>
                         <CardTitle>{role.name}</CardTitle>

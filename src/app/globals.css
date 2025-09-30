@@ -40,25 +40,25 @@
   }
 
   .dark {
-    --background: 275 100% 10%;
+    --background: 275 100% 4%;
     --foreground: 275 100% 95%;
-    --card: 275 100% 15%;
+    --card: 275 80% 12%;
     --card-foreground: 275 100% 95%;
-    --popover: 275 100% 15%;
+    --popover: 275 100% 8%;
     --popover-foreground: 275 100% 95%;
-    --primary: 272 76% 65%;
-    --primary-foreground: 272 100% 98%;
+    --primary: 265 92% 70%;
+    --primary-foreground: 265 100% 98%;
     --secondary: 275 100% 20%;
     --secondary-foreground: 275 100% 98%;
     --muted: 275 100% 20%;
     --muted-foreground: 275 100% 80%;
-    --accent: 272 76% 65%;
-    --accent-foreground: 272 100% 98%;
+    --accent: 265 92% 70%;
+    --accent-foreground: 265 100% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
     --border: 275 100% 25%;
     --input: 275 100% 25%;
-    --ring: 272 76% 65%;
+    --ring: 265 92% 70%;
     --chart-1: 220 70% 50%;
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
@@ -86,6 +86,6 @@
 
 @layer components {
   .glassy {
-    @apply border-b border-border/20 bg-background/60 backdrop-blur-md;
+    @apply border-b border-white/10 bg-background/60 backdrop-blur-md;
   }
 }

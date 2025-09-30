@@ -20,8 +20,8 @@ export default {
     extend: {
       fontFamily: {
         sans: ["var(--font-inter)", ...fontFamily.sans],
-        body: ["Inter", "sans-serif"],
-        headline: ["Inter", "sans-serif"],
+        headline: ["var(--font-inter)", ...fontFamily.sans],
+        body: ["var(--font-inter)", ...fontFamily.sans],
       },
       colors: {
         background: 'hsl(var(--background))',
