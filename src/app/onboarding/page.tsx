@@ -1,3 +1,4 @@
+
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -8,14 +9,14 @@ import { Logo } from '@/components/logo';
 
 export default function OnboardingPage() {
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
-        <div className="absolute top-8 left-8">
-             <Link href="/">
-                <Logo />
-            </Link>
-        </div>
-      <Card className="w-full max-w-2xl">
-        <CardHeader>
+    <div className="relative flex min-h-screen flex-col items-center justify-center bg-background p-4">
+      <div className="absolute top-8 left-8">
+        <Link href="/">
+          <Logo />
+        </Link>
+      </div>
+      <Card className="w-full max-w-2xl mt-24">
+        <CardHeader className="text-center">
           <CardTitle className="text-2xl">Welcome, Apprentice Zero!</CardTitle>
           <CardDescription>
             You are about to embark on a journey of accelerated learning and skill development. Please confirm your intent to join the program.
