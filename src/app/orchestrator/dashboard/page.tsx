@@ -23,6 +23,7 @@ import { CreateTaskForm } from '@/components/dashboard/create-task-form';
 import { EditTaskForm } from '@/components/dashboard/edit-task-form';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import { Score, ScoreRecord } from '@/lib/types';
 
 function TasksTab() {
   return (
@@ -72,9 +73,21 @@ function SubmissionsTab() {
   const getTask = (id:string) => tasks.find(t => t.id === id);
   const getScorer = (id: string | undefined) => users.find(u => u.id === id);
 
-  const calculateTotalScore = (score: any) => {
-    if (!score) return 'N/A';
-    return Object.values(score).reduce((sum: number, val) => sum + (val as number), 0);
+  const calculateTotalScore = (score: Score) => {
+    if (!score) return 0;
+    return Object.values(score).reduce((sum, val) => sum + (val as number), 0);
+  };
+
+  const getAverageScore = (scores: ScoreRecord[] | undefined) => {
+    if (!scores || scores.length === 0) return 'N/A';
+    const total = scores.reduce((acc, record) => acc + calculateTotalScore(record.score), 0);
+    const average = total / scores.length;
+    return `${average.toFixed(1)} / 50`;
+  }
+  
+  const getScorers = (scores: ScoreRecord[] | undefined) => {
+    if (!scores || scores.length === 0) return 'Not Assigned';
+    return scores.map(record => getScorer(record.scorerId)?.name).join(', ');
   }
 
   return (
@@ -86,16 +99,15 @@ function SubmissionsTab() {
             <TableRow>
               <TableHead>Apprentice</TableHead>
               <TableHead>Task</TableHead>
-              <TableHead>Scorer</TableHead>
+              <TableHead>Scorers</TableHead>
               <TableHead>Status</TableHead>
-              <TableHead className="text-right">Total Score</TableHead>
+              <TableHead className="text-right">Avg Score</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {submissions.map(sub => {
               const apprentice = getApprentice(sub.apprenticeId);
               const task = getTask(sub.taskId);
-              const scorer = getScorer(sub.scorerId);
 
               return (
                 <TableRow key={sub.id}>
@@ -109,24 +121,24 @@ function SubmissionsTab() {
                     </div>
                   </TableCell>
                   <TableCell>{task?.title}</TableCell>
-                  <TableCell>{scorer?.name ?? 'Not Assigned'}</TableCell>
+                  <TableCell>{getScorers(sub.scores)}</TableCell>
                   <TableCell>
                     <Badge variant={sub.status === 'Scored' ? 'default' : 'secondary'}>
                       {sub.status}
                     </Badge>
                   </TableCell>
                   <TableCell className="text-right font-mono">
-                    {sub.score ? (
+                    {sub.scores && sub.scores.length > 0 ? (
                         <TooltipProvider>
                             <Tooltip>
-                                <TooltipTrigger>{calculateTotalScore(sub.score)} / 50</TooltipTrigger>
+                                <TooltipTrigger>{getAverageScore(sub.scores)}</TooltipTrigger>
                                 <TooltipContent>
-                                    <div className="grid grid-cols-2 gap-x-4 gap-y-1">
-                                        <span>Depth:</span><span className="font-bold">{sub.score.depth}</span>
-                                        <span>Relevance:</span><span className="font-bold">{sub.score.relevance}</span>
-                                        <span>Applicability:</span><span className="font-bold">{sub.score.applicability}</span>
-                                        <span>Authenticity:</span><span className="font-bold">{sub.score.authenticity}</span>
-                                        <span>Packaging:</span><span className="font-bold">{sub.score.packaging}</span>
+                                    <div className="grid gap-y-1">
+                                        {sub.scores.map((record, index) => (
+                                          <div key={index} className="flex justify-between gap-x-4">
+                                            <span>{getScorer(record.scorerId)?.name}:</span><span className="font-bold">{calculateTotalScore(record.score)}</span>
+                                          </div>
+                                        ))}
                                     </div>
                                 </TooltipContent>
                             </Tooltip>

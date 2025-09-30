@@ -58,37 +58,45 @@ export const tasks: Task[] = [
 const apprentices = users.filter(u => u.role === 'Apprentice');
 export const submissions: Submission[] = [];
 
+// Create submissions so each apprentice has one of each status
 apprentices.forEach((apprentice, index) => {
-    // Each apprentice completes one task
+    // Completed Task
     submissions.push({
         id: `sub-${apprentice.id}-task-3`,
-        taskId: 'task-3', // Completed task
+        taskId: 'task-3',
         apprenticeId: apprentice.id,
-        submittedAt: new Date(Date.now() - (index + 1) * 24 * 60 * 60 * 1000).toISOString(),
+        submittedAt: new Date(Date.now() - (10 + index) * 24 * 60 * 60 * 1000).toISOString(),
         content: `https://www.figma.com/file/project_id_${apprentice.id}`,
         status: 'Scored',
         scorerId: 'user-3',
-        score: {
-            depth: 7 + (index % 3),
-            relevance: 8 + (index % 2),
-            applicability: 7,
-            authenticity: 8,
-            packaging: 9,
-        },
+        scores: [{
+            scorerId: 'user-3',
+            score: {
+                depth: 7 + (index % 4),
+                relevance: 8 + (index % 3),
+                applicability: 7,
+                authenticity: 8,
+                packaging: 9,
+            }
+        }],
     });
 
-    // Submissions for another task to make it scored for some, and just submitted for others.
-    if (index % 2 === 0) {
-         submissions.push({
-            id: `sub-${apprentice.id}-task-2`,
-            taskId: 'task-2', // Overdue task, but submitted by half
-            apprenticeId: apprentice.id,
-            submittedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
-            content: `https://document.link/swot/${apprentice.id}`,
-            status: 'Submitted',
-         });
-    }
+    // In-progress task - no submission yet for task-1
+    
+    // Pending task - no submission yet for task-2
 });
+
+// Add one submitted but not scored task for demonstration
+if (apprentices.length > 0) {
+    submissions.push({
+        id: `sub-${apprentices[0].id}-task-2`,
+        taskId: 'task-2', // This is the pending task
+        apprenticeId: apprentices[0].id,
+        submittedAt: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
+        content: `https://document.link/swot/${apprentices[0].id}`,
+        status: 'Submitted',
+    });
+}
 
 
 export const announcements: Announcement[] = [

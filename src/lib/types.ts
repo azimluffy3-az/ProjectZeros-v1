@@ -27,6 +27,11 @@ export interface Score {
   packaging: number;
 }
 
+export interface ScoreRecord {
+  scorerId: string;
+  score: Score;
+}
+
 export interface Submission {
   id: string;
   taskId: string;
@@ -35,8 +40,8 @@ export interface Submission {
   fileUrl?: string;
   content?: string;
   status: "Submitted" | "Scored";
-  score?: Score;
-  scorerId?: string;
+  scores?: ScoreRecord[];
+  scorerId?: string; // Keep for now for compatibility, can be removed later
 }
 
 export interface Announcement {
