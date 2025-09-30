@@ -1,3 +1,5 @@
+'use client';
+
 import { tasks, users } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -5,10 +7,22 @@ import { Button } from '@/components/ui/button';
 import { Clock, CheckCircle, Hourglass } from 'lucide-react';
 import Link from 'next/link';
 import { format, formatDistanceToNow } from 'date-fns';
+import { useEffect, useState } from 'react';
 
 export default function ApprenticeDashboard() {
-  const apprentice = users.find(u => u.role === 'Apprentice');
-  if (!apprentice) return <div>Apprentice not found.</div>;
+  const [apprentice, setApprentice] = useState<any>(null);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const userEmail = localStorage.getItem('userEmail');
+      if (userEmail) {
+        const currentUser = users.find(u => u.email === userEmail && u.role === 'Apprentice');
+        setApprentice(currentUser);
+      }
+    }
+  }, []);
+
+  if (!apprentice) return <div>Loading apprentice data...</div>;
 
   const getStatusIcon = (status: string) => {
     switch (status) {

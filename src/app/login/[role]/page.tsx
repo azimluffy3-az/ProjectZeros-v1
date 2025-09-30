@@ -18,6 +18,7 @@ import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Terminal, ArrowLeft } from 'lucide-react';
 import type { Role } from '@/lib/types';
+import { users } from '@/lib/data';
 
 const roleMappings: Record<string, Role> = {
   orchestrator: 'Orchestrator',
@@ -26,11 +27,17 @@ const roleMappings: Record<string, Role> = {
   apprentice: 'Apprentice',
 };
 
+const orchestratorEmails = users.filter(u => u.role === 'Orchestrator').map(u => u.email);
+const operatorEmails = users.filter(u => u.role === 'Operator').map(u => u.email);
+const scorerEmails = users.filter(u => u.role === 'Scorer').map(u => u.email);
+const apprenticeEmails = users.filter(u => u.role === 'Apprentice').map(u => u.email);
+
+
 const validEmailsByRole: Record<Role, string[]> = {
-  Orchestrator: ['admin@gmail.com'],
-  Operator: ['operator@gmail.com'],
-  Scorer: ['scorer@gmail.com'],
-  Apprentice: ['apprentice1@gmail.com', 'apprentice2@gmail.com'],
+  Orchestrator: orchestratorEmails,
+  Operator: operatorEmails,
+  Scorer: scorerEmails,
+  Apprentice: apprenticeEmails,
 };
 
 export default function RoleLoginPage() {
@@ -54,6 +61,10 @@ export default function RoleLoginPage() {
       return;
     }
 
+    if (typeof window !== 'undefined') {
+      localStorage.setItem('userEmail', email);
+    }
+    
     switch (role) {
       case 'Orchestrator':
         router.push('/orchestrator/dashboard');
