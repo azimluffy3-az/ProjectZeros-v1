@@ -11,7 +11,8 @@ import { Switch } from '@/components/ui/switch';
 import { useToast } from '@/hooks/use-toast';
 import { users } from '@/lib/data';
 import type { User } from '@/lib/types';
-import { Camera } from 'lucide-react';
+import { Camera, ArrowLeft } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 export function SettingsPage() {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
@@ -20,6 +21,7 @@ export function SettingsPage() {
   const [isDarkMode, setIsDarkMode] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
+  const router = useRouter();
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -72,9 +74,15 @@ export function SettingsPage() {
 
   return (
     <div className="container mx-auto p-4 md:p-6">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold mb-2">Settings</h1>
-        <p className="text-muted-foreground">Manage your account and preferences.</p>
+       <div className="flex items-center gap-4 mb-8">
+        <Button variant="outline" size="icon" onClick={() => router.back()}>
+          <ArrowLeft className="h-4 w-4" />
+          <span className="sr-only">Back</span>
+        </Button>
+        <div>
+            <h1 className="text-3xl font-bold mb-2">Settings</h1>
+            <p className="text-muted-foreground">Manage your account and preferences.</p>
+        </div>
       </div>
 
       <div className="grid gap-6 md:grid-cols-3">
