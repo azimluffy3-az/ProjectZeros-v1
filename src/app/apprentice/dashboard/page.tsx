@@ -37,8 +37,8 @@ export default function ApprenticeDashboard() {
 
   return (
     <div className="container mx-auto p-4 md:p-6">
-      <h1 className="text-3xl font-bold mb-2">Welcome, {apprentice.name}!</h1>
-      <p className="text-muted-foreground mb-8">Here are your assigned tasks. Keep up the great work!</p>
+      <h1 className="text-3xl font-bold mb-2">My Tasks</h1>
+      <p className="text-muted-foreground mb-8">Here are your assigned tasks, {apprentice.name}. Keep up the great work!</p>
       
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {tasks.map(task => (
