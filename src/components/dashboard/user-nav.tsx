@@ -15,9 +15,11 @@ import Link from "next/link"
 import { useEffect, useState } from "react";
 import type { User } from "@/lib/types";
 import { users } from "@/lib/data";
+import { usePathname } from "next/navigation";
 
 export function UserNav() {
   const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -28,6 +30,12 @@ export function UserNav() {
       }
     }
   }, []);
+
+  const getSettingsLink = () => {
+    if (!currentUser) return '/';
+    const role = currentUser.role.toLowerCase();
+    return `/${role}/settings`;
+  }
 
   return (
     <DropdownMenu>
@@ -48,6 +56,10 @@ export function UserNav() {
             </p>
           </div>
         </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem asChild>
+            <Link href={getSettingsLink()}>Settings</Link>
+        </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuItem asChild>
             <Link href="/login">Logout</Link>
