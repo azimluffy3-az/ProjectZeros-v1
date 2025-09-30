@@ -12,7 +12,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Score, ScoreRecord, Submission } from '@/lib/types';
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
@@ -50,7 +50,7 @@ const SubmissionRow = ({ submission }: { submission: Submission }) => {
 
   return (
     <Collapsible asChild open={isOpen} onOpenChange={setIsOpen}>
-      <>
+      <React.Fragment>
         <TableRow>
           <TableCell>
             <div className="flex items-center gap-2">
@@ -103,7 +103,7 @@ const SubmissionRow = ({ submission }: { submission: Submission }) => {
                 </TableCell>
             </TableRow>
         </CollapsibleContent>
-      </>
+      </React.Fragment>
     </Collapsible>
   )
 }
