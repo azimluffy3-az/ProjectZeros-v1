@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { CreateTaskForm } from '@/components/dashboard/create-task-form';
+import { EditTaskForm } from '@/components/dashboard/edit-task-form';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 
@@ -49,8 +50,9 @@ function TasksTab() {
                       <Button variant="ghost" size="icon"><MoreHorizontal className="h-4 w-4" /></Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent>
-                      <DropdownMenuItem>Edit</DropdownMenuItem>
-                      <DropdownMenuItem>View Submissions</DropdownMenuItem>
+                      <EditTaskForm task={task}>
+                        <DropdownMenuItem onSelect={(e) => e.preventDefault()}>Edit</DropdownMenuItem>
+                      </EditTaskForm>
                       <DropdownMenuItem className="text-red-500">Delete</DropdownMenuItem>
                     </DropdownMenuContent>
                   </DropdownMenu>
