@@ -11,6 +11,9 @@ import {
   SidebarMenuBadge,
   SidebarFooter,
   SidebarInset,
+  SidebarHeader,
+  SidebarGroup,
+  SidebarGroupLabel,
 } from '@/components/ui/sidebar';
 import { LogOut } from 'lucide-react';
 import { Header } from '@/components/dashboard/header';
@@ -55,31 +58,39 @@ export function DashboardLayout({ children, navItems, userRole }: DashboardLayou
     <SidebarProvider>
       <Sidebar>
         <SidebarContent className="flex flex-col">
+          <SidebarHeader>
+            <Logo />
+          </SidebarHeader>
           <div className="flex-1">
-            <SidebarMenu>
-              {navItems.map((item) => (
-                <SidebarMenuItem key={item.href}>
-                  <Link href={item.href}>
-                    <SidebarMenuButton isActive={pathname === item.href} tooltip={item.label}>
-                      <item.icon />
-                      {item.label}
-                      {item.badge && hasNewAnnouncement && <SidebarMenuBadge />}
-                    </SidebarMenuButton>
-                  </Link>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
+             <SidebarGroup>
+                <SidebarGroupLabel>Zeros</SidebarGroupLabel>
+                <SidebarMenu>
+                  {navItems.map((item) => (
+                    <SidebarMenuItem key={item.href}>
+                      <Link href={item.href}>
+                        <SidebarMenuButton isActive={pathname === item.href} tooltip={item.label}>
+                          <item.icon />
+                          {item.label}
+                          {item.badge && hasNewAnnouncement && <SidebarMenuBadge />}
+                        </SidebarMenuButton>
+                      </Link>
+                    </SidebarMenuItem>
+                  ))}
+                </SidebarMenu>
+             </SidebarGroup>
           </div>
-          <SidebarMenu>
-              <SidebarMenuItem>
-                  <Link href="/login">
-                      <SidebarMenuButton>
-                          <LogOut />
-                          Logout
-                      </SidebarMenuButton>
-                  </Link>
-              </SidebarMenuItem>
-          </SidebarMenu>
+          <SidebarFooter>
+            <SidebarMenu>
+                <SidebarMenuItem>
+                    <Link href="/login">
+                        <SidebarMenuButton>
+                            <LogOut />
+                            Logout
+                        </SidebarMenuButton>
+                    </Link>
+                </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarFooter>
         </SidebarContent>
       </Sidebar>
       <SidebarInset>
