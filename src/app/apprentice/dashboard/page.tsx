@@ -1,12 +1,12 @@
 'use client';
 
-import { tasks, users } from '@/lib/data';
+import { tasks, users, submissions } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Clock, CheckCircle, Hourglass } from 'lucide-react';
+import { Clock, CheckCircle, Hourglass, AlertTriangle } from 'lucide-react';
 import Link from 'next/link';
-import { format, formatDistanceToNow } from 'date-fns';
+import { format, formatDistanceToNow, isPast } from 'date-fns';
 import { useEffect, useState } from 'react';
 
 export default function ApprenticeDashboard() {
@@ -23,16 +23,18 @@ export default function ApprenticeDashboard() {
   }, []);
 
   if (!apprentice) return <div>Loading apprentice data...</div>;
+  
+  const getTaskStatus = (taskId: string) => {
+    const submission = submissions.find(s => s.taskId === taskId && s.apprenticeId === apprentice.id);
+    const task = tasks.find(t => t.id === taskId);
 
-  const getStatusIcon = (status: string) => {
-    switch (status) {
-      case 'Completed':
-        return <CheckCircle className="h-4 w-4 text-green-500" />;
-      case 'In Progress':
-        return <Hourglass className="h-4 w-4 text-yellow-500" />;
-      default:
-        return <Clock className="h-4 w-4 text-gray-500" />;
+    if (submission) {
+      return { label: 'Completed', icon: <CheckCircle className="h-4 w-4 text-green-500" />, variant: 'default' } as const;
     }
+    if (task && isPast(new Date(task.deadline))) {
+      return { label: 'Pending', icon: <AlertTriangle className="h-4 w-4 text-red-500" />, variant: 'destructive' } as const;
+    }
+    return { label: 'In Progress', icon: <Hourglass className="h-4 w-4 text-yellow-500" />, variant: 'secondary' } as const;
   };
 
   return (
@@ -41,31 +43,34 @@ export default function ApprenticeDashboard() {
       <p className="text-muted-foreground mb-8">Here are your assigned tasks, {apprentice.name}. Keep up the great work!</p>
       
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {tasks.map(task => (
-          <Card key={task.id} className="flex flex-col">
-            <CardHeader>
-              <div className="flex justify-between items-start">
-                  <CardTitle className="text-lg">{task.title}</CardTitle>
-                  <Badge variant={task.status === 'Completed' ? 'default' : 'secondary'} className="whitespace-nowrap">
-                      {getStatusIcon(task.status)}
-                      <span className="ml-1">{task.status}</span>
-                  </Badge>
-              </div>
-              <CardDescription className="line-clamp-2 pt-2">{task.description}</CardDescription>
-            </CardHeader>
-            <CardContent className="flex-grow">
-              <div className="flex items-center text-sm text-muted-foreground">
-                <Clock className="h-4 w-4 mr-2" />
-                <span>Deadline: {format(new Date(task.deadline), "PPP")} ({formatDistanceToNow(new Date(task.deadline), { addSuffix: true })})</span>
-              </div>
-            </CardContent>
-            <CardFooter>
-              <Button asChild className="w-full">
-                <Link href={`/apprentice/tasks/${task.id}`}>View Task</Link>
-              </Button>
-            </CardFooter>
-          </Card>
-        ))}
+        {tasks.map(task => {
+            const status = getTaskStatus(task.id);
+            return (
+              <Card key={task.id} className="flex flex-col">
+                <CardHeader>
+                  <div className="flex justify-between items-start">
+                      <CardTitle className="text-lg">{task.title}</CardTitle>
+                      <Badge variant={status.variant} className="whitespace-nowrap">
+                          {status.icon}
+                          <span className="ml-1">{status.label}</span>
+                      </Badge>
+                  </div>
+                  <CardDescription className="line-clamp-2 pt-2">{task.description}</CardDescription>
+                </CardHeader>
+                <CardContent className="flex-grow">
+                  <div className="flex items-center text-sm text-muted-foreground">
+                    <Clock className="h-4 w-4 mr-2" />
+                    <span>Deadline: {format(new Date(task.deadline), "PPP")} ({formatDistanceToNow(new Date(task.deadline), { addSuffix: true })})</span>
+                  </div>
+                </CardContent>
+                <CardFooter>
+                  <Button asChild className="w-full">
+                    <Link href={`/apprentice/tasks/${task.id}`}>View Task</Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+            )
+        })}
       </div>
     </div>
   );
