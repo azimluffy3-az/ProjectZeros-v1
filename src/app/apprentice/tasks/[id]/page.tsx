@@ -1,4 +1,6 @@
-import { tasks, submissions } from '@/lib/data';
+'use client';
+
+import { tasks, submissions, users } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
@@ -7,10 +9,26 @@ import { Label } from '@/components/ui/label';
 import { Clock, FileText, Link as LinkIcon, CheckCircle } from 'lucide-react';
 import { format } from 'date-fns';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
+import { useEffect, useState } from 'react';
+import type { User, Submission } from '@/lib/types';
 
 export default function TaskSubmissionPage({ params }: { params: { id: string } }) {
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const userEmail = localStorage.getItem('userEmail');
+      if (userEmail) {
+        const user = users.find(u => u.email === userEmail);
+        setCurrentUser(user || null);
+      }
+    }
+  }, []);
+
   const task = tasks.find(t => t.id === params.id);
-  const submission = submissions.find(s => s.taskId === params.id);
+  const submission = currentUser 
+    ? submissions.find(s => s.taskId === params.id && s.apprenticeId === currentUser.id)
+    : undefined;
 
   if (!task) return <div>Task not found</div>;
 
