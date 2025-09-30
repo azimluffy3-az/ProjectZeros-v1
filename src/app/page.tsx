@@ -16,7 +16,6 @@ function MainNav() {
           </Link>
         </div>
         <div className="flex flex-1 items-center justify-end space-x-2">
-           <ThemeToggle />
           <Button asChild>
             <Link href="/login">Login</Link>
           </Button>
