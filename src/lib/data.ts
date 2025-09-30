@@ -1,4 +1,4 @@
-import type { User, Task, Submission, Announcement } from '@/lib/types';
+import type { User, Task, Submission, Announcement, Message } from '@/lib/types';
 
 export const users: User[] = [
   { id: 'user-1', name: 'Prafulla', email: 'admin@gmail.com', avatar: 'https://picsum.photos/seed/1/100/100', role: 'Orchestrator' },
@@ -106,4 +106,31 @@ export const announcements: Announcement[] = [
     content: 'Welcome to the ZEROS program! We are excited to have you on board. Your first task will be assigned shortly.',
     createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
   }
+];
+
+export const messages: Message[] = [
+    {
+        id: 'msg-1',
+        senderId: 'emp-1',
+        content: 'I have a question about the Market Research task. Can you clarify the scope of "emerging technology"?',
+        createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
+    },
+    {
+        id: 'msg-2',
+        senderId: 'user-1',
+        content: 'Great question. For this task, please focus on technologies that have gained significant traction in the last 12-18 months. Think AI, blockchain, or quantum computing.',
+        createdAt: new Date(Date.now() - 1.5 * 60 * 60 * 1000).toISOString(),
+    },
+    {
+        id: 'msg-3',
+        senderId: 'emp-1',
+        content: 'That helps, thanks! I will focus on AI then.',
+        createdAt: new Date(Date.now() - 1 * 60 * 60 * 1000).toISOString(),
+    },
+    {
+        id: 'msg-4',
+        senderId: 'emp-4',
+        content: 'Hello, I\'m having trouble accessing the figma link for the UI/UX design task.',
+        createdAt: new Date(Date.now() - 30 * 60 * 1000).toISOString(),
+    },
 ];
