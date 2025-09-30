@@ -27,19 +27,6 @@ const roleMappings: Record<string, Role> = {
   apprentice: 'Apprentice',
 };
 
-const orchestratorEmails = users.filter(u => u.role === 'Orchestrator').map(u => u.email);
-const operatorEmails = users.filter(u => u.role === 'Operator').map(u => u.email);
-const scorerEmails = users.filter(u => u.role === 'Scorer').map(u => u.email);
-const apprenticeEmails = users.filter(u => u.role === 'Apprentice').map(u => u.email);
-
-
-const validEmailsByRole: Record<Role, string[]> = {
-  Orchestrator: orchestratorEmails,
-  Operator: operatorEmails,
-  Scorer: scorerEmails,
-  Apprentice: apprenticeEmails,
-};
-
 export default function RoleLoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -55,11 +42,21 @@ export default function RoleLoginPage() {
     e.preventDefault();
     setError('');
 
-    const validEmails = validEmailsByRole[role];
-    if (!validEmails || !validEmails.includes(email) || password !== '123456') {
-      setError('Invalid email or password for this role.');
-      return;
+    const user = users.find(
+      (u) => u.role === role && u.email === email
+    );
+
+    if (!user) {
+        setError('Invalid email for this role.');
+        return;
     }
+
+    const correctPassword = user.password || '123456';
+    if (password !== correctPassword) {
+        setError('Invalid password.');
+        return;
+    }
+
 
     if (typeof window !== 'undefined') {
       localStorage.setItem('userEmail', email);

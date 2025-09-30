@@ -6,6 +6,7 @@ export interface User {
   email: string;
   avatar: string;
   role: Role;
+  password?: string;
 }
 
 export interface Task {

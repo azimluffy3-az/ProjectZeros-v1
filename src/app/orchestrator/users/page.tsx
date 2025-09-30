@@ -41,6 +41,7 @@ import { PlusCircle, Trash2 } from 'lucide-react';
 function AddApprenticeForm({ onAdd }: { onAdd: (user: User) => void }) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [isOpen, setIsOpen] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -50,12 +51,14 @@ function AddApprenticeForm({ onAdd }: { onAdd: (user: User) => void }) {
       id: newId,
       name,
       email,
+      password,
       role: 'Apprentice',
       avatar: `https://picsum.photos/seed/${newId}/100/100`,
     };
     onAdd(newUser);
     setName('');
     setEmail('');
+    setPassword('');
     setIsOpen(false);
   };
 
@@ -97,6 +100,19 @@ function AddApprenticeForm({ onAdd }: { onAdd: (user: User) => void }) {
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
+                className="col-span-3"
+                required
+              />
+            </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+              <Label htmlFor="password" className="text-right">
+                Password
+              </Label>
+              <Input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
                 className="col-span-3"
                 required
               />
