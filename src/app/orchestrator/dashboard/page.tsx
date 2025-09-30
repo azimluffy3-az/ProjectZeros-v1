@@ -102,62 +102,62 @@ const SubmissionRow = ({ submission }: { submission: Submission }) => {
     const validScores = submission.scores?.filter(s => s.scorerId) || [];
 
     return (
-        <Collapsible asChild open={isOpen} onOpenChange={setIsOpen}>
-            <React.Fragment>
+        <React.Fragment>
+        <TableRow>
+            <TableCell>
+                <div className="flex items-center gap-2">
+                <Avatar className="h-8 w-8">
+                    <AvatarImage src={apprentice?.avatar} alt={apprentice?.name} />
+                    <AvatarFallback>{apprentice?.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                <span className="font-medium">{apprentice?.name}</span>
+                </div>
+            </TableCell>
+            <TableCell>{task?.title}</TableCell>
+            <TableCell>{getScorers(submission.scores)}</TableCell>
+            <TableCell>
+                <Badge variant={submission.status === 'Scored' ? 'default' : (submission.status === 'Scoring in Progress' ? 'secondary' : 'outline')}>
+                {submission.status}
+                </Badge>
+            </TableCell>
+            <TableCell className="text-right font-mono">
+                {validScores.length > 0 ? (
+                    <Collapsible open={isOpen} onOpenChange={setIsOpen}>
+                        <CollapsibleTrigger asChild>
+                            <Button variant="ghost" size="sm" className="w-full justify-end">
+                            {getAverageScore(submission.scores)}
+                            {isOpen ? <ChevronUp className="ml-2 h-4 w-4" /> : <ChevronDown className="ml-2 h-4 w-4" />}
+                        </Button>
+                        </CollapsibleTrigger>
+                    </Collapsible>
+                ) : 'N/A'}
+            </TableCell>
+        </TableRow>
+        {isOpen && (
             <TableRow>
-                <TableCell>
-                    <div className="flex items-center gap-2">
-                    <Avatar className="h-8 w-8">
-                        <AvatarImage src={apprentice?.avatar} alt={apprentice?.name} />
-                        <AvatarFallback>{apprentice?.name.charAt(0)}</AvatarFallback>
-                    </Avatar>
-                    <span className="font-medium">{apprentice?.name}</span>
+                <TableCell colSpan={5} className="p-0">
+                    <div className="p-4 bg-muted/50">
+                        <h4 className="font-semibold mb-4 text-base">Detailed Scores</h4>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            {validScores.map((record, index) => (
+                                <div key={index} className="border rounded-lg p-3 bg-background">
+                                    <p className="font-bold mb-2">{getScorer(record.scorerId)?.name} - Total: {calculateTotalScore(record.score)}</p>
+                                    <ul className="text-sm space-y-1">
+                                        {Object.entries(record.score).map(([metric, value]) => (
+                                            <li key={metric} className="flex justify-between">
+                                                <span className="capitalize text-muted-foreground">{metric}:</span>
+                                                <span>{value}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 </TableCell>
-                <TableCell>{task?.title}</TableCell>
-                <TableCell>{getScorers(submission.scores)}</TableCell>
-                <TableCell>
-                    <Badge variant={submission.status === 'Scored' ? 'default' : (submission.status === 'Scoring in Progress' ? 'secondary' : 'outline')}>
-                    {submission.status}
-                    </Badge>
-                </TableCell>
-                <TableCell className="text-right font-mono">
-                    {validScores.length > 0 ? (
-                        <CollapsibleTrigger asChild>
-                             <Button variant="ghost" size="sm" className="w-full justify-end">
-                                {getAverageScore(submission.scores)}
-                                {isOpen ? <ChevronUp className="ml-2 h-4 w-4" /> : <ChevronDown className="ml-2 h-4 w-4" />}
-                            </Button>
-                        </CollapsibleTrigger>
-                    ) : 'N/A'}
-                </TableCell>
             </TableRow>
-            <CollapsibleContent asChild>
-                <TableRow>
-                    <TableCell colSpan={5} className="p-0">
-                        <div className="p-4 bg-muted/50">
-                            <h4 className="font-semibold mb-4 text-base">Detailed Scores</h4>
-                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                                {validScores.map((record, index) => (
-                                    <div key={index} className="border rounded-lg p-3 bg-background">
-                                        <p className="font-bold mb-2">{getScorer(record.scorerId)?.name} - Total: {calculateTotalScore(record.score)}</p>
-                                        <ul className="text-sm space-y-1">
-                                            {Object.entries(record.score).map(([metric, value]) => (
-                                                <li key={metric} className="flex justify-between">
-                                                    <span className="capitalize text-muted-foreground">{metric}:</span>
-                                                    <span>{value}</span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </TableCell>
-                </TableRow>
-            </CollapsibleContent>
-            </React.Fragment>
-        </Collapsible>
+        )}
+        </React.Fragment>
     )
 }
 
