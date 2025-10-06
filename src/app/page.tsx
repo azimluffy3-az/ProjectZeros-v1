@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
-import { CircleCheckBig, Briefcase, Award, Rocket, FileText, Users, ShieldBan, ShieldCheck } from 'lucide-react';
+import { CircleCheckBig, Briefcase, Award, Rocket, FileText, Users, ShieldBan, ShieldCheck, Repeat } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { HeroSection } from '@/components/landing/hero-section';
 import { ThemeToggle } from '@/components/theme-toggle';
@@ -41,18 +41,11 @@ function ProgramPlaybook() {
     { stage: "Mastery", state: "Appears effortless", intent: "Sustain rhythm", action: "Repeat the above cycle with structure and intent — mastery is rhythm with purpose" },
   ];
 
-  const stakeholders = [
-    { role: "Program Orchestrator", title: "Prafulla", description: "Oversees and manages the entire program. Defines the rhythm, ensures alignment across roles, and upholds the tenets of The ZEROS." },
-    { role: "Program Operator", title: "Ops Anchor", description: "Collects task submissions and scores. Manages operations, communication, and cadence for seamless flow." },
-    { role: "Program Scorer", title: "Evaluator", description: "Reviews and scores tasks. Provides meaningful feedback to apprentices for learning and improvement." },
-    { role: "Apprentice", title: "The Heart of the Program", description: "Embarks on the journey of accelerated learning. Receives tasks, executes with discipline, reflects, and grows through feedback." },
-  ];
-  
   const tenets = [
-      { id: 1, text: "Planning is the Gamechanger" },
-      { id: 2, text: "Dignity of Work" },
-      { id: 3, text: "Vulnerability to Say “I Don’t Know”" },
-      { id: 4, text: "Humility to Ask for Help" }
+      { id: 1, title: "Planning is the Gamechanger", description: "Structure is strength. Every great outcome starts with a clear, deliberate plan." },
+      { id: 2, title: "Dignity of Work", description: "Every task matters — excellence is built through respect for the smallest actions." },
+      { id: 3, title: "Vulnerability to Say “I Don’t Know”", description: "True learning begins when we acknowledge our blind spots." },
+      { id: 4, title: "Humility to Ask for Help", description: "Growth thrives on curiosity and collaboration — not ego." }
   ];
   
   const nonTolerables = [
@@ -61,9 +54,24 @@ function ProgramPlaybook() {
       { behavior: "“Full Cup” Mindset", reason: "Stops curiosity — a full cup cannot be refilled." }
   ]
 
+  const operatingRhythm = [
+      { step: "Task Assignment", description: "Apprentices receive a structured challenge or mission." },
+      { step: "Planning Phase", description: "Outline approach, identify unknowns, clarify doubts." },
+      { step: "Execution Window", description: "Deliver with focus, consistency, and self-accountability." },
+      { step: "Scoring Phase", description: "Operator collects; Scorer evaluates and provides insights." },
+      { step: "Reflection & Feedback", description: "Apprentice reviews scores and integrates learnings." },
+      { step: "Reset & Repeat", description: "Begin the next cycle with improved rhythm and intent." },
+  ];
+
+  const cultureCode = [
+    { item: "Consistency", description: "showing up even when motivation fades." },
+    { item: "Clarity", description: "knowing why you’re doing what you’re doing." },
+    { item: "Community", description: "lifting others as you rise." },
+  ];
+
   return (
     <section id="playbook" className="w-full py-12 md:py-24 lg:py-32">
-      <div className="container px-4 md:px-6 space-y-16">
+      <div className="container px-4 md:px-6 space-y-20">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Program Playbook</div>
@@ -79,8 +87,11 @@ function ProgramPlaybook() {
            <Card className="lg:col-span-2">
               <CardHeader>
                 <CardTitle>Program Overview</CardTitle>
+                <CardDescription>Purpose & Philosophy</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
+                 <h3 className="font-semibold">Purpose</h3>
+                 <p className="text-muted-foreground">To build a community of Decision Scientists who demonstrate exceptional Focus, Strength, and Rhythm — not just as professionals, but as disciplined learners and thinkers who bring intent and structure to every challenge.</p>
                  <h3 className="font-semibold">Philosophy</h3>
                  <blockquote className="border-l-2 pl-6 italic text-muted-foreground">“Becoming a ZERO is not about being nothing — it’s about becoming whole.”</blockquote>
                  <p className="text-muted-foreground">The ZEROS is a regime of rhythm, designed to turn curiosity into capability and chaos into clarity. Each cycle within the program reinforces structure, intent, and learning through repeated practice and reflection.</p>
@@ -127,25 +138,6 @@ function ProgramPlaybook() {
              <p className="text-center text-sm text-muted-foreground mt-4 italic">Note: Mastery is not a destination — it’s repeated rhythm executed with structure and humility.</p>
         </div>
         
-        {/* Program Stakeholders */}
-        <div>
-            <h3 className="text-2xl font-bold tracking-tight text-center mb-8">Program Stakeholders</h3>
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {stakeholders.map((stakeholder) => (
-                    <Card key={stakeholder.role}>
-                        <CardHeader>
-                            <CardTitle>{stakeholder.role}</CardTitle>
-                            <CardDescription>{stakeholder.title}</CardDescription>
-                        </CardHeader>
-                        <CardContent>
-                            <p className="text-sm text-muted-foreground">{stakeholder.description}</p>
-                        </CardContent>
-                    </Card>
-                ))}
-            </div>
-            <p className="text-center text-sm text-muted-foreground mt-4 italic">Each role sustains the system — Orchestrator sets the rhythm, Operator maintains it, Scorer validates it, and the Apprentice embodies it.</p>
-        </div>
-        
          {/* Program Tenets */}
         <div>
             <h3 className="text-2xl font-bold tracking-tight text-center mb-8">Program Tenets</h3>
@@ -159,7 +151,8 @@ function ProgramPlaybook() {
                             <div key={tenet.id} className="flex items-start gap-3">
                                 <span className="font-bold text-primary">{tenet.id}.</span>
                                 <div>
-                                    <p className="font-semibold">{tenet.text}</p>
+                                    <p className="font-semibold">{tenet.title}</p>
+                                    <p className="text-sm text-muted-foreground">{tenet.description}</p>
                                 </div>
                             </div>
                         ))}
@@ -190,6 +183,63 @@ function ProgramPlaybook() {
                 </Card>
             </div>
         </div>
+
+        {/* Operating Rhythm */}
+        <div>
+            <h3 className="text-2xl font-bold tracking-tight text-center mb-8">Operating Rhythm: The ZERO Cycle</h3>
+            <div className="relative">
+                <div className="absolute left-1/2 top-0 bottom-0 w-px bg-border -translate-x-1/2"></div>
+                {operatingRhythm.map((item, index) => (
+                    <div key={item.step} className="relative flex items-center justify-center my-8">
+                        <div className="absolute left-1/2 -translate-x-1/2 bg-background p-1 rounded-full border">
+                            <Repeat className="h-5 w-5 text-primary" />
+                        </div>
+                        <div className={`w-[calc(50%-2.5rem)] px-4 ${index % 2 === 0 ? 'text-right' : 'text-left'}`}>
+                            <Card className={`text-left inline-block`}>
+                                <CardHeader className="p-4">
+                                    <CardTitle className="text-base">{index + 1}. {item.step}</CardTitle>
+                                </CardHeader>
+                                <CardContent className="p-4 pt-0">
+                                    <p className="text-sm text-muted-foreground">{item.description}</p>
+                                </CardContent>
+                            </Card>
+                        </div>
+                         <div className={`w-[calc(50%-2.5rem)] px-4 ${index % 2 !== 0 ? 'text-right' : 'text-left'}`}>
+                           {/* Placeholder for alignment */}
+                        </div>
+                    </div>
+                ))}
+            </div>
+             <p className="text-center text-sm text-muted-foreground mt-4 italic">Each iteration strengthens focus, rhythm, and humility — the marks of a true ZERO.</p>
+        </div>
+
+        {/* Culture Code */}
+        <div>
+            <h3 className="text-2xl font-bold tracking-tight text-center mb-8">Culture Code</h3>
+             <Card className="max-w-3xl mx-auto">
+                <CardContent className="p-6">
+                    <blockquote className="text-center text-lg italic text-foreground mb-6">“Discipline over Desire. Structure over Speed. Humility over Hype.”</blockquote>
+                    <ul className="space-y-2">
+                        {cultureCode.map(item => (
+                            <li key={item.item} className="flex items-center">
+                                <span className="font-semibold text-primary w-24">{item.item}:</span>
+                                <span className="text-muted-foreground">{item.description}</span>
+                            </li>
+                        ))}
+                    </ul>
+                    <p className="text-center text-sm text-muted-foreground mt-6 italic">Becoming a ZERO means mastering intent, not just output. It’s a rhythm of learning, doing, reflecting, and repeating — with purpose.</p>
+                </CardContent>
+            </Card>
+        </div>
+
+         {/* Evolution */}
+        <div className="text-center">
+            <h3 className="text-2xl font-bold tracking-tight mb-4">Reflection & Continuous Evolution</h3>
+            <p className="max-w-3xl mx-auto text-muted-foreground">
+                The ZEROS is a living system — it evolves with every cycle as apprentices share learnings, scorers and operators refine the structure, and the orchestrator tunes the ecosystem to keep the rhythm alive. This evolution ensures that The ZEROS never becomes static; it remains in motion, just like growth itself.
+            </p>
+        </div>
+
 
       </div>
     </section>
