@@ -1,6 +1,6 @@
 
 'use client';
-import { submissions, tasks, users } from '@/lib/data';
+import { submissions, tasks as initialTasks, users } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import {
   Table,
@@ -23,16 +23,16 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { CreateTaskForm } from '@/components/dashboard/create-task-form';
 import { EditTaskForm } from '@/components/dashboard/edit-task-form';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Score, ScoreRecord, Submission } from '@/lib/types';
+import { Score, ScoreRecord, Submission, Task } from '@/lib/types';
 import React, { useState } from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 
-function TasksTab() {
+function TasksTab({ tasks, onAddTask }: { tasks: Task[], onAddTask: (task: Task) => void }) {
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
         <h2 className="text-2xl font-bold">Manage Tasks</h2>
-        <CreateTaskForm />
+        <CreateTaskForm onAddTask={onAddTask} />
       </div>
        <div className="rounded-lg border">
         <Table>
@@ -73,7 +73,7 @@ function TasksTab() {
 const SubmissionRow = ({ submission }: { submission: Submission }) => {
     const [isOpen, setIsOpen] = useState(false);
     const getApprentice = (id: string) => users.find(u => u.id === id);
-    const getTask = (id:string) => tasks.find(t => t.id === id);
+    const getTask = (id:string) => initialTasks.find(t => t.id === id);
     const getScorer = (id: string | undefined) => users.find(u => u.id === id);
 
     const calculateTotalScore = (score: Score) => {
@@ -189,6 +189,11 @@ function SubmissionsTab() {
 
 export default function OrchestratorDashboard() {
   const orchestrator = users.find(u => u.role === 'Orchestrator');
+  const [tasks, setTasks] = useState<Task[]>(initialTasks);
+
+  const handleAddTask = (newTask: Task) => {
+    setTasks((prevTasks) => [...prevTasks, newTask]);
+  };
 
   return (
     <div className="container mx-auto p-4 md:p-6">
@@ -201,7 +206,7 @@ export default function OrchestratorDashboard() {
           <TabsTrigger value="submissions">Submissions</TabsTrigger>
         </TabsList>
         <TabsContent value="tasks" className="mt-6">
-          <TasksTab />
+          <TasksTab tasks={tasks} onAddTask={handleAddTask} />
         </TabsContent>
         <TabsContent value="submissions" className="mt-6">
           <SubmissionsTab />
