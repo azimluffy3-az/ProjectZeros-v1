@@ -1,4 +1,6 @@
 
+'use client';
+import React from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -7,6 +9,7 @@ import { Logo } from '@/components/logo';
 import { HeroSection } from '@/components/landing/hero-section';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { cn } from '@/lib/utils';
 
 
 function MainNav() {
@@ -71,10 +74,10 @@ function ProgramPlaybook() {
 
   return (
     <section id="playbook" className="w-full py-12 md:py-24 lg:py-32">
-      <div className="container px-4 md:px-6 space-y-20">
+      <div className="container px-4 md:px-6 space-y-24">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
-          <div className="space-y-2">
-            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Program Playbook</div>
+          <div className="space-y-3">
+            <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm font-medium">Program Playbook</div>
             <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">The ZEROS: Journey to Become One</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
               A transformative journey to build Decision Scientists with extraordinary Focus, Strength, and Rhythm.
@@ -83,43 +86,53 @@ function ProgramPlaybook() {
         </div>
 
         {/* Program Overview & Objective */}
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-           <Card className="lg:col-span-2">
-              <CardHeader>
-                <CardTitle>Program Overview</CardTitle>
-                <CardDescription>Purpose & Philosophy</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                 <h3 className="font-semibold">Purpose</h3>
-                 <p className="text-muted-foreground">To build a community of Decision Scientists who demonstrate exceptional Focus, Strength, and Rhythm — not just as professionals, but as disciplined learners and thinkers who bring intent and structure to every challenge.</p>
-                 <h3 className="font-semibold">Philosophy</h3>
-                 <blockquote className="border-l-2 pl-6 italic text-muted-foreground">“Becoming a ZERO is not about being nothing — it’s about becoming whole.”</blockquote>
-                 <p className="text-muted-foreground">The ZEROS is a regime of rhythm, designed to turn curiosity into capability and chaos into clarity. Each cycle within the program reinforces structure, intent, and learning through repeated practice and reflection.</p>
-              </CardContent>
-            </Card>
-            <Card>
-              <CardHeader>
-                <CardTitle>Program Objective</CardTitle>
-                <CardDescription>The program aims to shape individuals who operate with discipline, humility, and continuous curiosity.</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                 <p className="flex items-center"><CircleCheckBig className="h-5 w-5 mr-3 text-primary"/>Build Focus</p>
-                 <p className="flex items-center"><CircleCheckBig className="h-5 w-5 mr-3 text-primary"/>Build Strength</p>
-                 <p className="flex items-center"><CircleCheckBig className="h-5 w-5 mr-3 text-primary"/>Build Rhythm</p>
-              </CardContent>
-            </Card>
+        <div className="space-y-12">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+                <h3 className="text-2xl font-bold tracking-tight">1. Program Overview</h3>
+            </div>
+            <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+                <Card className="lg:col-span-2">
+                    <CardHeader>
+                        <CardTitle>Purpose & Philosophy</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        <div>
+                            <h4 className="font-semibold text-base mb-1">Purpose</h4>
+                            <p className="text-muted-foreground">To build a community of Decision Scientists who demonstrate exceptional Focus, Strength, and Rhythm — not just as professionals, but as disciplined learners and thinkers who bring intent and structure to every challenge.</p>
+                        </div>
+                        <div>
+                            <h4 className="font-semibold text-base mb-1">Philosophy</h4>
+                            <p className="text-muted-foreground">The ZEROS is a regime of rhythm, designed to turn curiosity into capability and chaos into clarity. Each cycle within the program reinforces structure, intent, and learning through repeated practice and reflection.</p>
+                             <blockquote className="mt-4 border-l-2 pl-4 italic text-muted-foreground">“Becoming a ZERO is not about being nothing — it’s about becoming whole.”</blockquote>
+                        </div>
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardTitle>Program Objective</CardTitle>
+                        <CardDescription>The program aims to shape individuals who operate with discipline, humility, and continuous curiosity.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        <p className="flex items-start gap-3"><CircleCheckBig className="h-5 w-5 mt-0.5 shrink-0 text-primary"/><span><span className="font-semibold">Build Focus:</span> Train the mind to concentrate deeply and eliminate distractions.</span></p>
+                        <p className="flex items-start gap-3"><CircleCheckBig className="h-5 w-5 mt-0.5 shrink-0 text-primary"/><span><span className="font-semibold">Build Strength:</span> Strengthen the analytical muscle through deliberate, repeated practice.</span></p>
+                        <p className="flex items-start gap-3"><CircleCheckBig className="h-5 w-5 mt-0.5 shrink-0 text-primary"/><span><span className="font-semibold">Build Rhythm:</span> Ingrain habits of consistency, discipline, and planning.</span></p>
+                    </CardContent>
+                </Card>
+            </div>
         </div>
 
         {/* Program Design */}
-         <div>
-            <h3 className="text-2xl font-bold tracking-tight text-center mb-8">Program Design: The Journey to Become One</h3>
+         <div className="space-y-8">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+                <h3 className="text-2xl font-bold tracking-tight">2. Program Design: The Journey to Become One</h3>
+            </div>
             <Card>
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead>Stage</TableHead>
-                      <TableHead>State of Learner</TableHead>
-                      <TableHead>Design Intent</TableHead>
+                      <TableHead className="w-1/6">Stage</TableHead>
+                      <TableHead className="w-1/4">State of Learner</TableHead>
+                      <TableHead className="w-1/4">Design Intent</TableHead>
                       <TableHead>Learning Action</TableHead>
                     </TableRow>
                   </TableHeader>
@@ -135,12 +148,14 @@ function ProgramPlaybook() {
                   </TableBody>
                 </Table>
             </Card>
-             <p className="text-center text-sm text-muted-foreground mt-4 italic">Note: Mastery is not a destination — it’s repeated rhythm executed with structure and humility.</p>
+             <p className="text-center text-sm text-muted-foreground italic">Note: Mastery is not a destination — it’s repeated rhythm executed with structure and humility.</p>
         </div>
         
          {/* Program Tenets */}
-        <div>
-            <h3 className="text-2xl font-bold tracking-tight text-center mb-8">Program Tenets</h3>
+        <div className="space-y-8">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+                 <h3 className="text-2xl font-bold tracking-tight">3. Program Tenets</h3>
+            </div>
             <div className="grid gap-8 md:grid-cols-2">
                 <Card>
                     <CardHeader>
@@ -149,7 +164,7 @@ function ProgramPlaybook() {
                     <CardContent className="space-y-4">
                         {tenets.map(tenet => (
                             <div key={tenet.id} className="flex items-start gap-3">
-                                <span className="font-bold text-primary">{tenet.id}.</span>
+                                <span className="font-bold text-lg text-primary">{tenet.id}.</span>
                                 <div>
                                     <p className="font-semibold">{tenet.title}</p>
                                     <p className="text-sm text-muted-foreground">{tenet.description}</p>
@@ -185,56 +200,69 @@ function ProgramPlaybook() {
         </div>
 
         {/* Operating Rhythm */}
-        <div>
-            <h3 className="text-2xl font-bold tracking-tight text-center mb-8">Operating Rhythm: The ZERO Cycle</h3>
-            <div className="relative">
-                <div className="absolute left-1/2 top-0 bottom-0 w-px bg-border -translate-x-1/2"></div>
-                {operatingRhythm.map((item, index) => (
-                    <div key={item.step} className="relative flex items-center justify-center my-8">
-                        <div className="absolute left-1/2 -translate-x-1/2 bg-background p-1 rounded-full border">
-                            <Repeat className="h-5 w-5 text-primary" />
-                        </div>
-                        <div className={`w-[calc(50%-2.5rem)] px-4 ${index % 2 === 0 ? 'text-right' : 'text-left'}`}>
-                            <Card className={`text-left inline-block`}>
-                                <CardHeader className="p-4">
-                                    <CardTitle className="text-base">{index + 1}. {item.step}</CardTitle>
-                                </CardHeader>
-                                <CardContent className="p-4 pt-0">
-                                    <p className="text-sm text-muted-foreground">{item.description}</p>
-                                </CardContent>
-                            </Card>
-                        </div>
-                         <div className={`w-[calc(50%-2.5rem)] px-4 ${index % 2 !== 0 ? 'text-right' : 'text-left'}`}>
-                           {/* Placeholder for alignment */}
-                        </div>
-                    </div>
-                ))}
+        <div className="space-y-8">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+                <h3 className="text-2xl font-bold tracking-tight">4. Operating Rhythm: The ZERO Cycle</h3>
             </div>
-             <p className="text-center text-sm text-muted-foreground mt-4 italic">Each iteration strengthens focus, rhythm, and humility — the marks of a true ZERO.</p>
+            <div className="relative">
+                {/* Vertical Line */}
+                <div className="absolute left-1/2 top-0 bottom-0 w-px bg-border -translate-x-1/2 hidden md:block"></div>
+                
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+                    {operatingRhythm.map((item, index) => (
+                        <React.Fragment key={item.step}>
+                            {/* Content Card */}
+                            <div className={cn(
+                                "relative",
+                                index % 2 === 0 ? "md:text-right" : "md:text-left"
+                            )}>
+                                <div className="md:absolute top-1/2 -translate-y-1/2 hidden md:block" style={index % 2 === 0 ? { right: 'calc(100% + 1.5rem)' } : { left: 'calc(100% + 1.5rem)' }}>
+                                    <div className="bg-background p-2 rounded-full border">
+                                        <Repeat className="h-5 w-5 text-primary" />
+                                    </div>
+                                </div>
+                                <Card className="text-left">
+                                    <CardHeader>
+                                        <CardTitle className="text-base">{index + 1}. {item.step}</CardTitle>
+                                    </CardHeader>
+                                    <CardContent>
+                                        <p className="text-sm text-muted-foreground">{item.description}</p>
+                                    </CardContent>
+                                </Card>
+                            </div>
+                            {/* Empty div for spacing on the other side */}
+                            <div className="hidden md:block"></div>
+                        </React.Fragment>
+                    ))}
+                </div>
+            </div>
+             <p className="text-center text-sm text-muted-foreground italic pt-4">Each iteration strengthens focus, rhythm, and humility — the marks of a true ZERO.</p>
         </div>
 
         {/* Culture Code */}
-        <div>
-            <h3 className="text-2xl font-bold tracking-tight text-center mb-8">Culture Code</h3>
+        <div className="space-y-8">
+            <div className="flex flex-col items-center justify-center space-y-4 text-center">
+                <h3 className="text-2xl font-bold tracking-tight">5. Culture Code</h3>
+            </div>
              <Card className="max-w-3xl mx-auto">
-                <CardContent className="p-6">
-                    <blockquote className="text-center text-lg italic text-foreground mb-6">“Discipline over Desire. Structure over Speed. Humility over Hype.”</blockquote>
-                    <ul className="space-y-2">
+                <CardContent className="p-8">
+                    <blockquote className="text-center text-lg italic text-foreground mb-8">“Discipline over Desire. Structure over Speed. Humility over Hype.”</blockquote>
+                    <ul className="space-y-4 text-center md:text-left">
                         {cultureCode.map(item => (
-                            <li key={item.item} className="flex items-center">
-                                <span className="font-semibold text-primary w-24">{item.item}:</span>
+                            <li key={item.item} className="flex flex-col md:flex-row items-center">
+                                <span className="font-semibold text-primary md:w-28 md:text-right md:mr-4">{item.item}:</span>
                                 <span className="text-muted-foreground">{item.description}</span>
                             </li>
                         ))}
                     </ul>
-                    <p className="text-center text-sm text-muted-foreground mt-6 italic">Becoming a ZERO means mastering intent, not just output. It’s a rhythm of learning, doing, reflecting, and repeating — with purpose.</p>
+                    <p className="text-center text-sm text-muted-foreground mt-8 italic">Becoming a ZERO means mastering intent, not just output. It’s a rhythm of learning, doing, reflecting, and repeating — with purpose.</p>
                 </CardContent>
             </Card>
         </div>
 
          {/* Evolution */}
-        <div className="text-center">
-            <h3 className="text-2xl font-bold tracking-tight mb-4">Reflection & Continuous Evolution</h3>
+        <div className="text-center space-y-4">
+             <h3 className="text-2xl font-bold tracking-tight">6. Reflection & Continuous Evolution</h3>
             <p className="max-w-3xl mx-auto text-muted-foreground">
                 The ZEROS is a living system — it evolves with every cycle as apprentices share learnings, scorers and operators refine the structure, and the orchestrator tunes the ecosystem to keep the rhythm alive. This evolution ensures that The ZEROS never becomes static; it remains in motion, just like growth itself.
             </p>
