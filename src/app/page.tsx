@@ -120,7 +120,7 @@ function RolesSection() {
                 <div className="inline-block rounded-lg bg-background px-3 py-1 text-sm">Roles &amp; Responsibilities</div>
                 <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">Meet the Stakeholders</h2>
                 <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-                    Each role is critical to the success of the ZEROS program. Our platform provides tailored tools and views for every stakeholder.
+                    Each role is critical to the success of the ZEROS program, with unique responsibilities that contribute to our shared goals.
                 </p>
             </div>
         </div>
