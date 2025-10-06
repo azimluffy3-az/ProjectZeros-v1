@@ -19,6 +19,17 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { CreateTaskForm } from '@/components/dashboard/create-task-form';
 import { EditTaskForm } from '@/components/dashboard/edit-task-form';
@@ -27,7 +38,7 @@ import { Score, ScoreRecord, Submission, Task } from '@/lib/types';
 import React, { useState } from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 
-function TasksTab({ tasks, onAddTask }: { tasks: Task[], onAddTask: (task: Task) => void }) {
+function TasksTab({ tasks, onAddTask, onEditTask, onDeleteTask }: { tasks: Task[], onAddTask: (task: Task) => void, onEditTask: (task: Task) => void, onDeleteTask: (taskId: string) => void }) {
   return (
     <div className="space-y-4">
       <div className="flex justify-between items-center">
@@ -54,10 +65,31 @@ function TasksTab({ tasks, onAddTask }: { tasks: Task[], onAddTask: (task: Task)
                       <Button variant="ghost" size="icon"><MoreHorizontal className="h-4 w-4" /></Button>
                     </DropdownMenuTrigger>
                     <DropdownMenuContent>
-                      <EditTaskForm task={task}>
+                      <EditTaskForm task={task} onEditTask={onEditTask}>
                         <DropdownMenuItem onSelect={(e) => e.preventDefault()}>Edit</DropdownMenuItem>
                       </EditTaskForm>
-                      <DropdownMenuItem className="text-red-500">Delete</DropdownMenuItem>
+                       <AlertDialog>
+                        <AlertDialogTrigger asChild>
+                           <DropdownMenuItem className="text-red-500" onSelect={(e) => e.preventDefault()}>
+                              Delete
+                            </DropdownMenuItem>
+                        </AlertDialogTrigger>
+                        <AlertDialogContent>
+                          <AlertDialogHeader>
+                            <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
+                            <AlertDialogDescription>
+                              This action cannot be undone. This will permanently delete the task
+                              "{task.title}".
+                            </AlertDialogDescription>
+                          </AlertDialogHeader>
+                          <AlertDialogFooter>
+                            <AlertDialogCancel>Cancel</AlertDialogCancel>
+                            <AlertDialogAction onClick={() => onDeleteTask(task.id)}>
+                              Delete Task
+                            </AlertDialogAction>
+                          </AlertDialogFooter>
+                        </AlertDialogContent>
+                      </AlertDialog>
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </TableCell>
@@ -195,6 +227,17 @@ export default function OrchestratorDashboard() {
     setTasks((prevTasks) => [...prevTasks, newTask]);
   };
 
+  const handleEditTask = (updatedTask: Task) => {
+    setTasks((prevTasks) =>
+      prevTasks.map((task) => (task.id === updatedTask.id ? updatedTask : task))
+    );
+  };
+
+  const handleDeleteTask = (taskId: string) => {
+    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
+  };
+
+
   return (
     <div className="container mx-auto p-4 md:p-6">
       <h1 className="text-3xl font-bold mb-2">Welcome, {orchestrator?.name}!</h1>
@@ -206,7 +249,7 @@ export default function OrchestratorDashboard() {
           <TabsTrigger value="submissions">Submissions</TabsTrigger>
         </TabsList>
         <TabsContent value="tasks" className="mt-6">
-          <TasksTab tasks={tasks} onAddTask={handleAddTask} />
+          <TasksTab tasks={tasks} onAddTask={handleAddTask} onEditTask={handleEditTask} onDeleteTask={handleDeleteTask} />
         </TabsContent>
         <TabsContent value="submissions" className="mt-6">
           <SubmissionsTab />
