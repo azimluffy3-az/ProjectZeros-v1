@@ -1,11 +1,13 @@
 
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { CircleCheckBig, Briefcase, Award, Rocket, FileText, Users } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { CircleCheckBig, Briefcase, Award, Rocket, FileText, Users, ShieldBan, ShieldCheck } from 'lucide-react';
 import { Logo } from '@/components/logo';
 import { HeroSection } from '@/components/landing/hero-section';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+
 
 function MainNav() {
   return (
@@ -30,57 +32,165 @@ function MainNav() {
 
 
 function ProgramPlaybook() {
-  const objectives = [
-    "Foster a culture of continuous learning and growth.",
-    "Provide hands-on experience with real-world projects.",
-    "Develop professional and technical skills in apprentices.",
-    "Create a structured pathway for talent development.",
+  const journeyStages = [
+    { stage: "Not Aware", state: "Unfamiliar with the skill", intent: "Introduce with clarity", action: "Use stories, relatable examples, and foundational content" },
+    { stage: "Introduced", state: "Conceptual understanding", intent: "Build curiosity", action: "Practice atomic skill units through short, frequent exercises" },
+    { stage: "Don’t Like (Hustle Bridge)", state: "Faces resistance", intent: "Build resilience", action: "Strengthen fundamentals through repetition and reflection" },
+    { stage: "Like", state: "Finds flow and enjoyment", intent: "Create lifestyle integration", action: "Make it a daily habit; express through social media, projects, and outputs" },
+    { stage: "Proud", state: "Gains confidence", intent: "Reinforce growth", action: "Replicate real deliverables; seek validation and feedback" },
+    { stage: "Mastery", state: "Appears effortless", intent: "Sustain rhythm", action: "Repeat the above cycle with structure and intent — mastery is rhythm with purpose" },
   ];
+
+  const stakeholders = [
+    { role: "Program Orchestrator", title: "Prafulla", description: "Oversees and manages the entire program. Defines the rhythm, ensures alignment across roles, and upholds the tenets of The ZEROS." },
+    { role: "Program Operator", title: "Ops Anchor", description: "Collects task submissions and scores. Manages operations, communication, and cadence for seamless flow." },
+    { role: "Program Scorer", title: "Evaluator", description: "Reviews and scores tasks. Provides meaningful feedback to apprentices for learning and improvement." },
+    { role: "Apprentice", title: "The Heart of the Program", description: "Embarks on the journey of accelerated learning. Receives tasks, executes with discipline, reflects, and grows through feedback." },
+  ];
+  
+  const tenets = [
+      { id: 1, text: "Planning is the Gamechanger" },
+      { id: 2, text: "Dignity of Work" },
+      { id: 3, text: "Vulnerability to Say “I Don’t Know”" },
+      { id: 4, text: "Humility to Ask for Help" }
+  ];
+  
+  const nonTolerables = [
+      { behavior: "Misbehavior", reason: "Breaks trust and respect across the ecosystem." },
+      { behavior: "Dishonesty", reason: "Erodes credibility and corrupts the spirit of growth." },
+      { behavior: "“Full Cup” Mindset", reason: "Stops curiosity — a full cup cannot be refilled." }
+  ]
 
   return (
     <section id="playbook" className="w-full py-12 md:py-24 lg:py-32">
-      <div className="container px-4 md:px-6">
+      <div className="container px-4 md:px-6 space-y-16">
         <div className="flex flex-col items-center justify-center space-y-4 text-center">
           <div className="space-y-2">
             <div className="inline-block rounded-lg bg-secondary px-3 py-1 text-sm">Program Playbook</div>
-            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">Program Overview</h2>
+            <h2 className="text-3xl font-bold tracking-tighter sm:text-5xl">The ZEROS: Journey to Become One</h2>
             <p className="max-w-[900px] text-muted-foreground md:text-xl/relaxed lg:text-base/relaxed xl:text-xl/relaxed">
-              The ZEROS program is an intensive apprenticeship designed to cultivate top-tier talent. This platform provides a comprehensive, modular solution to manage every aspect of the journey, from onboarding to deliverable scoring.
+              A transformative journey to build Decision Scientists with extraordinary Focus, Strength, and Rhythm.
             </p>
           </div>
         </div>
-        <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:max-w-none lg:grid-cols-2 mt-12">
-            <Card>
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                        <Rocket className="w-6 h-6 text-primary"/>
-                        Program Objectives
-                    </CardTitle>
-                </CardHeader>
-                <CardContent>
-                    <ul className="space-y-4">
-                        {objectives.map((obj, index) => (
-                            <li key={index} className="flex items-start gap-3">
-                                <CircleCheckBig className="w-5 h-5 text-green-500 mt-1 flex-shrink-0" />
-                                <span>{obj}</span>
-                            </li>
-                        ))}
-                    </ul>
-                </CardContent>
+
+        {/* Program Overview & Objective */}
+        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+           <Card className="lg:col-span-2">
+              <CardHeader>
+                <CardTitle>Program Overview</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                 <h3 className="font-semibold">Philosophy</h3>
+                 <blockquote className="border-l-2 pl-6 italic text-muted-foreground">“Becoming a ZERO is not about being nothing — it’s about becoming whole.”</blockquote>
+                 <p className="text-muted-foreground">The ZEROS is a regime of rhythm, designed to turn curiosity into capability and chaos into clarity. Each cycle within the program reinforces structure, intent, and learning through repeated practice and reflection.</p>
+              </CardContent>
             </Card>
             <Card>
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2">
-                        <Briefcase className="w-6 h-6 text-primary"/>
-                        Program Design
-                    </CardTitle>
-                </CardHeader>
-                <CardContent className="space-y-4 text-muted-foreground">
-                    <p>The program is structured into distinct modules, each with specific learning goals and deliverables. Apprentices progress through these modules, receiving continuous feedback and evaluation. </p>
-                    <p>This platform automates task assignment, submission, and scoring, ensuring a seamless and efficient experience for all participants.</p>
-                </CardContent>
+              <CardHeader>
+                <CardTitle>Program Objective</CardTitle>
+                <CardDescription>The program aims to shape individuals who operate with discipline, humility, and continuous curiosity.</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-3">
+                 <p className="flex items-center"><CircleCheckBig className="h-5 w-5 mr-3 text-primary"/>Build Focus</p>
+                 <p className="flex items-center"><CircleCheckBig className="h-5 w-5 mr-3 text-primary"/>Build Strength</p>
+                 <p className="flex items-center"><CircleCheckBig className="h-5 w-5 mr-3 text-primary"/>Build Rhythm</p>
+              </CardContent>
             </Card>
         </div>
+
+        {/* Program Design */}
+         <div>
+            <h3 className="text-2xl font-bold tracking-tight text-center mb-8">Program Design: The Journey to Become One</h3>
+            <Card>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Stage</TableHead>
+                      <TableHead>State of Learner</TableHead>
+                      <TableHead>Design Intent</TableHead>
+                      <TableHead>Learning Action</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {journeyStages.map((item) => (
+                      <TableRow key={item.stage}>
+                        <TableCell className="font-medium">{item.stage}</TableCell>
+                        <TableCell>{item.state}</TableCell>
+                        <TableCell>{item.intent}</TableCell>
+                        <TableCell>{item.action}</TableCell>
+                      </TableRow>
+                    ))}
+                  </TableBody>
+                </Table>
+            </Card>
+             <p className="text-center text-sm text-muted-foreground mt-4 italic">Note: Mastery is not a destination — it’s repeated rhythm executed with structure and humility.</p>
+        </div>
+        
+        {/* Program Stakeholders */}
+        <div>
+            <h3 className="text-2xl font-bold tracking-tight text-center mb-8">Program Stakeholders</h3>
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                {stakeholders.map((stakeholder) => (
+                    <Card key={stakeholder.role}>
+                        <CardHeader>
+                            <CardTitle>{stakeholder.role}</CardTitle>
+                            <CardDescription>{stakeholder.title}</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <p className="text-sm text-muted-foreground">{stakeholder.description}</p>
+                        </CardContent>
+                    </Card>
+                ))}
+            </div>
+            <p className="text-center text-sm text-muted-foreground mt-4 italic">Each role sustains the system — Orchestrator sets the rhythm, Operator maintains it, Scorer validates it, and the Apprentice embodies it.</p>
+        </div>
+        
+         {/* Program Tenets */}
+        <div>
+            <h3 className="text-2xl font-bold tracking-tight text-center mb-8">Program Tenets</h3>
+            <div className="grid gap-8 md:grid-cols-2">
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2"><ShieldCheck className="h-6 w-6 text-green-500" /> Core Tenets</CardTitle>
+                    </CardHeader>
+                    <CardContent className="space-y-4">
+                        {tenets.map(tenet => (
+                            <div key={tenet.id} className="flex items-start gap-3">
+                                <span className="font-bold text-primary">{tenet.id}.</span>
+                                <div>
+                                    <p className="font-semibold">{tenet.text}</p>
+                                </div>
+                            </div>
+                        ))}
+                    </CardContent>
+                </Card>
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="flex items-center gap-2"><ShieldBan className="h-6 w-6 text-destructive" /> Non-Tolerables</CardTitle>
+                    </CardHeader>
+                    <CardContent>
+                         <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>Behavior</TableHead>
+                                    <TableHead>Why It’s Non-Negotiable</TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {nonTolerables.map((item) => (
+                                <TableRow key={item.behavior}>
+                                    <TableCell className="font-medium">{item.behavior}</TableCell>
+                                    <TableCell>{item.reason}</TableCell>
+                                </TableRow>
+                                ))}
+                            </TableBody>
+                        </Table>
+                    </CardContent>
+                </Card>
+            </div>
+        </div>
+
       </div>
     </section>
   );
