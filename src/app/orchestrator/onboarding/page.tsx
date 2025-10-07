@@ -15,7 +15,8 @@ import type { User } from '@/lib/types';
 type OnboardedUser = {
   id: string;
   name: string;
-  employeeId: string;
+  email: string;
+  password?: string;
   onboardedAt: string;
 };
 
@@ -35,18 +36,18 @@ export default function OnboardingPage() {
     // For now, we'll simulate by updating localStorage.
     
     const newApprentice: User = {
-      id: onboardedUser.employeeId,
+      id: `emp-${Date.now()}`,
       name: onboardedUser.name,
-      email: `${onboardedUser.name.toLowerCase().replace(' ', '.')}@example.com`,
-      avatar: `https://picsum.photos/seed/${onboardedUser.employeeId}/100/100`,
+      email: onboardedUser.email,
+      avatar: `https://picsum.photos/seed/${onboardedUser.email}/100/100`,
       role: 'Apprentice',
-      password: '123456' // A default password
+      password: onboardedUser.password || '123456' // A default password
     };
     
     // In a real app, you would fetch users from a single source of truth.
     // Here we just add it to our mock data array to simulate.
     const currentUsers = initialUsers;
-    const userExists = currentUsers.find(u => u.id === newApprentice.id);
+    const userExists = currentUsers.find(u => u.email === newApprentice.email);
 
     if (userExists) {
         toast({
@@ -96,7 +97,7 @@ export default function OnboardingPage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Full Name</TableHead>
-                  <TableHead>Employee ID</TableHead>
+                  <TableHead>Email</TableHead>
                   <TableHead>Onboarded At</TableHead>
                   <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
@@ -106,7 +107,7 @@ export default function OnboardingPage() {
                   onboardedUsers.map((user) => (
                     <TableRow key={user.id}>
                       <TableCell className="font-medium">{user.name}</TableCell>
-                      <TableCell>{user.employeeId}</TableCell>
+                      <TableCell>{user.email}</TableCell>
                       <TableCell>{format(new Date(user.onboardedAt), 'PPP p')}</TableCell>
                       <TableCell className="text-right">
                         <Button size="sm" onClick={() => approveApprentice(user)}>

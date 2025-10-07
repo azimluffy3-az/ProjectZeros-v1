@@ -11,16 +11,19 @@ import Link from 'next/link';
 import { Logo } from '@/components/logo';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
+import { Eye, EyeOff } from 'lucide-react';
 
 export default function OnboardingPage() {
   const router = useRouter();
   const { toast } = useToast();
   const [name, setName] = useState('');
-  const [employeeId, setEmployeeId] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [agreed, setAgreed] = useState(false);
 
   const handleCompleteOnboarding = () => {
-    if (!name || !employeeId || !agreed) {
+    if (!name || !email || !password || !agreed) {
       toast({
         title: 'Incomplete Form',
         description: 'Please fill out all fields and agree to the terms.',
@@ -32,7 +35,8 @@ export default function OnboardingPage() {
     const newOnboardedUser = {
       id: `onboard-${Date.now()}`,
       name,
-      employeeId,
+      email,
+      password,
       onboardedAt: new Date().toISOString(),
     };
 
@@ -69,8 +73,23 @@ export default function OnboardingPage() {
                 <Input id="name" placeholder="Enter your full name" value={name} onChange={(e) => setName(e.target.value)} />
             </div>
             <div className="space-y-4">
-                <Label htmlFor="employeeId">Employee ID</Label>
-                <Input id="employeeId" placeholder="Enter your employee ID" value={employeeId} onChange={(e) => setEmployeeId(e.target.value)} />
+                <Label htmlFor="email">Email Address</Label>
+                <Input id="email" type="email" placeholder="Enter your email address" value={email} onChange={(e) => setEmail(e.target.value)} />
+            </div>
+             <div className="space-y-4">
+                <Label htmlFor="password">Password</Label>
+                <div className="relative">
+                    <Input id="password" type={showPassword ? "text" : "password"} placeholder="Create a password" value={password} onChange={(e) => setPassword(e.target.value)} />
+                    <Button
+                    type="button"
+                    variant="ghost"
+                    size="icon"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 h-7 w-7 text-muted-foreground"
+                    onClick={() => setShowPassword(!showPassword)}
+                    >
+                    {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                    </Button>
+                </div>
             </div>
             <div className="space-y-4">
                 <h3 className="font-semibold text-lg">Confirmation</h3>
