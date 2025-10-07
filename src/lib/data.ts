@@ -36,14 +36,14 @@ export const tasks: Task[] = [
     id: 'task-1',
     title: 'Market Research Analysis',
     description: 'Conduct a thorough market research on the a new emerging technology. Prepare a presentation summarizing your findings. Focus on market size, key players, and potential opportunities.',
-    deadline: '2024-10-22T10:00:00.000Z', // In Progress
+    deadline: '2024-10-22T10:00:00.000Z',
     status: 'In Progress',
   },
   {
     id: 'task-2',
     title: 'Competitor SWOT Analysis',
     description: 'Perform a SWOT analysis on our top 3 competitors. The deliverable should be a detailed report with actionable insights.',
-    deadline: '2024-10-12T10:00:00.000Z', // Pending
+    deadline: '2024-10-12T10:00:00.000Z',
     status: 'Pending',
   },
   {
@@ -51,76 +51,26 @@ export const tasks: Task[] = [
     title: 'Prototype UI/UX Design',
     description: 'Design a high-fidelity prototype for the new mobile app feature. Submit the Figma link for review.',
     linkUrl: 'https://figma.com',
-    deadline: '2024-10-01T10:00:00.000Z', // Completed
+    deadline: '2024-10-01T10:00:00.000Z',
     status: 'Completed',
   },
     {
     id: 'task-4',
     title: 'Backend API Development',
     description: 'Develop the initial backend API for user authentication. The deliverable should be a link to the public GitHub repository.',
-    deadline: '2024-10-08T10:00:00.000Z', // For 'Submitted'
+    deadline: '2024-10-08T10:00:00.000Z',
     status: 'Completed',
   },
   {
     id: 'task-5',
     title: 'Database Schema Design',
     description: 'Design the database schema for the project. Submit an ERD diagram.',
-    deadline: '2024-10-07T10:00:00.000Z', // For 'Scoring in Progress'
+    deadline: '2024-10-07T10:00:00.000Z',
     status: 'Completed',
   }
 ];
 
-const apprentices = users.filter(u => u.role === 'Apprentice');
 export const submissions: Submission[] = [];
-
-apprentices.forEach((apprentice, index) => {
-    // Task 3: "Scored" status (submitted, fully scored by 3 scorers)
-    submissions.push({
-        id: `sub-${apprentice.id}-task-3`,
-        taskId: 'task-3',
-        apprenticeId: apprentice.id,
-        submittedAt: new Date(Date.now() - (12 + index) * 24 * 60 * 60 * 1000).toISOString(),
-        content: `https://www.figma.com/file/project_id_${apprentice.id}`,
-        status: 'Scored',
-        scores: [
-            { scorerId: 'user-3', score: { depth: 7 + (index % 3), relevance: 8, applicability: 7, authenticity: 8, packaging: 9 } },
-            { scorerId: 'user-4', score: { depth: 8, relevance: 7 + (index % 4), applicability: 8, authenticity: 7, packaging: 8 } },
-            { scorerId: 'user-5', score: { depth: 9, relevance: 9, applicability: 6 + (index % 5), authenticity: 9, packaging: 7 } },
-        ],
-    });
-
-    // Task 4: "Submitted" status (no scores yet)
-     submissions.push({
-        id: `sub-${apprentice.id}-task-4`,
-        taskId: 'task-4',
-        apprenticeId: apprentice.id,
-        submittedAt: new Date(Date.now() - (6 + index) * 24 * 60 * 60 * 1000).toISOString(),
-        content: `https://github.com/repo/backend-api/${apprentice.id}`,
-        status: 'Submitted', // New status
-        scores: [ // Empty scores
-            { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
-            { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
-            { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
-        ]
-    });
-    
-    // Task 5: "Scoring in Progress" status (1 or 2 scorers)
-     submissions.push({
-        id: `sub-${apprentice.id}-task-5`,
-        taskId: 'task-5',
-        apprenticeId: apprentice.id,
-        submittedAt: new Date(Date.now() - (7 + index) * 24 * 60 * 60 * 1000).toISOString(),
-        content: `https://diagram.net/erd/${apprentice.id}`,
-        status: 'Scoring in Progress',
-        scores: [
-            { scorerId: 'user-4', score: { depth: 7, relevance: 9, applicability: 8, authenticity: 8, packaging: 7 } },
-            // Only one score for this one to show "Scoring in Progress"
-            { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
-            { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
-        ]
-    });
-});
-
 
 export const announcements: Announcement[] = [
   {
