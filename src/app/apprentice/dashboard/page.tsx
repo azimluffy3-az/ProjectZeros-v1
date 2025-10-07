@@ -1,3 +1,4 @@
+
 'use client';
 
 import { tasks, users, submissions } from '@/lib/data';
@@ -9,6 +10,7 @@ import Link from 'next/link';
 import { format, formatDistanceToNow, isPast } from 'date-fns';
 import { useEffect, useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import type { User } from '@/lib/types';
 
 type TaskStatus = {
   label: 'Completed' | 'Pending' | 'In Progress';
@@ -17,19 +19,26 @@ type TaskStatus = {
 };
 
 export default function ApprenticeDashboard() {
-  const [apprentice, setApprentice] = useState<any>(null);
+  const [apprentice, setApprentice] = useState<User | null>(null);
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const userEmail = localStorage.getItem('userEmail');
       if (userEmail) {
         const currentUser = users.find(u => u.email === userEmail && u.role === 'Apprentice');
-        setApprentice(currentUser);
+        setApprentice(currentUser || null);
       }
     }
   }, []);
 
-  if (!apprentice) return <div>Loading apprentice data...</div>;
+  if (!apprentice) {
+    return (
+      <div className="container mx-auto p-4 md:p-6">
+        <h1 className="text-3xl font-bold mb-2">My Tasks</h1>
+        <p className="text-muted-foreground mb-8">Loading your tasks...</p>
+      </div>
+    );
+  }
 
   const getTaskStatus = (taskId: string): TaskStatus => {
     const submission = submissions.find(s => s.taskId === taskId && s.apprenticeId === apprentice.id);
@@ -57,7 +66,7 @@ export default function ApprenticeDashboard() {
         <CardHeader>
         <div className="flex justify-between items-start">
             <CardTitle className="text-lg">{task.title}</CardTitle>
-            <Badge variant={task.status.variant} className="whitespace-nowrap">
+            <Badge variant={task.status.variant} className="whitespace-nowrap flex items-center">
                 {task.status.icon}
                 <span className="ml-1">{task.status.label}</span>
             </Badge>
