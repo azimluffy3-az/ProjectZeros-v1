@@ -1,6 +1,7 @@
 
 'use client';
 
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Checkbox } from '@/components/ui/checkbox';
@@ -14,11 +15,36 @@ import { useToast } from '@/hooks/use-toast';
 export default function OnboardingPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const [name, setName] = useState('');
+  const [employeeId, setEmployeeId] = useState('');
+  const [agreed, setAgreed] = useState(false);
 
   const handleCompleteOnboarding = () => {
+    if (!name || !employeeId || !agreed) {
+      toast({
+        title: 'Incomplete Form',
+        description: 'Please fill out all fields and agree to the terms.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    const newOnboardedUser = {
+      id: `onboard-${Date.now()}`,
+      name,
+      employeeId,
+      onboardedAt: new Date().toISOString(),
+    };
+
+    if (typeof window !== 'undefined') {
+      const onboardedUsers = JSON.parse(localStorage.getItem('onboardedUsers') || '[]');
+      onboardedUsers.push(newOnboardedUser);
+      localStorage.setItem('onboardedUsers', JSON.stringify(onboardedUsers));
+    }
+
     toast({
       title: 'Onboarding Complete!',
-      description: 'Welcome to Zeros Journey. Your adventure begins now.',
+      description: 'Welcome to Zeros Journey. Your application has been submitted.',
     });
     router.push('/');
   };
@@ -40,16 +66,16 @@ export default function OnboardingPage() {
         <CardContent className="space-y-8">
             <div className="space-y-4">
                 <Label htmlFor="name">Full Name</Label>
-                <Input id="name" placeholder="Enter your full name" />
+                <Input id="name" placeholder="Enter your full name" value={name} onChange={(e) => setName(e.target.value)} />
             </div>
             <div className="space-y-4">
                 <Label htmlFor="employeeId">Employee ID</Label>
-                <Input id="employeeId" placeholder="Enter your employee ID" />
+                <Input id="employeeId" placeholder="Enter your employee ID" value={employeeId} onChange={(e) => setEmployeeId(e.target.value)} />
             </div>
             <div className="space-y-4">
                 <h3 className="font-semibold text-lg">Confirmation</h3>
                  <div className="items-top flex space-x-2">
-                    <Checkbox id="terms" />
+                    <Checkbox id="terms" checked={agreed} onCheckedChange={(checked) => setAgreed(!!checked)} />
                     <div className="grid gap-1.5 leading-none">
                         <label
                         htmlFor="terms"
