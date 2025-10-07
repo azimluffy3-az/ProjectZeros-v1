@@ -1,3 +1,4 @@
+
 'use client';
 
 import { submissions, tasks, users } from '@/lib/data';
@@ -88,7 +89,21 @@ export default function ScoreSubmissionPage() {
     ];
     
     const [scores, setScores] = useState<ScoreRecord[]>(initialScores);
-    const [activeTab, setActiveTab] = useState('score1');
+    const [activeTab, setActiveTab] = useState('score0');
+
+    useEffect(() => {
+        if (currentUser) {
+            const userScoreIndex = scores.findIndex(s => s.scorerId === currentUser.id);
+            if (userScoreIndex !== -1) {
+                setActiveTab(`score${userScoreIndex}`);
+            } else {
+                 const firstUnassigned = scores.findIndex(s => !s.scorerId);
+                 if (firstUnassigned !== -1) {
+                    setActiveTab(`score${firstUnassigned}`);
+                 }
+            }
+        }
+    }, [currentUser, scores]);
 
     if (!submission) return <div>Submission not found</div>;
 
@@ -115,10 +130,18 @@ export default function ScoreSubmissionPage() {
             return;
         }
         
-        console.log('Saving scores:', scores);
-
-        const tabIndex = parseInt(activeTab.replace('score', '')) - 1;
+        const tabIndex = parseInt(activeTab.replace('score', ''));
         
+        // Check if another scorer has already taken this slot
+        if (scores[tabIndex].scorerId && scores[tabIndex].scorerId !== currentUser.id) {
+            toast({
+                title: 'Slot taken',
+                description: `This scoring slot has already been completed by another scorer.`,
+                variant: 'destructive',
+            });
+            return;
+        }
+
         const updatedScores = [...scores];
         updatedScores[tabIndex].scorerId = currentUser.id;
         
@@ -127,7 +150,7 @@ export default function ScoreSubmissionPage() {
             submissions[submissionIndex].scores = updatedScores;
             
             const filledScores = updatedScores.filter(s => s.scorerId).length;
-            if (filledScores === 3) {
+            if (filledScores === (submission.scores?.length || 3)) {
                  submissions[submissionIndex].status = 'Scored';
             } else if (filledScores > 0) {
                 submissions[submissionIndex].status = 'Scoring in Progress';
@@ -140,6 +163,12 @@ export default function ScoreSubmissionPage() {
         });
 
         router.push('/scorer/dashboard');
+    };
+
+    const getScorerName = (scorerId: string) => {
+        if (!scorerId) return "Unassigned";
+        if (scorerId === currentUser?.id) return "Your Score";
+        return users.find(u => u.id === scorerId)?.name || "Unassigned";
     };
     
   return (
@@ -187,31 +216,24 @@ export default function ScoreSubmissionPage() {
                 <CardContent>
                     <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                     <TabsList className="grid w-full grid-cols-3">
-                        <TabsTrigger value="score1">Score 1</TabsTrigger>
-                        <TabsTrigger value="score2">Score 2</TabsTrigger>
-                        <TabsTrigger value="score3">Score 3</TabsTrigger>
+                        {scores.map((scoreRecord, index) => (
+                            <TabsTrigger key={index} value={`score${index}`} disabled={hasBeenFullyScored}>
+                                {getScorerName(scoreRecord.scorerId)}
+                            </TabsTrigger>
+                        ))}
                     </TabsList>
-                    <TabsContent value="score1" className="mt-6">
-                        <ScoreTab
-                            score={scores[0].score}
-                            isScored={hasBeenFullyScored || !!scores[0].scorerId}
-                            onScoreChange={(metric, value) => handleScoreChange(0, metric, value)}
-                         />
-                    </TabsContent>
-                    <TabsContent value="score2" className="mt-6">
-                         <ScoreTab
-                            score={scores[1].score}
-                            isScored={hasBeenFullyScored || !!scores[1].scorerId}
-                            onScoreChange={(metric, value) => handleScoreChange(1, metric, value)}
-                         />
-                    </TabsContent>
-                    <TabsContent value="score3" className="mt-6">
-                        <ScoreTab
-                            score={scores[2].score}
-                            isScored={hasBeenFullyScored || !!scores[2].scorerId}
-                            onScoreChange={(metric, value) => handleScoreChange(2, metric, value)}
-                        />
-                    </TabsContent>
+                    {scores.map((scoreRecord, index) => {
+                        const isScoredByOther = !!scoreRecord.scorerId && scoreRecord.scorerId !== currentUser?.id;
+                        return (
+                             <TabsContent key={index} value={`score${index}`} className="mt-6">
+                                <ScoreTab
+                                    score={scoreRecord.score}
+                                    isScored={hasBeenFullyScored || isScoredByOther}
+                                    onScoreChange={(metric, value) => handleScoreChange(index, metric, value)}
+                                />
+                            </TabsContent>
+                        )
+                    })}
                     </Tabs>
                 </CardContent>
                 <CardFooter>
@@ -223,3 +245,4 @@ export default function ScoreSubmissionPage() {
     </div>
   );
 }
+
