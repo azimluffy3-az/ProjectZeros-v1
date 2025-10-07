@@ -1,7 +1,6 @@
 
 'use client';
 
-import { tasks, users, submissions } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -11,6 +10,7 @@ import { format, formatDistanceToNow, isPast } from 'date-fns';
 import { useEffect, useState } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { User } from '@/lib/types';
+import { useData } from '@/hooks/use-data';
 
 type TaskStatus = {
   label: 'Completed' | 'Pending' | 'In Progress';
@@ -20,6 +20,8 @@ type TaskStatus = {
 
 export default function ApprenticeDashboard() {
   const [apprentice, setApprentice] = useState<User | null>(null);
+  const { data } = useData();
+  const { users, tasks, submissions } = data;
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
@@ -29,7 +31,7 @@ export default function ApprenticeDashboard() {
         setApprentice(currentUser || null);
       }
     }
-  }, []);
+  }, [users]);
 
   if (!apprentice) {
     return (
