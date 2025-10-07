@@ -1,11 +1,36 @@
-import { tasks, submissions } from '@/lib/data';
+
+'use client';
+
+import { useEffect, useState } from 'react';
 import TaskSubmissionClient from './task-submission-client';
+import { useData } from '@/hooks/use-data';
+import type { Task, Submission } from '@/lib/types';
 
 export default function TaskSubmissionPage({ params }: { params: { id: string } }) {
-  const task = tasks.find(t => t.id === params.id);
-  const taskSubmissions = submissions.filter(s => s.taskId === params.id);
+  const { data } = useData();
+  const [task, setTask] = useState<Task | null>(null);
+  const [taskSubmissions, setTaskSubmissions] = useState<Submission[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
 
-  if (!task) return <div>Task not found</div>;
+  useEffect(() => {
+    if (data.tasks.length > 0) {
+      const foundTask = data.tasks.find(t => t.id === params.id);
+      setTask(foundTask || null);
+      
+      const foundSubmissions = data.submissions.filter(s => s.taskId === params.id);
+      setTaskSubmissions(foundSubmissions);
+      
+      setIsLoading(false);
+    }
+  }, [data, params.id]);
+
+  if (isLoading) {
+    return <div>Loading task...</div>;
+  }
+
+  if (!task) {
+    return <div>Task not found</div>;
+  }
 
   return <TaskSubmissionClient task={task} submissions={taskSubmissions} />;
 }
