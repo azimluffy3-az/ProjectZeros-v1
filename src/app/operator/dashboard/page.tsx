@@ -1,6 +1,6 @@
 
 'use client'
-import { submissions, tasks, users } from '@/lib/data';
+import { submissions as initialSubmissions, tasks as initialTasks, users as initialUsers } from '@/lib/data';
 import {
   Table,
   TableBody,
@@ -11,17 +11,17 @@ import {
 } from "@/components/ui/table"
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Score, ScoreRecord, Submission } from '@/lib/types';
-import React, { useState } from 'react';
+import { Score, ScoreRecord, Submission, User, Task } from '@/lib/types';
+import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 
-const SubmissionRow = ({ submission }: { submission: Submission }) => {
+const SubmissionRow = ({ submission, allUsers, allTasks }: { submission: Submission, allUsers: User[], allTasks: Task[] }) => {
   const [isOpen, setIsOpen] = useState(false);
-  const getApprentice = (id: string) => users.find(u => u.id === id);
-  const getTask = (id: string) => tasks.find(t => t.id === id);
-  const getScorer = (id: string | undefined) => users.find(u => u.id === id);
+  const getApprentice = (id: string) => allUsers.find(u => u.id === id);
+  const getTask = (id: string) => allTasks.find(t => t.id === id);
+  const getScorer = (id: string | undefined) => allUsers.find(u => u.id === id);
 
   const calculateTotalScore = (score: Score) => {
     if (!score) return 0;
@@ -55,7 +55,7 @@ const SubmissionRow = ({ submission }: { submission: Submission }) => {
           <div className="flex items-center gap-2">
             <Avatar className="h-8 w-8">
               <AvatarImage src={apprentice?.avatar} alt={apprentice?.name} />
-              <AvatarFallback>{apprentice?.name.charAt(0)}</AvatarFallback>
+              <AvatarFallback>{apprentice?.name?.charAt(0)}</AvatarFallback>
             </Avatar>
             <span className="font-medium">{apprentice?.name}</span>
           </div>
@@ -110,6 +110,21 @@ const SubmissionRow = ({ submission }: { submission: Submission }) => {
 
 
 export default function OperatorDashboard() {
+  const [submissions, setSubmissions] = useState<Submission[]>([]);
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [users, setUsers] = useState<User[]>([]);
+
+  useEffect(() => {
+    const storedSubmissions = localStorage.getItem('submissions');
+    setSubmissions(storedSubmissions ? JSON.parse(storedSubmissions) : initialSubmissions);
+
+    const storedTasks = localStorage.getItem('tasks');
+    setTasks(storedTasks ? JSON.parse(storedTasks) : initialTasks);
+
+    const storedUsers = localStorage.getItem('users');
+    setUsers(storedUsers ? JSON.parse(storedUsers) : initialUsers);
+  }, []);
+
   return (
     <div className="container mx-auto p-4 md:p-6">
       <h1 className="text-3xl font-bold mb-2">Operator Dashboard</h1>
@@ -128,7 +143,7 @@ export default function OperatorDashboard() {
           </TableHeader>
           <TableBody>
             {submissions.map(sub => (
-              <SubmissionRow key={sub.id} submission={sub} />
+              <SubmissionRow key={sub.id} submission={sub} allUsers={users} allTasks={tasks} />
             ))}
           </TableBody>
         </Table>
@@ -136,3 +151,5 @@ export default function OperatorDashboard() {
     </div>
   );
 }
+
+    

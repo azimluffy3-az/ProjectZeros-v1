@@ -1,7 +1,7 @@
 
 'use client';
 
-import { submissions, tasks, users } from '@/lib/data';
+import { submissions as initialSubmissions, tasks as initialTasks, users as initialUsers } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -9,7 +9,7 @@ import { Slider } from '@/components/ui/slider';
 import { format } from 'date-fns';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { useState, useEffect } from 'react';
-import type { Score, ScoreRecord, User } from '@/lib/types';
+import type { Score, ScoreRecord, User, Submission, Task } from '@/lib/types';
 import { useParams, useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
@@ -63,33 +63,40 @@ export default function ScoreSubmissionPage() {
     const router = useRouter();
     const { toast } = useToast();
     const id = params.id as string;
-    const submission = submissions.find(s => s.id === id);
-
+    
+    const [submission, setSubmission] = useState<Submission | null>(null);
+    const [task, setTask] = useState<Task | null>(null);
+    const [apprentice, setApprentice] = useState<User | null>(null);
     const [currentUser, setCurrentUser] = useState<User | null>(null);
+    const [allUsers, setAllUsers] = useState<User[]>([]);
+    
+    const [scores, setScores] = useState<ScoreRecord[]>([]);
+    const [activeTab, setActiveTab] = useState('score0');
     const [isClient, setIsClient] = useState(false);
 
     useEffect(() => {
       setIsClient(true);
-    }, []);
+      
+      const storedSubmissions = JSON.parse(localStorage.getItem('submissions') || 'null') || initialSubmissions;
+      const storedTasks = JSON.parse(localStorage.getItem('tasks') || 'null') || initialTasks;
+      const storedUsers = JSON.parse(localStorage.getItem('users') || 'null') || initialUsers;
+      setAllUsers(storedUsers);
 
-    useEffect(() => {
-        if (typeof window !== 'undefined') {
-            const userEmail = localStorage.getItem('userEmail');
-            if (userEmail) {
-                const user = users.find(u => u.email === userEmail);
-                setCurrentUser(user || null);
-            }
-        }
-    }, []);
+      const currentSubmission = storedSubmissions.find((s: Submission) => s.id === id);
+      setSubmission(currentSubmission);
 
-    const initialScores = submission?.scores || [
-        { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
-        { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
-        { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
-    ];
-    
-    const [scores, setScores] = useState<ScoreRecord[]>(initialScores);
-    const [activeTab, setActiveTab] = useState('score0');
+      if (currentSubmission) {
+        setTask(storedTasks.find((t: Task) => t.id === currentSubmission.taskId));
+        setApprentice(storedUsers.find((u: User) => u.id === currentSubmission.apprenticeId));
+        setScores(currentSubmission.scores || []);
+      }
+      
+      const userEmail = localStorage.getItem('userEmail');
+      if (userEmail) {
+          const user = storedUsers.find((u: User) => u.email === userEmail);
+          setCurrentUser(user || null);
+      }
+    }, [id]);
 
     useEffect(() => {
         if (currentUser && submission) {
@@ -107,12 +114,9 @@ export default function ScoreSubmissionPage() {
 
     if (!submission) return <div>Submission not found</div>;
 
-    const task = tasks.find(t => t.id === submission.taskId);
-    const apprentice = users.find(u => u.id === submission.apprenticeId);
-    
-    const isFullyScoredByOthers = submission.status === 'Scored';
     const userHasScored = currentUser ? !!submission.scores?.find(s => s.scorerId === currentUser.id) : false;
-    const canSubmit = !isFullyScoredByOthers && !userHasScored;
+    const isFullyScored = submission.scores?.filter(s => s.scorerId).length === (submission.scores?.length || 3);
+    const canSubmit = !userHasScored;
 
 
     const handleScoreChange = (tabIndex: number, metricId: string, value: number) => {
@@ -133,15 +137,16 @@ export default function ScoreSubmissionPage() {
             return;
         }
 
-        const submissionIndex = submissions.findIndex(s => s.id === id);
+        let allSubmissions: Submission[] = JSON.parse(localStorage.getItem('submissions') || 'null') || initialSubmissions;
+        const submissionIndex = allSubmissions.findIndex(s => s.id === id);
+
         if (submissionIndex === -1) {
             toast({ title: 'Error', description: 'Submission not found.', variant: 'destructive' });
             return;
         }
+        
+        const submissionToUpdate = allSubmissions[submissionIndex];
 
-        const submissionToUpdate = submissions[submissionIndex];
-
-        // Prevent a user from scoring the same task twice
         if (submissionToUpdate.scores?.find(s => s.scorerId === currentUser.id)) {
              toast({
                 title: 'Already Scored',
@@ -154,14 +159,12 @@ export default function ScoreSubmissionPage() {
         const tabIndex = parseInt(activeTab.replace('score', ''));
         const currentScores = submissionToUpdate.scores || [];
         
-        // Check if another scorer has already taken this slot since page load
         if (currentScores[tabIndex].scorerId && currentScores[tabIndex].scorerId !== currentUser.id) {
             toast({
                 title: 'Slot taken',
                 description: `This scoring slot has just been completed by another scorer. Please choose another slot.`,
                 variant: 'destructive',
             });
-            // Re-fetch or update state from submission data to show latest state
             setScores(currentScores);
             return;
         }
@@ -172,15 +175,17 @@ export default function ScoreSubmissionPage() {
             score: scores[tabIndex].score
         };
         
-        submissions[submissionIndex].scores = updatedScores;
+        allSubmissions[submissionIndex].scores = updatedScores;
         
         const filledScoresCount = updatedScores.filter(s => s.scorerId).length;
         
         if (filledScoresCount === (submissionToUpdate.scores?.length || 3)) {
-             submissions[submissionIndex].status = 'Scored';
+             allSubmissions[submissionIndex].status = 'Scored';
         } else if (filledScoresCount > 0) {
-            submissions[submissionIndex].status = 'Scoring in Progress';
+            allSubmissions[submissionIndex].status = 'Scoring in Progress';
         }
+
+        localStorage.setItem('submissions', JSON.stringify(allSubmissions));
 
         toast({
             title: 'Scores Saved!',
@@ -193,12 +198,13 @@ export default function ScoreSubmissionPage() {
     const getScorerName = (scorerId: string) => {
         if (!scorerId) return "Unassigned";
         if (scorerId === currentUser?.id) return "Your Score";
-        return users.find(u => u.id === scorerId)?.name || "Scorer";
+        return allUsers.find(u => u.id === scorerId)?.name || "Scorer";
     };
 
     const isTabDisabled = (scoreRecord: ScoreRecord) => {
-      if (!scoreRecord.scorerId) return false; // Unassigned is never disabled
-      if (isFullyScoredByOthers && scoreRecord.scorerId !== currentUser?.id) return true; // Fully scored, disable other tabs
+      const tabOwnerId = scoreRecord.scorerId;
+      if (!tabOwnerId) return false;
+      if (tabOwnerId !== currentUser?.id) return true;
       return false;
     }
     
@@ -255,14 +261,11 @@ export default function ScoreSubmissionPage() {
                     </TabsList>
                     {(submission.scores || []).map((scoreRecord, index) => {
                         const isScoredByOther = !!scoreRecord.scorerId && scoreRecord.scorerId !== currentUser?.id;
-                        const isThisScorersTab = scoreRecord.scorerId === currentUser?.id;
-                        const canEdit = !isScoredByOther && !isFullyScoredByOthers;
-
                         return (
                              <TabsContent key={index} value={`score${index}`} className="mt-6">
                                 <ScoreTab
-                                    score={scores[index].score}
-                                    isScored={!canEdit}
+                                    score={scores[index]?.score}
+                                    isScored={isScoredByOther || userHasScored}
                                     onScoreChange={(metric, value) => handleScoreChange(index, metric, value)}
                                 />
                             </TabsContent>
@@ -272,7 +275,7 @@ export default function ScoreSubmissionPage() {
                 </CardContent>
                 <CardFooter>
                     {canSubmit && <Button className="w-full" onClick={handleSaveScores}>Save Scores</Button>}
-                    {isFullyScoredByOthers && !userHasScored && (
+                    {isFullyScored && !userHasScored && (
                          <p className="w-full text-center text-sm text-muted-foreground">This submission has been fully scored.</p>
                     )}
                      {userHasScored && (

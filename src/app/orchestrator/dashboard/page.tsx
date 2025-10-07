@@ -1,6 +1,6 @@
 
 'use client';
-import { submissions, tasks as initialTasks, users } from '@/lib/data';
+import { submissions as initialSubmissions, tasks as initialTasks, users } from '@/lib/data';
 import { Button } from '@/components/ui/button';
 import {
   Table,
@@ -35,7 +35,7 @@ import { CreateTaskForm } from '@/components/dashboard/create-task-form';
 import { EditTaskForm } from '@/components/dashboard/edit-task-form';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Score, ScoreRecord, Submission, Task } from '@/lib/types';
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 
 function TasksTab({ tasks, onAddTask, onEditTask, onDeleteTask }: { tasks: Task[], onAddTask: (task: Task) => void, onEditTask: (task: Task) => void, onDeleteTask: (taskId: string) => void }) {
@@ -102,11 +102,11 @@ function TasksTab({ tasks, onAddTask, onEditTask, onDeleteTask }: { tasks: Task[
   )
 }
 
-const SubmissionRow = ({ submission }: { submission: Submission }) => {
+const SubmissionRow = ({ submission, allUsers, allTasks }: { submission: Submission, allUsers: User[], allTasks: Task[] }) => {
     const [isOpen, setIsOpen] = useState(false);
-    const getApprentice = (id: string) => users.find(u => u.id === id);
-    const getTask = (id:string) => initialTasks.find(t => t.id === id);
-    const getScorer = (id: string | undefined) => users.find(u => u.id === id);
+    const getApprentice = (id: string) => allUsers.find(u => u.id === id);
+    const getTask = (id:string) => allTasks.find(t => t.id === id);
+    const getScorer = (id: string | undefined) => allUsers.find(u => u.id === id);
 
     const calculateTotalScore = (score: Score) => {
         if (!score) return 0;
@@ -140,7 +140,7 @@ const SubmissionRow = ({ submission }: { submission: Submission }) => {
                 <div className="flex items-center gap-2">
                 <Avatar className="h-8 w-8">
                     <AvatarImage src={apprentice?.avatar} alt={apprentice?.name} />
-                    <AvatarFallback>{apprentice?.name.charAt(0)}</AvatarFallback>
+                    <AvatarFallback>{apprentice?.name?.charAt(0)}</AvatarFallback>
                 </Avatar>
                 <span className="font-medium">{apprentice?.name}</span>
                 </div>
@@ -193,7 +193,7 @@ const SubmissionRow = ({ submission }: { submission: Submission }) => {
     )
 }
 
-function SubmissionsTab() {
+function SubmissionsTab({ submissions, users, tasks }: { submissions: Submission[], users: User[], tasks: Task[] }) {
   return (
     <div className="space-y-4">
       <h2 className="text-2xl font-bold">Submissions Overview</h2>
@@ -210,7 +210,7 @@ function SubmissionsTab() {
           </TableHeader>
           <TableBody>
             {submissions.map(sub => (
-              <SubmissionRow key={sub.id} submission={sub} />
+              <SubmissionRow key={sub.id} submission={sub} allUsers={users} allTasks={tasks} />
             ))}
           </TableBody>
         </Table>
@@ -220,21 +220,48 @@ function SubmissionsTab() {
 }
 
 export default function OrchestratorDashboard() {
-  const orchestrator = users.find(u => u.role === 'Orchestrator');
-  const [tasks, setTasks] = useState<Task[]>(initialTasks);
+  const [tasks, setTasks] = useState<Task[]>([]);
+  const [submissions, setSubmissions] = useState<Submission[]>([]);
+  const [allUsers, setAllUsers] = useState<User[]>([]);
+
+  useEffect(() => {
+    const storedTasks = localStorage.getItem('tasks');
+    const storedSubmissions = localStorage.getItem('submissions');
+    const storedUsers = localStorage.getItem('users');
+    
+    if (storedTasks) setTasks(JSON.parse(storedTasks));
+    else setTasks(initialTasks);
+
+    if (storedSubmissions) setSubmissions(JSON.parse(storedSubmissions));
+    else setSubmissions(initialSubmissions);
+
+    if (storedUsers) setAllUsers(JSON.parse(storedUsers));
+    else setAllUsers(users);
+
+  }, []);
+
+  useEffect(() => {
+    localStorage.setItem('tasks', JSON.stringify(tasks));
+  }, [tasks]);
+
+  const orchestrator = allUsers.find(u => u.role === 'Orchestrator');
 
   const handleAddTask = (newTask: Task) => {
-    setTasks((prevTasks) => [...prevTasks, newTask]);
+    const updatedTasks = [...tasks, newTask];
+    setTasks(updatedTasks);
+    localStorage.setItem('tasks', JSON.stringify(updatedTasks));
   };
 
   const handleEditTask = (updatedTask: Task) => {
-    setTasks((prevTasks) =>
-      prevTasks.map((task) => (task.id === updatedTask.id ? updatedTask : task))
-    );
+    const updatedTasks = tasks.map((task) => (task.id === updatedTask.id ? updatedTask : task));
+    setTasks(updatedTasks);
+    localStorage.setItem('tasks', JSON.stringify(updatedTasks));
   };
 
   const handleDeleteTask = (taskId: string) => {
-    setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId));
+    const updatedTasks = tasks.filter((task) => task.id !== taskId);
+    setTasks(updatedTasks);
+    localStorage.setItem('tasks', JSON.stringify(updatedTasks));
   };
 
 
@@ -252,9 +279,11 @@ export default function OrchestratorDashboard() {
           <TasksTab tasks={tasks} onAddTask={handleAddTask} onEditTask={handleEditTask} onDeleteTask={handleDeleteTask} />
         </TabsContent>
         <TabsContent value="submissions" className="mt-6">
-          <SubmissionsTab />
+          <SubmissionsTab submissions={submissions} users={allUsers} tasks={tasks} />
         </TabsContent>
       </Tabs>
     </div>
   );
 }
+
+    
