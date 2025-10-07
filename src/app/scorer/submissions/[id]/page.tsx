@@ -129,6 +129,17 @@ export default function ScoreSubmissionPage() {
             toast({ title: 'Error', description: 'Could not identify scorer.', variant: 'destructive' });
             return;
         }
+
+        // Prevent a user from scoring the same task twice
+        const alreadyScored = scores.find(s => s.scorerId === currentUser.id);
+        if (alreadyScored) {
+             toast({
+                title: 'Already Scored',
+                description: `You have already scored this submission.`,
+                variant: 'destructive',
+            });
+            return;
+        }
         
         const tabIndex = parseInt(activeTab.replace('score', ''));
         
@@ -217,7 +228,7 @@ export default function ScoreSubmissionPage() {
                     <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
                     <TabsList className="grid w-full grid-cols-3">
                         {scores.map((scoreRecord, index) => (
-                            <TabsTrigger key={index} value={`score${index}`} disabled={hasBeenFullyScored}>
+                            <TabsTrigger key={index} value={`score${index}`} disabled={hasBeenFullyScored && scoreRecord.scorerId !== currentUser?.id}>
                                 {getScorerName(scoreRecord.scorerId)}
                             </TabsTrigger>
                         ))}
@@ -245,4 +256,3 @@ export default function ScoreSubmissionPage() {
     </div>
   );
 }
-
