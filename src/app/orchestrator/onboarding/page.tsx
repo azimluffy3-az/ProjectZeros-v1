@@ -6,8 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useToast } from '@/hooks/use-toast';
-import { format } from 'date-fns';
-import { UserPlus, Check } from 'lucide-react';
+import { UserPlus, Check, X } from 'lucide-react';
 import { users as initialUsers } from '@/lib/data';
 import type { User } from '@/lib/types';
 
@@ -32,20 +31,15 @@ export default function OnboardingPage() {
   }, []);
 
   const approveApprentice = (onboardedUser: OnboardedUser) => {
-    // This function would typically interact with a backend or a global state management library.
-    // For now, we'll simulate by updating localStorage.
-    
     const newApprentice: User = {
       id: `emp-${Date.now()}`,
       name: onboardedUser.name,
       email: onboardedUser.email,
       avatar: `https://picsum.photos/seed/${onboardedUser.email}/100/100`,
       role: 'Apprentice',
-      password: onboardedUser.password || '123456' // A default password
+      password: onboardedUser.password || '123456'
     };
     
-    // In a real app, you would fetch users from a single source of truth.
-    // Here we just add it to our mock data array to simulate.
     const currentUsers = initialUsers;
     const userExists = currentUsers.find(u => u.email === newApprentice.email);
 
@@ -58,12 +52,8 @@ export default function OnboardingPage() {
         return;
     }
 
-    // Add to the main users list (for this session, this doesn't persist across reloads without a proper data layer)
-    // To make it persist, we would need to also save the main user list to localStorage
-    // For now, this is a good simulation
     initialUsers.push(newApprentice); 
     
-    // Remove from onboarding list
     const updatedOnboardedUsers = onboardedUsers.filter(u => u.id !== onboardedUser.id);
     setOnboardedUsers(updatedOnboardedUsers);
     localStorage.setItem('onboardedUsers', JSON.stringify(updatedOnboardedUsers));
@@ -71,6 +61,18 @@ export default function OnboardingPage() {
     toast({
       title: 'Apprentice Approved',
       description: `${newApprentice.name} has been added to the program.`,
+    });
+  };
+
+  const rejectApprentice = (onboardedUser: OnboardedUser) => {
+    const updatedOnboardedUsers = onboardedUsers.filter(u => u.id !== onboardedUser.id);
+    setOnboardedUsers(updatedOnboardedUsers);
+    localStorage.setItem('onboardedUsers', JSON.stringify(updatedOnboardedUsers));
+
+    toast({
+      title: 'Apprentice Rejected',
+      description: `${onboardedUser.name}'s application has been rejected.`,
+      variant: 'destructive',
     });
   };
 
@@ -98,7 +100,6 @@ export default function OnboardingPage() {
                 <TableRow>
                   <TableHead>Full Name</TableHead>
                   <TableHead>Email</TableHead>
-                  <TableHead>Onboarded At</TableHead>
                   <TableHead className="text-right">Actions</TableHead>
                 </TableRow>
               </TableHeader>
@@ -108,8 +109,11 @@ export default function OnboardingPage() {
                     <TableRow key={user.id}>
                       <TableCell className="font-medium">{user.name}</TableCell>
                       <TableCell>{user.email}</TableCell>
-                      <TableCell>{format(new Date(user.onboardedAt), 'PPP p')}</TableCell>
-                      <TableCell className="text-right">
+                      <TableCell className="text-right space-x-2">
+                        <Button size="sm" variant="outline" onClick={() => rejectApprentice(user)}>
+                          <X className="mr-2" />
+                          Reject
+                        </Button>
                         <Button size="sm" onClick={() => approveApprentice(user)}>
                           <Check className="mr-2" />
                           Approve
@@ -119,7 +123,7 @@ export default function OnboardingPage() {
                   ))
                 ) : (
                   <TableRow>
-                    <TableCell colSpan={4} className="h-24 text-center">
+                    <TableCell colSpan={3} className="h-24 text-center">
                       No apprentices awaiting approval.
                     </TableCell>
                   </TableRow>
