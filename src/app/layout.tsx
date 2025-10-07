@@ -7,13 +7,9 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { DataProvider } from '@/hooks/use-data';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
-
-// export const metadata: Metadata = {
-//   title: 'Zeros Journey',
-//   description: 'A modular solution that structures and automates the entire ZEROS program.',
-// };
 
 export default function RootLayout({
   children,
@@ -41,7 +37,9 @@ export default function RootLayout({
         <meta name="description" content="A modular solution that structures and automates the entire ZEROS program." />
       </head>
       <body className={`${inter.variable} font-body antialiased`}>
-        {children}
+        <DataProvider>
+          {children}
+        </DataProvider>
         <Toaster />
       </body>
     </html>

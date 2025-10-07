@@ -1,6 +1,5 @@
 
 'use client'
-import { submissions as initialSubmissions, tasks as initialTasks, users as initialUsers } from '@/lib/data';
 import {
   Table,
   TableBody,
@@ -16,6 +15,7 @@ import React, { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { ChevronDown, ChevronUp } from 'lucide-react';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { useData } from '@/hooks/use-data';
 
 const SubmissionRow = ({ submission, allUsers, allTasks }: { submission: Submission, allUsers: User[], allTasks: Task[] }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -110,20 +110,18 @@ const SubmissionRow = ({ submission, allUsers, allTasks }: { submission: Submiss
 
 
 export default function OperatorDashboard() {
-  const [submissions, setSubmissions] = useState<Submission[]>([]);
-  const [tasks, setTasks] = useState<Task[]>([]);
-  const [users, setUsers] = useState<User[]>([]);
+  const { data } = useData();
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    const storedSubmissions = localStorage.getItem('submissions');
-    setSubmissions(storedSubmissions ? JSON.parse(storedSubmissions) : initialSubmissions);
-
-    const storedTasks = localStorage.getItem('tasks');
-    setTasks(storedTasks ? JSON.parse(storedTasks) : initialTasks);
-
-    const storedUsers = localStorage.getItem('users');
-    setUsers(storedUsers ? JSON.parse(storedUsers) : initialUsers);
+    setIsClient(true);
   }, []);
+
+  if (!isClient) {
+    return <div>Loading...</div>;
+  }
+
+  const { submissions = [], tasks = [], users = [] } = data;
 
   return (
     <div className="container mx-auto p-4 md:p-6">
@@ -151,5 +149,3 @@ export default function OperatorDashboard() {
     </div>
   );
 }
-
-    

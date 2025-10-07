@@ -1,6 +1,5 @@
 
 'use client';
-import { submissions as initialSubmissions, tasks as initialTasks, users as initialUsers } from '@/lib/data';
 import {
   Table,
   TableBody,
@@ -16,35 +15,28 @@ import { format } from 'date-fns';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useState, useEffect } from 'react';
 import type { Submission, Task, User } from '@/lib/types';
+import { useData } from '@/hooks/use-data';
 
 export default function ScorerDashboard() {
+  const { data } = useData();
   const [scorer, setScorer] = useState<User | null>(null);
-  const [submissions, setSubmissions] = useState<Submission[]>([]);
-  const [tasks, setTasks] = useState<Task[]>([]);
-  const [users, setUsers] = useState<User[]>([]);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    setIsClient(true);
     const userEmail = localStorage.getItem('userEmail');
-    const storedUsers = localStorage.getItem('users');
-    const allUsers = storedUsers ? JSON.parse(storedUsers) : initialUsers;
-    setUsers(allUsers);
-
-    if (userEmail) {
-      const currentUser = allUsers.find((u:User) => u.email === userEmail);
+    if (userEmail && data.users) {
+      const currentUser = data.users.find((u:User) => u.email === userEmail);
       if (currentUser && currentUser.role === 'Scorer') {
         setScorer(currentUser);
       }
     }
-
-    const storedSubmissions = localStorage.getItem('submissions');
-    setSubmissions(storedSubmissions ? JSON.parse(storedSubmissions) : initialSubmissions);
-
-    const storedTasks = localStorage.getItem('tasks');
-    setTasks(storedTasks ? JSON.parse(storedTasks) : initialTasks);
-
-  }, []);
-
+  }, [data.users]);
+  
+  if (!isClient) return <div>Loading...</div>;
   if (!scorer) return <div>Scorer role not found or user not logged in.</div>;
+
+  const { submissions = [], tasks = [], users = [] } = data;
 
   const submissionsToScore = submissions.filter(s => 
     s.status === 'Submitted' || 
@@ -74,7 +66,6 @@ export default function ScorerDashboard() {
             {submissionsToScore.map(sub => {
               const apprentice = getApprentice(sub.apprenticeId);
               const task = getTask(sub.taskId);
-              const isFullyScored = sub.status === 'Scored';
               const userHasScored = sub.scores?.some(s => s.scorerId === scorer.id);
 
               return (
@@ -91,7 +82,7 @@ export default function ScorerDashboard() {
                   <TableCell>{task?.title}</TableCell>
                   <TableCell>{format(new Date(sub.submittedAt), "PPP")}</TableCell>
                   <TableCell>
-                    <Badge variant={isFullyScored ? 'default' : 'secondary'}>
+                    <Badge variant={sub.status === 'Scored' ? 'default' : 'secondary'}>
                       {sub.status}
                     </Badge>
                   </TableCell>
@@ -111,5 +102,3 @@ export default function ScorerDashboard() {
     </div>
   );
 }
-
-    

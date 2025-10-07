@@ -1,7 +1,6 @@
 
 'use client';
 
-import { submissions as initialSubmissions, tasks as initialTasks, users as initialUsers } from '@/lib/data';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
@@ -13,6 +12,7 @@ import type { Score, ScoreRecord, User, Submission, Task } from '@/lib/types';
 import { useParams, useRouter } from 'next/navigation';
 import { ArrowLeft } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import { useData } from '@/hooks/use-data';
 
 const scoringMetrics = [
     { id: 'depth', label: 'Depth Score' },
@@ -64,11 +64,13 @@ export default function ScoreSubmissionPage() {
     const { toast } = useToast();
     const id = params.id as string;
     
+    const { data, setData } = useData();
+    const { submissions = [], tasks = [], users = [] } = data;
+
     const [submission, setSubmission] = useState<Submission | null>(null);
     const [task, setTask] = useState<Task | null>(null);
     const [apprentice, setApprentice] = useState<User | null>(null);
     const [currentUser, setCurrentUser] = useState<User | null>(null);
-    const [allUsers, setAllUsers] = useState<User[]>([]);
     
     const [scores, setScores] = useState<ScoreRecord[]>([]);
     const [activeTab, setActiveTab] = useState('score0');
@@ -77,26 +79,21 @@ export default function ScoreSubmissionPage() {
     useEffect(() => {
       setIsClient(true);
       
-      const storedSubmissions = JSON.parse(localStorage.getItem('submissions') || 'null') || initialSubmissions;
-      const storedTasks = JSON.parse(localStorage.getItem('tasks') || 'null') || initialTasks;
-      const storedUsers = JSON.parse(localStorage.getItem('users') || 'null') || initialUsers;
-      setAllUsers(storedUsers);
-
-      const currentSubmission = storedSubmissions.find((s: Submission) => s.id === id);
-      setSubmission(currentSubmission);
+      const currentSubmission = submissions.find((s: Submission) => s.id === id);
+      setSubmission(currentSubmission || null);
 
       if (currentSubmission) {
-        setTask(storedTasks.find((t: Task) => t.id === currentSubmission.taskId));
-        setApprentice(storedUsers.find((u: User) => u.id === currentSubmission.apprenticeId));
+        setTask(tasks.find((t: Task) => t.id === currentSubmission.taskId) || null);
+        setApprentice(users.find((u: User) => u.id === currentSubmission.apprenticeId) || null);
         setScores(currentSubmission.scores || []);
       }
       
       const userEmail = localStorage.getItem('userEmail');
       if (userEmail) {
-          const user = storedUsers.find((u: User) => u.email === userEmail);
+          const user = users.find((u: User) => u.email === userEmail);
           setCurrentUser(user || null);
       }
-    }, [id]);
+    }, [id, submissions, tasks, users]);
 
     useEffect(() => {
         if (currentUser && submission) {
@@ -112,11 +109,13 @@ export default function ScoreSubmissionPage() {
         }
     }, [currentUser, submission]);
 
+    if (!isClient) return <div>Loading...</div>;
     if (!submission) return <div>Submission not found</div>;
 
     const userHasScored = currentUser ? !!submission.scores?.find(s => s.scorerId === currentUser.id) : false;
-    const isFullyScored = submission.scores?.filter(s => s.scorerId).length === (submission.scores?.length || 3);
     const canSubmit = !userHasScored;
+    const filledScoresCount = submission.scores?.filter(s => s.scorerId).length || 0;
+    const isFullyScored = filledScoresCount === (submission.scores?.length || 3);
 
 
     const handleScoreChange = (tabIndex: number, metricId: string, value: number) => {
@@ -137,15 +136,14 @@ export default function ScoreSubmissionPage() {
             return;
         }
 
-        let allSubmissions: Submission[] = JSON.parse(localStorage.getItem('submissions') || 'null') || initialSubmissions;
-        const submissionIndex = allSubmissions.findIndex(s => s.id === id);
+        const submissionIndex = submissions.findIndex(s => s.id === id);
 
         if (submissionIndex === -1) {
             toast({ title: 'Error', description: 'Submission not found.', variant: 'destructive' });
             return;
         }
         
-        const submissionToUpdate = allSubmissions[submissionIndex];
+        const submissionToUpdate = submissions[submissionIndex];
 
         if (submissionToUpdate.scores?.find(s => s.scorerId === currentUser.id)) {
              toast({
@@ -165,7 +163,8 @@ export default function ScoreSubmissionPage() {
                 description: `This scoring slot has just been completed by another scorer. Please choose another slot.`,
                 variant: 'destructive',
             });
-            setScores(currentScores);
+            // Re-fetch data to show the updated state
+            setScores(currentScores); 
             return;
         }
 
@@ -175,17 +174,18 @@ export default function ScoreSubmissionPage() {
             score: scores[tabIndex].score
         };
         
-        allSubmissions[submissionIndex].scores = updatedScores;
+        const newSubmissions = [...submissions];
+        const newFilledScoresCount = updatedScores.filter(s => s.scorerId).length;
         
-        const filledScoresCount = updatedScores.filter(s => s.scorerId).length;
+        newSubmissions[submissionIndex].scores = updatedScores;
         
-        if (filledScoresCount === (submissionToUpdate.scores?.length || 3)) {
-             allSubmissions[submissionIndex].status = 'Scored';
-        } else if (filledScoresCount > 0) {
-            allSubmissions[submissionIndex].status = 'Scoring in Progress';
+        if (newFilledScoresCount === (submissionToUpdate.scores?.length || 3)) {
+             newSubmissions[submissionIndex].status = 'Scored';
+        } else if (newFilledScoresCount > 0) {
+            newSubmissions[submissionIndex].status = 'Scoring in Progress';
         }
 
-        localStorage.setItem('submissions', JSON.stringify(allSubmissions));
+        setData({ ...data, submissions: newSubmissions });
 
         toast({
             title: 'Scores Saved!',
@@ -195,16 +195,19 @@ export default function ScoreSubmissionPage() {
         router.push('/scorer/dashboard');
     };
 
-    const getScorerName = (scorerId: string) => {
+    const getScorerName = (scorerId: string | undefined) => {
         if (!scorerId) return "Unassigned";
         if (scorerId === currentUser?.id) return "Your Score";
-        return allUsers.find(u => u.id === scorerId)?.name || "Scorer";
+        return users.find(u => u.id === scorerId)?.name || "Scorer";
     };
 
     const isTabDisabled = (scoreRecord: ScoreRecord) => {
       const tabOwnerId = scoreRecord.scorerId;
-      if (!tabOwnerId) return false;
-      if (tabOwnerId !== currentUser?.id) return true;
+      if (!tabOwnerId) return false; // Always enable unassigned tabs
+      // Disable if it's assigned to someone else
+      if (tabOwnerId !== currentUser?.id) return true; 
+      // If it's the current user's score, it should be viewable but not editable after submission
+      // This is handled by the `isScored` prop on the ScoreTab
       return false;
     }
     
@@ -234,7 +237,7 @@ export default function ScoreSubmissionPage() {
                     </div>
                     <div>
                     <Label className="text-muted-foreground">Submitted At</Label>
-                    {isClient ? <p>{format(new Date(submission.submittedAt), "PPPp")}</p> : <div className="h-5 w-48 bg-muted animate-pulse rounded" />}
+                    <p>{format(new Date(submission.submittedAt), "PPPp")}</p>
                     </div>
                     <div className="space-y-2 flex flex-col items-start">
                     <Label className="text-muted-foreground">Deliverable</Label>
@@ -288,5 +291,3 @@ export default function ScoreSubmissionPage() {
     </div>
   );
 }
-
-    
