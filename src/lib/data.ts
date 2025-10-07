@@ -36,14 +36,14 @@ export const tasks: Task[] = [
     id: 'task-1',
     title: 'Market Research Analysis',
     description: 'Conduct a thorough market research on the a new emerging technology. Prepare a presentation summarizing your findings. Focus on market size, key players, and potential opportunities.',
-    deadline: new Date(Date.now() + 7 * 24 * 60 * 60 * 1000).toISOString(), // In Progress
+    deadline: '2024-10-22T10:00:00.000Z', // In Progress
     status: 'In Progress',
   },
   {
     id: 'task-2',
     title: 'Competitor SWOT Analysis',
     description: 'Perform a SWOT analysis on our top 3 competitors. The deliverable should be a detailed report with actionable insights.',
-    deadline: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(), // Pending
+    deadline: '2024-10-12T10:00:00.000Z', // Pending
     status: 'Pending',
   },
   {
@@ -51,21 +51,21 @@ export const tasks: Task[] = [
     title: 'Prototype UI/UX Design',
     description: 'Design a high-fidelity prototype for the new mobile app feature. Submit the Figma link for review.',
     linkUrl: 'https://figma.com',
-    deadline: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(), // Completed
+    deadline: '2024-10-01T10:00:00.000Z', // Completed
     status: 'Completed',
   },
     {
     id: 'task-4',
     title: 'Backend API Development',
     description: 'Develop the initial backend API for user authentication. The deliverable should be a link to the public GitHub repository.',
-    deadline: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(), // For 'Submitted'
+    deadline: '2024-10-08T10:00:00.000Z', // For 'Submitted'
     status: 'Completed',
   },
   {
     id: 'task-5',
     title: 'Database Schema Design',
     description: 'Design the database schema for the project. Submit an ERD diagram.',
-    deadline: new Date(Date.now() - 6 * 24 * 60 * 60 * 1000).toISOString(), // For 'Scoring in Progress'
+    deadline: '2024-10-07T10:00:00.000Z', // For 'Scoring in Progress'
     status: 'Completed',
   }
 ];
