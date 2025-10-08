@@ -25,9 +25,9 @@ export default function OperatorUsersPage() {
     <div className="container mx-auto p-4 md:p-6">
       <div className="flex items-center justify-between mb-8">
         <div>
-            <h1 className="text-3xl font-bold mb-2">Users</h1>
+            <h1 className="text-3xl font-bold mb-2">Apprentices</h1>
             <p className="text-muted-foreground">
-            A list of all users in the program.
+            A list of all apprentices in the program.
             </p>
         </div>
       </div>
@@ -43,7 +43,7 @@ export default function OperatorUsersPage() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {allUsers.map((user, index) => (
+            {apprentices.map((user, index) => (
               <TableRow key={user.id}>
                 <TableCell className="font-medium">{index + 1}</TableCell>
                 <TableCell>
@@ -57,7 +57,7 @@ export default function OperatorUsersPage() {
                 </TableCell>
                 <TableCell>{user.email}</TableCell>
                 <TableCell>
-                    <Badge variant={user.role === 'Orchestrator' ? 'default' : user.role === 'Operator' ? 'secondary' : 'outline'}>
+                    <Badge variant='outline'>
                         {user.role}
                     </Badge>
                 </TableCell>
