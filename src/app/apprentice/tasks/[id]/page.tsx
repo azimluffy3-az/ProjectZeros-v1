@@ -5,15 +5,18 @@ import { useEffect, useState } from 'react';
 import TaskSubmissionClient from './task-submission-client';
 import { useData } from '@/hooks/use-data';
 import type { Task, Submission } from '@/lib/types';
+import { useParams } from 'next/navigation';
 
-function TaskSubmissionPageContent({ id }: { id: string }) {
+function TaskSubmissionPageContent() {
+  const params = useParams();
+  const id = Array.isArray(params.id) ? params.id[0] : params.id;
   const { data } = useData();
   const [task, setTask] = useState<Task | null>(null);
   const [taskSubmissions, setTaskSubmissions] = useState<Submission[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (data.tasks.length > 0 || data.submissions.length > 0) {
+    if ((data.tasks.length > 0 || data.submissions.length > 0) && id) {
       const foundTask = data.tasks.find(t => t.id === id);
       setTask(foundTask || null);
       
@@ -35,7 +38,6 @@ function TaskSubmissionPageContent({ id }: { id: string }) {
   return <TaskSubmissionClient task={task} submissions={taskSubmissions} />;
 }
 
-export default function TaskSubmissionPage({ params }: { params: { id: string } }) {
-  const { id } = params;
-  return <TaskSubmissionPageContent id={id} />;
+export default function TaskSubmissionPage() {
+  return <TaskSubmissionPageContent />;
 }
