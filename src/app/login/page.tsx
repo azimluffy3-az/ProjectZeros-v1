@@ -17,6 +17,7 @@ import {
   Award,
   Rocket,
   ArrowRight,
+  Shield,
 } from 'lucide-react';
 import type { Role } from '@/lib/types';
 
@@ -29,6 +30,11 @@ const roles: {
     name: 'Orchestrator',
     icon: Briefcase,
     description: 'Oversee and manage the program.',
+  },
+  {
+    name: 'Operator',
+    icon: Shield,
+    description: 'View submissions and user data.',
   },
   {
     name: 'Apprentice',
