@@ -1,6 +1,7 @@
+
 'use client';
 
-import { announcements, users } from '@/lib/data';
+import { useData } from '@/hooks/use-data';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { FileText, Calendar } from 'lucide-react';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -9,6 +10,9 @@ import { Button } from '@/components/ui/button';
 import { useEffect } from 'react';
 
 export default function ApprenticeAnnouncementsPage() {
+  const { data } = useData();
+  const { announcements, users } = data;
+
   const getAuthor = (authorId: string) => users.find(u => u.id === authorId);
 
   useEffect(() => {
@@ -45,7 +49,7 @@ export default function ApprenticeAnnouncementsPage() {
                 </div>
               </CardHeader>
               <CardContent className="p-4">
-                <p className="text-sm">{announcement.content}</p>
+                <p className="text-sm whitespace-pre-wrap">{announcement.content}</p>
                 {announcement.attachmentUrl && (
                   <Button variant="outline" size="sm" className="mt-4" asChild>
                     <a href={announcement.attachmentUrl} target="_blank" rel="noopener noreferrer">
@@ -58,6 +62,11 @@ export default function ApprenticeAnnouncementsPage() {
             </Card>
           )
         })}
+         {announcements.length === 0 && (
+          <div className="text-center text-muted-foreground py-12">
+            <p>No announcements yet.</p>
+          </div>
+        )}
       </div>
     </div>
   );

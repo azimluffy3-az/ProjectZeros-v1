@@ -1,14 +1,95 @@
+
+'use client';
+
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { Paperclip, Send, FileText, User, Calendar, Trash2 } from 'lucide-react';
-import { announcements, users } from '@/lib/data';
+import { Paperclip, Send, FileText, Calendar, Trash2 } from 'lucide-react';
+import { useData } from '@/hooks/use-data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { format, formatDistanceToNow } from 'date-fns';
+import { formatDistanceToNow } from 'date-fns';
+import { useToast } from '@/hooks/use-toast';
+import type { User, Announcement } from '@/lib/types';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+
 
 export default function AnnouncementsPage() {
+  const { data, setData } = useData();
+  const { users, announcements } = data;
+  const { toast } = useToast();
+
+  const [currentUser, setCurrentUser] = useState<User | null>(null);
+  const [content, setContent] = useState('');
+  const [file, setFile] = useState<File | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const userEmail = localStorage.getItem('userEmail');
+      if (userEmail) {
+        const user = users.find(u => u.email === userEmail);
+        setCurrentUser(user || null);
+      }
+    }
+  }, [users]);
+
+
+  const handleSendAnnouncement = () => {
+    if (!content.trim() || !currentUser) {
+      toast({
+        title: 'Error',
+        description: 'Announcement content cannot be empty.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    let fileUrl: string | undefined;
+    if (file) {
+      fileUrl = URL.createObjectURL(file);
+    }
+    
+    const newAnnouncement: Announcement = {
+      id: `ann-${Date.now()}`,
+      authorId: currentUser.id,
+      content,
+      createdAt: new Date().toISOString(),
+      attachmentUrl: fileUrl,
+    };
+    
+    const updatedAnnouncements = [newAnnouncement, ...announcements];
+    setData({ ...data, announcements: updatedAnnouncements });
+
+    setContent('');
+    setFile(null);
+
+    toast({
+      title: 'Announcement Sent',
+      description: 'Your announcement has been broadcasted.',
+    });
+  };
+
+  const handleDeleteAnnouncement = (announcementId: string) => {
+    const updatedAnnouncements = announcements.filter(ann => ann.id !== announcementId);
+    setData({ ...data, announcements: updatedAnnouncements });
+
+    toast({
+      title: 'Announcement Deleted',
+      description: 'The announcement has been removed.',
+    });
+  };
 
   const getAuthor = (authorId: string) => users.find(u => u.id === authorId);
 
@@ -27,26 +108,32 @@ export default function AnnouncementsPage() {
             <CardHeader>
               <CardTitle>Create Announcement</CardTitle>
               <CardDescription>
-                Your message will be sent to all apprentices, scorers, and operators.
+                Your message will be sent to all apprentices.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form className="space-y-4">
+              <div className="space-y-4">
                 <Textarea
                   placeholder="Type your announcement here..."
                   className="min-h-[150px]"
+                  value={content}
+                  onChange={(e) => setContent(e.target.value)}
                 />
                  <div className="space-y-2">
-                    <Label htmlFor="file" className="flex items-center gap-2 cursor-pointer text-sm font-normal text-muted-foreground">
-                        <Paperclip className="h-4 w-4" />
+                    <Label htmlFor="file" className="text-sm font-normal text-muted-foreground">
                         Attach a file (optional)
                     </Label>
-                    <Input id="file" type="file" className="text-muted-foreground"/>
+                    <Input 
+                      id="file" 
+                      type="file" 
+                      className="text-muted-foreground file:text-foreground"
+                      onChange={(e) => setFile(e.target.files ? e.target.files[0] : null)}
+                    />
                 </div>
-              </form>
+              </div>
             </CardContent>
             <CardFooter>
-              <Button className="w-full">
+              <Button className="w-full" onClick={handleSendAnnouncement}>
                 <Send className="mr-2" />
                 Send Announcement
               </Button>
@@ -75,12 +162,30 @@ export default function AnnouncementsPage() {
                                         </CardDescription>
                                     </div>
                                 </div>
-                                <Button variant="ghost" size="icon" className="text-muted-foreground">
-                                    <Trash2 className="h-4 w-4"/>
-                                </Button>
+                                 <AlertDialog>
+                                    <AlertDialogTrigger asChild>
+                                      <Button variant="ghost" size="icon" className="text-muted-foreground">
+                                          <Trash2 className="h-4 w-4"/>
+                                      </Button>
+                                    </AlertDialogTrigger>
+                                    <AlertDialogContent>
+                                      <AlertDialogHeader>
+                                        <AlertDialogTitle>Are you sure?</AlertDialogTitle>
+                                        <AlertDialogDescription>
+                                          This action cannot be undone. This will permanently delete the announcement.
+                                        </AlertDialogDescription>
+                                      </AlertDialogHeader>
+                                      <AlertDialogFooter>
+                                        <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                        <AlertDialogAction onClick={() => handleDeleteAnnouncement(announcement.id)}>
+                                          Delete
+                                        </AlertDialogAction>
+                                      </AlertDialogFooter>
+                                    </AlertDialogContent>
+                                  </AlertDialog>
                             </CardHeader>
                             <CardContent className="p-4">
-                                <p className="text-sm">{announcement.content}</p>
+                                <p className="text-sm whitespace-pre-wrap">{announcement.content}</p>
                                 {announcement.attachmentUrl && (
                                     <Button variant="outline" size="sm" className="mt-4" asChild>
                                         <a href={announcement.attachmentUrl} target="_blank" rel="noopener noreferrer">

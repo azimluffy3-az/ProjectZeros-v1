@@ -1,3 +1,4 @@
+
 import type { LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -19,7 +20,7 @@ import { LogOut } from 'lucide-react';
 import { Header } from '@/components/dashboard/header';
 import { Logo } from '../logo';
 import { useEffect, useState } from 'react';
-import { announcements } from '@/lib/data';
+import { useData } from '@/hooks/use-data';
 
 interface NavItem {
   href: string;
@@ -36,23 +37,33 @@ interface DashboardLayoutProps {
 export function DashboardLayout({ children, navItems, userRole }: DashboardLayoutProps) {
   const pathname = usePathname();
   const [hasNewAnnouncement, setHasNewAnnouncement] = useState(false);
+  const { data } = useData();
+  const { announcements } = data;
 
   useEffect(() => {
+    if (userRole !== 'Apprentice' || announcements.length === 0) return;
+
     const lastVisited = localStorage.getItem('lastVisitedAnnouncements');
-    if (lastVisited) {
-      const latestAnnouncement = announcements.reduce((latest, current) => {
-        return new Date(current.createdAt) > new Date(latest.createdAt) ? current : latest;
-      });
-      if (new Date(latestAnnouncement.createdAt) > new Date(lastVisited)) {
-        setHasNewAnnouncement(true);
-      }
-    } else {
-      // If never visited, all announcements are new
-      if (announcements.length > 0) {
-        setHasNewAnnouncement(true);
-      }
+    if (!lastVisited) {
+      setHasNewAnnouncement(true);
+      return;
     }
-  }, []);
+
+    const latestAnnouncementDate = announcements
+      .map(a => new Date(a.createdAt))
+      .reduce((latest, current) => (current > latest ? current : latest));
+    
+    if (latestAnnouncementDate > new Date(lastVisited)) {
+      setHasNewAnnouncement(true);
+    } else {
+      setHasNewAnnouncement(false);
+    }
+    
+    if (pathname === '/apprentice/announcements') {
+        setHasNewAnnouncement(false);
+    }
+
+  }, [announcements, userRole, pathname]);
 
   return (
     <SidebarProvider>
