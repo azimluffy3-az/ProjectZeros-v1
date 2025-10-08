@@ -19,7 +19,7 @@ import { PlusCircle, Calendar as CalendarIcon } from "lucide-react"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import { cn } from "@/lib/utils";
-import { format, parse } from "date-fns";
+import { format } from "date-fns";
 import type { Task } from "@/lib/types";
 
 export function CreateTaskForm({ onAddTask }: { onAddTask: (task: Task) => void }) {
@@ -27,30 +27,10 @@ export function CreateTaskForm({ onAddTask }: { onAddTask: (task: Task) => void 
     const [description, setDescription] = useState('');
     const [date, setDate] = useState<Date>();
     const [taskFile, setTaskFile] = useState<File | null>(null);
-    const [inputValue, setInputValue] = useState("");
-    const [isPopoverOpen, setIsPopoverOpen] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
 
     const handleDateSelect = (selectedDate: Date | undefined) => {
         setDate(selectedDate);
-        if (selectedDate) {
-            setInputValue(format(selectedDate, "PPP"));
-        }
-        setIsPopoverOpen(false);
-    };
-
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        setInputValue(e.target.value);
-        try {
-            const parsedDate = parse(e.target.value, "PPP", new Date());
-            if (!isNaN(parsedDate.getTime())) {
-                setDate(parsedDate);
-            } else {
-                setDate(undefined);
-            }
-        } catch (error) {
-            setDate(undefined);
-        }
     };
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -80,7 +60,6 @@ export function CreateTaskForm({ onAddTask }: { onAddTask: (task: Task) => void 
         setTitle('');
         setDescription('');
         setDate(undefined);
-        setInputValue('');
         setTaskFile(null);
         setIsDialogOpen(false);
     };
@@ -119,44 +98,33 @@ export function CreateTaskForm({ onAddTask }: { onAddTask: (task: Task) => void 
                 <Label htmlFor="deadline" className="text-right">
                 Deadline
                 </Label>
-                <div className="col-span-3 relative">
-                    <Input
-                        id="deadline"
-                        type="text"
-                        value={inputValue}
-                        onChange={handleInputChange}
-                        onFocus={() => setIsPopoverOpen(true)}
-                        placeholder="Select or type a date"
-                        className="pr-10"
-                        required
-                    />
-                    <Popover open={isPopoverOpen} onOpenChange={setIsPopoverOpen}>
-                        <PopoverTrigger asChild>
-                            <Button
-                                variant="ghost"
-                                size="icon"
-                                className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8"
-                                aria-label="Pick a date"
-                                type="button"
-                            >
-                                <CalendarIcon className="h-4 w-4" />
-                            </Button>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-0" align="start">
-                            <Calendar
-                                mode="single"
-                                selected={date}
-                                onSelect={handleDateSelect}
-                                disabled={(date) => {
-                                    const today = new Date();
-                                    today.setHours(0, 0, 0, 0);
-                                    return date < today;
-                                }}
-                                initialFocus
-                            />
-                        </PopoverContent>
-                    </Popover>
-                </div>
+                <Popover>
+                    <PopoverTrigger asChild>
+                      <Button
+                        variant={"outline"}
+                        className={cn(
+                          "col-span-3 justify-start text-left font-normal",
+                          !date && "text-muted-foreground"
+                        )}
+                      >
+                        <CalendarIcon className="mr-2 h-4 w-4" />
+                        {date ? format(date, "PPP") : <span>Pick a date</span>}
+                      </Button>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0">
+                      <Calendar
+                        mode="single"
+                        selected={date}
+                        onSelect={setDate}
+                        disabled={(date) => {
+                            const today = new Date();
+                            today.setHours(0, 0, 0, 0);
+                            return date < today;
+                        }}
+                        initialFocus
+                      />
+                    </PopoverContent>
+                </Popover>
             </div>
             <div className="grid grid-cols-4 items-center gap-4">
                 <Label htmlFor="file" className="text-right">
