@@ -147,6 +147,11 @@ export function CreateTaskForm({ onAddTask }: { onAddTask: (task: Task) => void 
                                 mode="single"
                                 selected={date}
                                 onSelect={handleDateSelect}
+                                disabled={(date) => {
+                                    const today = new Date();
+                                    today.setHours(0, 0, 0, 0);
+                                    return date < today;
+                                }}
                                 initialFocus
                             />
                         </PopoverContent>

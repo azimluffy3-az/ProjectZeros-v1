@@ -138,6 +138,11 @@ export function EditTaskForm({ task, children, onEditTask }: { task: Task, child
                                 mode="single"
                                 selected={date}
                                 onSelect={handleDateSelect}
+                                disabled={(date) => {
+                                    const today = new Date();
+                                    today.setHours(0, 0, 0, 0);
+                                    return date < today;
+                                }}
                                 initialFocus
                             />
                         </PopoverContent>
