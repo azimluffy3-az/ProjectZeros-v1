@@ -31,11 +31,6 @@ const roles: {
     description: 'Oversee and manage the program.',
   },
   {
-    name: 'Operator',
-    icon: Users,
-    description: 'Manage submissions and scoring.',
-  },
-  {
     name: 'Apprentice',
     icon: Rocket,
     description: 'Complete tasks and submit work.',
