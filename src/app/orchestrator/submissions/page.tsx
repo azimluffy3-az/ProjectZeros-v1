@@ -15,6 +15,8 @@ import React, { useState, useEffect } from 'react';
 import { useData } from '@/hooks/use-data';
 import { format } from 'date-fns';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
+import { ExternalLink } from "lucide-react";
 
 const SubmissionRow = ({ submission, allTasks }: { submission: Submission, allTasks: Task[] }) => {
     const getTask = (id:string) => allTasks.find(t => t.id === id);
@@ -28,6 +30,16 @@ const SubmissionRow = ({ submission, allTasks }: { submission: Submission, allTa
                 <Badge variant={submission.status === 'Reviewed' ? 'default' : 'secondary'}>
                 {submission.status}
                 </Badge>
+            </TableCell>
+            <TableCell>
+              {(submission.content || submission.fileUrl) && (
+                <Button variant="outline" size="sm" asChild>
+                  <a href={submission.content || submission.fileUrl} target="_blank" rel="noopener noreferrer">
+                    <ExternalLink className="mr-2 h-4 w-4" />
+                    View
+                  </a>
+                </Button>
+              )}
             </TableCell>
         </TableRow>
     )
@@ -87,6 +99,7 @@ export default function OrchestratorSubmissionsPage() {
                                             <TableHead>Task</TableHead>
                                             <TableHead>Submitted At</TableHead>
                                             <TableHead>Status</TableHead>
+                                            <TableHead>View</TableHead>
                                             </TableRow>
                                         </TableHeader>
                                         <TableBody>
