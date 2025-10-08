@@ -11,19 +11,18 @@ export default function TaskSubmissionPage({ params }: { params: { id: string } 
   const [task, setTask] = useState<Task | null>(null);
   const [taskSubmissions, setTaskSubmissions] = useState<Submission[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const { id } = params;
 
   useEffect(() => {
     if (data.tasks.length > 0) {
-      const foundTask = data.tasks.find(t => t.id === id);
+      const foundTask = data.tasks.find(t => t.id === params.id);
       setTask(foundTask || null);
       
-      const foundSubmissions = data.submissions.filter(s => s.taskId === id);
+      const foundSubmissions = data.submissions.filter(s => s.taskId === params.id);
       setTaskSubmissions(foundSubmissions);
       
       setIsLoading(false);
     }
-  }, [data, id]);
+  }, [data, params.id]);
 
   if (isLoading) {
     return <div>Loading task...</div>;
