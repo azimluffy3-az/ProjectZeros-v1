@@ -35,12 +35,10 @@ const SubmissionRow = ({ submission, allTasks }: { submission: Submission, allTa
             </TableCell>
             <TableCell>
               {viewUrl && (
-                <Button variant="outline" size="sm" asChild>
-                  <a href={viewUrl} target="_blank" rel="noopener noreferrer">
-                    <ExternalLink className="mr-2 h-4 w-4" />
-                    View
-                  </a>
-                </Button>
+                <a href={viewUrl} target="_blank" rel="noopener noreferrer" className="text-sm underline hover:text-primary flex items-center gap-1">
+                  {submission.file?.name || viewUrl}
+                  <ExternalLink className="h-3 w-3" />
+                </a>
               )}
             </TableCell>
         </TableRow>
