@@ -25,14 +25,9 @@ const SubmissionRow = ({ submission, allTasks }: { submission: Submission, allTa
     const viewUrl = submission.content || submission.fileUrl;
 
     return (
-        <TableRow key={submission.id}>
+        <TableRow>
             <TableCell>{task?.title}</TableCell>
             <TableCell>{format(new Date(submission.submittedAt), "PPP")}</TableCell>
-            <TableCell>
-                <Badge variant={submission.status === 'Reviewed' ? 'default' : 'secondary'}>
-                {submission.status}
-                </Badge>
-            </TableCell>
             <TableCell>
               {viewUrl && (
                 <a href={viewUrl} target="_blank" rel="noopener noreferrer" className="text-sm underline hover:text-primary flex items-center gap-1">
@@ -98,7 +93,6 @@ export default function OrchestratorSubmissionsPage() {
                                             <TableRow>
                                             <TableHead>Task</TableHead>
                                             <TableHead>Submitted At</TableHead>
-                                            <TableHead>Status</TableHead>
                                             <TableHead>View</TableHead>
                                             </TableRow>
                                         </TableHeader>
