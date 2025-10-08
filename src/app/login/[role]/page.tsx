@@ -24,7 +24,6 @@ import { users } from '@/lib/data';
 const roleMappings: Record<string, Role> = {
   orchestrator: 'Orchestrator',
   operator: 'Operator',
-  scorer: 'Scorer',
   apprentice: 'Apprentice',
 };
 
@@ -70,9 +69,6 @@ export default function RoleLoginPage() {
         break;
       case 'Operator':
         router.push('/operator/dashboard');
-        break;
-      case 'Scorer':
-        router.push('/scorer/dashboard');
         break;
       case 'Apprentice':
         router.push('/apprentice/dashboard');

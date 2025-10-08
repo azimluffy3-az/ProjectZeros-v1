@@ -4,11 +4,6 @@ import type { User, Task, Submission, Announcement, Message } from '@/lib/types'
 export const users: User[] = [
   { id: 'user-1', name: 'Prafulla', email: 'admin@gmail.com', avatar: 'https://picsum.photos/seed/1/100/100', role: 'Orchestrator' },
   { id: 'user-2', name: 'Bob', email: 'operator@gmail.com', avatar: 'https://picsum.photos/seed/2/100/100', role: 'Operator' },
-  { id: 'user-3', name: 'Charlie', email: 'scorer@gmail.com', avatar: 'https://picsum.photos/seed/3/100/100', role: 'Scorer' },
-  { id: 'user-4', name: 'Kishore', email: 'kishore@gmail.com', password: '123456', avatar: 'https://picsum.photos/seed/24/100/100', role: 'Scorer' },
-  { id: 'user-5', name: 'Saran', email: 'saran@gmail.com', password: '123456', avatar: 'https://picsum.photos/seed/25/100/100', role: 'Scorer' },
-  { id: 'user-6', name: 'Sowmiya', email: 'sowmiya@gmail.com', password: '123456', avatar: 'https://picsum.photos/seed/26/100/100', role: 'Scorer' },
-  { id: 'user-7', name: 'Kawya', email: 'kawya@gmail.com', password: '123456', avatar: 'https://picsum.photos/seed/27/100/100', role: 'Scorer' },
   { id: 'emp-1', name: 'David', email: 'apprentice1@gmail.com', avatar: 'https://picsum.photos/seed/4/100/100', role: 'Apprentice' },
   { id: 'emp-2', name: 'Eve', email: 'apprentice2@gmail.com', avatar: 'https://picsum.photos/seed/5/100/100', role: 'Apprentice' },
   { id: 'emp-3', name: 'Krishna Sai', email: 'krishnasai@gmail.com', avatar: 'https://picsum.photos/seed/6/100/100', role: 'Apprentice' },

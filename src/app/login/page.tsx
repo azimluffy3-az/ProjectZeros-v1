@@ -35,7 +35,6 @@ const roles: {
     icon: Users,
     description: 'Manage submissions and scoring.',
   },
-  { name: 'Scorer', icon: Award, description: 'Evaluate submissions.' },
   {
     name: 'Apprentice',
     icon: Rocket,

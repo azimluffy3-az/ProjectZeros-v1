@@ -289,11 +289,6 @@ function RolesSection() {
       description: "Manages the operational aspects, primarily collecting and aggregating scores from the scorers to ensure data integrity."
     },
     {
-      icon: Award,
-      name: "Scorer",
-      description: "Evaluates apprentice submissions based on a comprehensive set of metrics, providing crucial feedback for growth."
-    },
-    {
       icon: Rocket,
       name: "Apprentice Zero",
       description: "The heart of the program. Receives tasks, submits deliverables, and embarks on a journey of accelerated learning and skill development."

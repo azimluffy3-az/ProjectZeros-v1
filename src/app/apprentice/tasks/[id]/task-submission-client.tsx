@@ -58,12 +58,7 @@ export default function TaskSubmissionClient({ task, submissions: initialSubmiss
         submittedAt: new Date().toISOString(),
         content: submissionLink,
         fileUrl: submissionFile ? submissionFile.name : undefined,
-        status: 'Submitted',
-        scores: [
-            { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
-            { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
-            { scorerId: '', score: { depth: 5, relevance: 5, applicability: 5, authenticity: 5, packaging: 5 } },
-        ],
+        status: 'Submitted'
     };
 
     const updatedSubmissions = [...data.submissions, newSubmission];
