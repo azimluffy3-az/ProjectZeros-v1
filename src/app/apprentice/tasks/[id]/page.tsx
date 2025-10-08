@@ -13,7 +13,7 @@ function TaskSubmissionPageContent({ id }: { id: string }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    if (data.tasks.length > 0) {
+    if (data.tasks.length > 0 || data.submissions.length > 0) {
       const foundTask = data.tasks.find(t => t.id === id);
       setTask(foundTask || null);
       
