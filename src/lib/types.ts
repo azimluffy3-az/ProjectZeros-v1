@@ -1,5 +1,5 @@
 
-export type Role = "Orchestrator" | "Operator" | "Scorer" | "Apprentice";
+export type Role = "Orchestrator" | "Operator" | "Apprentice";
 
 export interface User {
   id: string;
@@ -20,19 +20,6 @@ export interface Task {
   status: "Pending" | "In Progress" | "Completed";
 }
 
-export interface Score {
-  depth: number;
-  relevance: number;
-  applicability: number;
-  authenticity: number;
-  packaging: number;
-}
-
-export interface ScoreRecord {
-  scorerId: string;
-  score: Score;
-}
-
 export interface Submission {
   id: string;
   taskId: string;
@@ -40,9 +27,7 @@ export interface Submission {
   submittedAt: string;
   fileUrl?: string;
   content?: string;
-  status: "Submitted" | "Scoring in Progress" | "Scored";
-  scores?: ScoreRecord[];
-  scorerId?: string; // Keep for now for compatibility, can be removed later
+  status: "Submitted" | "Reviewed";
 }
 
 export interface Announcement {
