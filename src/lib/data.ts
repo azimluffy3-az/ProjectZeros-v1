@@ -26,44 +26,7 @@ export const users: User[] = [
   { id: 'emp-20', name: 'Badam Vaishnavi Reddy', email: 'badamvaishnavireddy@gmail.com', avatar: 'https://picsum.photos/seed/23/100/100', role: 'Apprentice' },
 ];
 
-export const tasks: Task[] = [
-  {
-    id: 'task-1',
-    title: 'Market Research Analysis',
-    description: 'Conduct a thorough market research on the a new emerging technology. Prepare a presentation summarizing your findings. Focus on market size, key players, and potential opportunities.',
-    deadline: '2024-10-22T10:00:00.000Z',
-    status: 'In Progress',
-  },
-  {
-    id: 'task-2',
-    title: 'Competitor SWOT Analysis',
-    description: 'Perform a SWOT analysis on our top 3 competitors. The deliverable should be a detailed report with actionable insights.',
-    deadline: '2024-10-12T10:00:00.000Z',
-    status: 'Pending',
-  },
-  {
-    id: 'task-3',
-    title: 'Prototype UI/UX Design',
-    description: 'Design a high-fidelity prototype for the new mobile app feature. Submit the Figma link for review.',
-    linkUrl: 'https://figma.com',
-    deadline: '2024-10-01T10:00:00.000Z',
-    status: 'Completed',
-  },
-    {
-    id: 'task-4',
-    title: 'Backend API Development',
-    description: 'Develop the initial backend API for user authentication. The deliverable should be a link to the public GitHub repository.',
-    deadline: '2024-10-08T10:00:00.000Z',
-    status: 'Completed',
-  },
-  {
-    id: 'task-5',
-    title: 'Database Schema Design',
-    description: 'Design the database schema for the project. Submit an ERD diagram.',
-    deadline: '2024-10-07T10:00:00.000Z',
-    status: 'Completed',
-  }
-];
+export const tasks: Task[] = [];
 
 export const submissions: Submission[] = [];
 
