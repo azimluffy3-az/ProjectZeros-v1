@@ -96,6 +96,18 @@ export default function TaskSubmissionClient({ task, submissions: initialSubmiss
             {isClient ? <span>Deadline: {format(new Date(task.deadline), "PPPp")}</span> : <div className="h-5 w-48 bg-muted animate-pulse rounded" />}
           </div>
 
+          {task.fileUrl && (
+            <div className="space-y-2">
+                <h3 className="font-semibold">Task Attachment</h3>
+                <Button variant="outline" asChild>
+                    <a href={task.fileUrl} target="_blank" rel="noopener noreferrer">
+                        <FileText className="mr-2" />
+                        View Attachment
+                    </a>
+                </Button>
+            </div>
+          )}
+
           {submission ? (
              <Alert variant="default" className="bg-green-50 border-green-200 text-green-800">
                 <CheckCircle className="h-4 w-4 !text-green-600" />

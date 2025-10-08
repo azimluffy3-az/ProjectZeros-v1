@@ -14,6 +14,7 @@ export interface Task {
   id: string;
   title: string;
   description: string;
+  file?: File;
   fileUrl?: string;
   linkUrl?: string;
   deadline: string;

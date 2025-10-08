@@ -26,6 +26,7 @@ export function CreateTaskForm({ onAddTask }: { onAddTask: (task: Task) => void 
     const [title, setTitle] = useState('');
     const [description, setDescription] = useState('');
     const [date, setDate] = useState<Date>();
+    const [taskFile, setTaskFile] = useState<File | null>(null);
     const [inputValue, setInputValue] = useState("");
     const [isPopoverOpen, setIsPopoverOpen] = useState(false);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -58,12 +59,20 @@ export function CreateTaskForm({ onAddTask }: { onAddTask: (task: Task) => void 
             alert('Please fill out all fields.');
             return;
         }
+
+        let fileUrl: string | undefined;
+        if (taskFile) {
+            fileUrl = URL.createObjectURL(taskFile);
+        }
+
         const newTask: Task = {
             id: `task-${Date.now()}`,
             title,
             description,
             deadline: date.toISOString(),
             status: 'In Progress',
+            file: taskFile || undefined,
+            fileUrl: fileUrl,
         };
         onAddTask(newTask);
         
@@ -72,6 +81,7 @@ export function CreateTaskForm({ onAddTask }: { onAddTask: (task: Task) => void 
         setDescription('');
         setDate(undefined);
         setInputValue('');
+        setTaskFile(null);
         setIsDialogOpen(false);
     };
 
@@ -147,7 +157,7 @@ export function CreateTaskForm({ onAddTask }: { onAddTask: (task: Task) => void 
                 <Label htmlFor="file" className="text-right">
                 File
                 </Label>
-                <Input id="file" type="file" className="col-span-3" />
+                <Input id="file" type="file" className="col-span-3" onChange={(e) => setTaskFile(e.target.files ? e.target.files[0] : null)} />
             </div>
             </div>
             <DialogFooter>

@@ -26,6 +26,7 @@ export function EditTaskForm({ task, children, onEditTask }: { task: Task, child
     const [title, setTitle] = useState(task.title);
     const [description, setDescription] = useState(task.description);
     const [date, setDate] = useState<Date | undefined>(new Date(task.deadline));
+    const [taskFile, setTaskFile] = useState<File | null>(task.file || null);
     const [inputValue, setInputValue] = useState(format(new Date(task.deadline), "PPP"));
     const [isPopoverOpen, setIsPopoverOpen] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
@@ -58,11 +59,23 @@ export function EditTaskForm({ task, children, onEditTask }: { task: Task, child
             alert('Please fill out all fields.');
             return;
         }
+
+        let fileUrl: string | undefined = task.fileUrl;
+        // If there's a new file, create a new URL. Revoke the old one if it exists to prevent memory leaks.
+        if (taskFile && taskFile !== task.file) {
+            if(task.fileUrl) {
+                URL.revokeObjectURL(task.fileUrl);
+            }
+            fileUrl = URL.createObjectURL(taskFile);
+        }
+
         const updatedTask: Task = {
             ...task,
             title,
             description,
             deadline: date.toISOString(),
+            file: taskFile || undefined,
+            fileUrl: fileUrl,
         };
         onEditTask(updatedTask);
         setIsOpen(false);
@@ -131,6 +144,13 @@ export function EditTaskForm({ task, children, onEditTask }: { task: Task, child
                     </Popover>
                 </div>
             </div>
+            <div className="grid grid-cols-4 items-center gap-4">
+                <Label htmlFor="file" className="text-right">
+                File
+                </Label>
+                <Input id="file" type="file" className="col-span-3" onChange={(e) => setTaskFile(e.target.files ? e.target.files[0] : null)} />
+            </div>
+            {taskFile && <p className="text-xs text-muted-foreground text-center col-span-4">Current file: {taskFile.name}</p>}
             </div>
             <DialogFooter>
             <Button type="submit">Save Changes</Button>
