@@ -6,7 +6,6 @@ const navItems = [
   { href: '/orchestrator/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/orchestrator/users', label: 'Users', icon: Users },
   { href: '/orchestrator/onboarding', label: 'Onboarding', icon: UserCheck },
-  { href: '/orchestrator/submissions', label: 'Submissions', icon: ClipboardList },
   { href: '/orchestrator/announcements', label: 'Announcements', icon: Megaphone },
   { href: '/orchestrator/discussion', label: 'Discussion', icon: MessageSquare },
 ];
