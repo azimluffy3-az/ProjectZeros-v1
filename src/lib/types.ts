@@ -1,5 +1,5 @@
 
-export type Role = "Orchestrator" | "Operator" | "Apprentice";
+export type Role = "Orchestrator" | "Operator" | "Scorer" | "Apprentice";
 
 export interface User {
   id: string;
