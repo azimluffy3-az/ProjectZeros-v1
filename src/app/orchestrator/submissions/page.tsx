@@ -14,26 +14,14 @@ import { Submission, Task, User } from '@/lib/types';
 import React, { useState, useEffect } from 'react';
 import { useData } from '@/hooks/use-data';
 import { format } from 'date-fns';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
-const SubmissionRow = ({ submission, allUsers, allTasks }: { submission: Submission, allUsers: User[], allTasks: Task[] }) => {
-    const getApprentice = (id: string) => allUsers.find(u => u.id === id);
+const SubmissionRow = ({ submission, allTasks }: { submission: Submission, allTasks: Task[] }) => {
     const getTask = (id:string) => allTasks.find(t => t.id === id);
-
-    const apprentice = getApprentice(submission.apprenticeId);
     const task = getTask(submission.taskId);
 
     return (
-        <React.Fragment>
         <TableRow>
-            <TableCell>
-                <div className="flex items-center gap-2">
-                <Avatar className="h-8 w-8">
-                    <AvatarImage src={apprentice?.avatar} alt={apprentice?.name} />
-                    <AvatarFallback>{apprentice?.name?.charAt(0)}</AvatarFallback>
-                </Avatar>
-                <span className="font-medium">{apprentice?.name}</span>
-                </div>
-            </TableCell>
             <TableCell>{task?.title}</TableCell>
             <TableCell>{format(new Date(submission.submittedAt), "PPP")}</TableCell>
             <TableCell>
@@ -42,32 +30,7 @@ const SubmissionRow = ({ submission, allUsers, allTasks }: { submission: Submiss
                 </Badge>
             </TableCell>
         </TableRow>
-        </React.Fragment>
     )
-}
-
-function SubmissionsTab({ submissions, users, tasks }: { submissions: Submission[], users: User[], tasks: Task[] }) {
-  return (
-    <div className="space-y-4">
-      <div className="rounded-lg border">
-        <Table>
-           <TableHeader>
-            <TableRow>
-              <TableHead>Apprentice</TableHead>
-              <TableHead>Task</TableHead>
-              <TableHead>Submitted At</TableHead>
-              <TableHead>Status</TableHead>
-            </TableRow>
-          </TableHeader>
-          <TableBody>
-            {submissions.map(sub => (
-              <SubmissionRow key={sub.id} submission={sub} allUsers={users} allTasks={tasks} />
-            ))}
-          </TableBody>
-        </Table>
-      </div>
-    </div>
-  )
 }
 
 export default function OrchestratorSubmissionsPage() {
@@ -83,12 +46,65 @@ export default function OrchestratorSubmissionsPage() {
     }
 
     const { submissions = [], users = [], tasks = [] } = data;
+    const apprentices = users.filter(u => u.role === 'Apprentice');
+
+    const submissionsByApprentice = apprentices.map(apprentice => {
+        const apprenticeSubmissions = submissions.filter(s => s.apprenticeId === apprentice.id);
+        return {
+            apprentice,
+            submissions: apprenticeSubmissions
+        }
+    }).filter(item => item.submissions.length > 0);
 
     return (
         <div className="container mx-auto p-4 md:p-6">
-            <h1 className="text-3xl font-bold mb-2">Submissions</h1>
-            <p className="text-muted-foreground mb-8">Review and track all apprentice submissions.</p>
-            <SubmissionsTab submissions={submissions} users={users} tasks={tasks} />
+            <div className="mb-8">
+                <h1 className="text-3xl font-bold mb-2">Submissions</h1>
+                <p className="text-muted-foreground">Review and track all apprentice submissions grouped by user.</p>
+            </div>
+
+            {submissionsByApprentice.length > 0 ? (
+                 <Accordion type="multiple" className="w-full space-y-4">
+                    {submissionsByApprentice.map(({ apprentice, submissions }) => (
+                        <AccordionItem value={apprentice.id} key={apprentice.id} className="border rounded-lg">
+                            <AccordionTrigger className="p-4 hover:no-underline">
+                                <div className="flex items-center gap-3">
+                                    <Avatar className="h-10 w-10 border">
+                                        <AvatarImage src={apprentice.avatar} />
+                                        <AvatarFallback>{apprentice.name.charAt(0)}</AvatarFallback>
+                                    </Avatar>
+                                    <div className="text-left">
+                                        <div className="font-semibold">{apprentice.name}</div>
+                                        <div className="text-sm text-muted-foreground">{submissions.length} submission(s)</div>
+                                    </div>
+                                </div>
+                            </AccordionTrigger>
+                            <AccordionContent className="p-0">
+                                <div className="border-t">
+                                    <Table>
+                                        <TableHeader>
+                                            <TableRow>
+                                            <TableHead>Task</TableHead>
+                                            <TableHead>Submitted At</TableHead>
+                                            <TableHead>Status</TableHead>
+                                            </TableRow>
+                                        </TableHeader>
+                                        <TableBody>
+                                            {submissions.map(sub => (
+                                                <SubmissionRow key={sub.id} submission={sub} allTasks={tasks} />
+                                            ))}
+                                        </TableBody>
+                                    </Table>
+                                </div>
+                            </AccordionContent>
+                        </AccordionItem>
+                    ))}
+                 </Accordion>
+            ) : (
+                 <div className="flex items-center justify-center h-64 border-dashed border-2 rounded-lg">
+                    <p className="text-muted-foreground">No submissions yet.</p>
+                </div>
+            )}
         </div>
     );
 }

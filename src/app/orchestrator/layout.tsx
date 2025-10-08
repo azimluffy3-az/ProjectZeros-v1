@@ -8,6 +8,7 @@ const navItems = [
   { href: '/orchestrator/onboarding', label: 'Onboarding', icon: UserCheck },
   { href: '/orchestrator/announcements', label: 'Announcements', icon: Megaphone },
   { href: '/orchestrator/discussion', label: 'Discussion', icon: MessageSquare },
+  { href: '/orchestrator/submissions', label: 'Submissions', icon: ClipboardList },
 ];
 
 export default function OrchestratorLayout({ children }: { children: React.ReactNode }) {
