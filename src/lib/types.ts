@@ -25,6 +25,7 @@ export interface Submission {
   taskId: string;
   apprenticeId: string;
   submittedAt: string;
+  file?: File;
   fileUrl?: string;
   content?: string;
   status: "Submitted" | "Reviewed";

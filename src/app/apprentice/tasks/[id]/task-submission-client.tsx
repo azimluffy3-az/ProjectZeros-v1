@@ -51,13 +51,19 @@ export default function TaskSubmissionClient({ task, submissions: initialSubmiss
         return;
     }
 
+    let fileUrl: string | undefined;
+    if (submissionFile) {
+      fileUrl = URL.createObjectURL(submissionFile);
+    }
+
     const newSubmission: Submission = {
         id: `sub-${currentUser.id}-${task.id}-${Date.now()}`,
         taskId: task.id,
         apprenticeId: currentUser.id,
         submittedAt: new Date().toISOString(),
         content: submissionLink,
-        fileUrl: submissionFile ? submissionFile.name : undefined,
+        file: submissionFile || undefined,
+        fileUrl: fileUrl,
         status: 'Submitted'
     };
 
@@ -97,7 +103,7 @@ export default function TaskSubmissionClient({ task, submissions: initialSubmiss
                 <AlertDescription>
                   You submitted this task on {isClient ? format(new Date(submission.submittedAt), "PPPp") : '...'}
                   {submission.content && <p className="mt-2">Link: <a href={submission.content} target="_blank" rel="noopener noreferrer" className="underline">{submission.content}</a></p>}
-                  {submission.fileUrl && <p className="mt-2">File: {submission.fileUrl}</p>}
+                  {submission.fileUrl && <p className="mt-2">File: <a href={submission.fileUrl} target="_blank" rel="noopener noreferrer" className="underline">{submission.file?.name}</a></p>}
                 </AlertDescription>
             </Alert>
           ) : (

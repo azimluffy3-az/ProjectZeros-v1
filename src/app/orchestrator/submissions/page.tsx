@@ -21,9 +21,11 @@ import { ExternalLink } from "lucide-react";
 const SubmissionRow = ({ submission, allTasks }: { submission: Submission, allTasks: Task[] }) => {
     const getTask = (id:string) => allTasks.find(t => t.id === id);
     const task = getTask(submission.taskId);
+    
+    const viewUrl = submission.content || submission.fileUrl;
 
     return (
-        <TableRow>
+        <TableRow key={submission.id}>
             <TableCell>{task?.title}</TableCell>
             <TableCell>{format(new Date(submission.submittedAt), "PPP")}</TableCell>
             <TableCell>
@@ -32,9 +34,9 @@ const SubmissionRow = ({ submission, allTasks }: { submission: Submission, allTa
                 </Badge>
             </TableCell>
             <TableCell>
-              {(submission.content || submission.fileUrl) && (
+              {viewUrl && (
                 <Button variant="outline" size="sm" asChild>
-                  <a href={submission.content || submission.fileUrl} target="_blank" rel="noopener noreferrer">
+                  <a href={viewUrl} target="_blank" rel="noopener noreferrer">
                     <ExternalLink className="mr-2 h-4 w-4" />
                     View
                   </a>
@@ -78,7 +80,7 @@ export default function OrchestratorSubmissionsPage() {
             {submissionsByApprentice.length > 0 ? (
                  <Accordion type="multiple" className="w-full space-y-4">
                     {submissionsByApprentice.map(({ apprentice, submissions }) => (
-                        <AccordionItem value={apprentice.id} key={apprentice.id} className="border rounded-lg">
+                        <AccordionItem value={apprentice.id} key={apprentice.id}>
                             <AccordionTrigger className="p-4 hover:no-underline">
                                 <div className="flex items-center gap-3">
                                     <Avatar className="h-10 w-10 border">
