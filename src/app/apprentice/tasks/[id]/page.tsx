@@ -7,6 +7,7 @@ import { useData } from '@/hooks/use-data';
 import type { Task, Submission } from '@/lib/types';
 
 export default function TaskSubmissionPage({ params }: { params: { id: string } }) {
+  const { id } = params;
   const { data } = useData();
   const [task, setTask] = useState<Task | null>(null);
   const [taskSubmissions, setTaskSubmissions] = useState<Submission[]>([]);
@@ -14,15 +15,15 @@ export default function TaskSubmissionPage({ params }: { params: { id: string } 
 
   useEffect(() => {
     if (data.tasks.length > 0) {
-      const foundTask = data.tasks.find(t => t.id === params.id);
+      const foundTask = data.tasks.find(t => t.id === id);
       setTask(foundTask || null);
       
-      const foundSubmissions = data.submissions.filter(s => s.taskId === params.id);
+      const foundSubmissions = data.submissions.filter(s => s.taskId === id);
       setTaskSubmissions(foundSubmissions);
       
       setIsLoading(false);
     }
-  }, [data, params.id]);
+  }, [data, id]);
 
   if (isLoading) {
     return <div>Loading task...</div>;
