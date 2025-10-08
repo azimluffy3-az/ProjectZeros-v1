@@ -33,6 +33,11 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     // This effect runs only once on the client
+    
+    // Force a fresh start for tasks and submissions by clearing them from localStorage
+    localStorage.removeItem('tasks');
+    localStorage.removeItem('submissions');
+
     const initialData = {
       users: JSON.parse(localStorage.getItem('users') || 'null') || initialUsers,
       tasks: JSON.parse(localStorage.getItem('tasks') || 'null') || initialTasks,
