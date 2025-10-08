@@ -6,8 +6,7 @@ import TaskSubmissionClient from './task-submission-client';
 import { useData } from '@/hooks/use-data';
 import type { Task, Submission } from '@/lib/types';
 
-export default function TaskSubmissionPage({ params }: { params: { id: string } }) {
-  const { id } = params;
+function TaskSubmissionPageContent({ id }: { id: string }) {
   const { data } = useData();
   const [task, setTask] = useState<Task | null>(null);
   const [taskSubmissions, setTaskSubmissions] = useState<Submission[]>([]);
@@ -34,4 +33,9 @@ export default function TaskSubmissionPage({ params }: { params: { id: string } 
   }
 
   return <TaskSubmissionClient task={task} submissions={taskSubmissions} />;
+}
+
+export default function TaskSubmissionPage({ params }: { params: { id: string } }) {
+  const { id } = params;
+  return <TaskSubmissionPageContent id={id} />;
 }
