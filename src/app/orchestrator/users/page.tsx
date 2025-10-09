@@ -2,7 +2,7 @@
 'use client';
 
 import { useState } from 'react';
-import { users as initialUsers } from '@/lib/data';
+import { useData } from '@/hooks/use-data';
 import type { User } from '@/lib/types';
 import {
   Table,
@@ -141,17 +141,20 @@ function AddApprenticeForm({ onAdd }: { onAdd: (user: User) => void }) {
 }
 
 export default function OrchestratorUsersPage() {
-  const [allUsers, setAllUsers] = useState<User[]>(initialUsers);
+  const { data, setData } = useData();
+  const { users } = data;
 
   const handleAddApprentice = (newUser: User) => {
-    setAllUsers((prevUsers) => [...prevUsers, newUser]);
+    const updatedUsers = [...users, newUser];
+    setData({ ...data, users: updatedUsers });
   };
 
   const handleRemoveApprentice = (userId: string) => {
-    setAllUsers((prevUsers) => prevUsers.filter((user) => user.id !== userId));
+    const updatedUsers = users.filter((user) => user.id !== userId);
+    setData({ ...data, users: updatedUsers });
   };
   
-  const apprentices = allUsers.filter((user) => user.role === 'Apprentice');
+  const apprentices = users.filter((user) => user.role === 'Apprentice');
 
   return (
     <div className="container mx-auto p-4 md:p-6">

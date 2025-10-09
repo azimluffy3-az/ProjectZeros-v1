@@ -7,7 +7,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useToast } from '@/hooks/use-toast';
 import { UserPlus, Check, X } from 'lucide-react';
-import { users as initialUsers } from '@/lib/data';
+import { useData } from '@/hooks/use-data';
 import type { User } from '@/lib/types';
 
 
@@ -20,15 +20,9 @@ type OnboardedUser = {
 };
 
 export default function OnboardingPage() {
-  const [onboardedUsers, setOnboardedUsers] = useState<OnboardedUser[]>([]);
+  const { data, setData } = useData();
+  const { users, onboardedUsers } = data;
   const { toast } = useToast();
-
-  useEffect(() => {
-    if (typeof window !== 'undefined') {
-      const storedUsers = JSON.parse(localStorage.getItem('onboardedUsers') || '[]');
-      setOnboardedUsers(storedUsers);
-    }
-  }, []);
 
   const approveApprentice = (onboardedUser: OnboardedUser) => {
     const newApprentice: User = {
@@ -40,8 +34,7 @@ export default function OnboardingPage() {
       password: onboardedUser.password || '123456'
     };
     
-    const currentUsers = initialUsers;
-    const userExists = currentUsers.find(u => u.email === newApprentice.email);
+    const userExists = users.find(u => u.email === newApprentice.email);
 
     if (userExists) {
         toast({
@@ -52,11 +45,10 @@ export default function OnboardingPage() {
         return;
     }
 
-    initialUsers.push(newApprentice); 
-    
+    const updatedUsers = [...users, newApprentice];
     const updatedOnboardedUsers = onboardedUsers.filter(u => u.id !== onboardedUser.id);
-    setOnboardedUsers(updatedOnboardedUsers);
-    localStorage.setItem('onboardedUsers', JSON.stringify(updatedOnboardedUsers));
+    
+    setData({ ...data, users: updatedUsers, onboardedUsers: updatedOnboardedUsers });
 
     toast({
       title: 'Apprentice Approved',
@@ -66,8 +58,7 @@ export default function OnboardingPage() {
 
   const rejectApprentice = (onboardedUser: OnboardedUser) => {
     const updatedOnboardedUsers = onboardedUsers.filter(u => u.id !== onboardedUser.id);
-    setOnboardedUsers(updatedOnboardedUsers);
-    localStorage.setItem('onboardedUsers', JSON.stringify(updatedOnboardedUsers));
+    setData({ ...data, onboardedUsers: updatedOnboardedUsers });
 
     toast({
       title: 'Apprentice Rejected',

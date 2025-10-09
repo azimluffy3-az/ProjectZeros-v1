@@ -114,17 +114,17 @@ export default function OrchestratorDashboard() {
   const orchestrator = users.find(u => u.role === 'Orchestrator');
 
   const handleAddTask = (newTask: Task) => {
-    const updatedTasks = [...tasks, newTask];
+    const updatedTasks = [...data.tasks, newTask];
     setData({ ...data, tasks: updatedTasks });
   };
 
   const handleEditTask = (updatedTask: Task) => {
-    const updatedTasks = tasks.map((task) => (task.id === updatedTask.id ? updatedTask : task));
+    const updatedTasks = data.tasks.map((task) => (task.id === updatedTask.id ? updatedTask : task));
     setData({ ...data, tasks: updatedTasks });
   };
 
   const handleDeleteTask = (taskId: string) => {
-    const updatedTasks = tasks.filter((task) => task.id !== taskId);
+    const updatedTasks = data.tasks.filter((task) => task.id !== taskId);
     setData({ ...data, tasks: updatedTasks });
   };
 
