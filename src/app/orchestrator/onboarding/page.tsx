@@ -1,12 +1,11 @@
 
 'use client';
 
-import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { useToast } from '@/hooks/use-toast';
-import { UserPlus, Check, X } from 'lucide-react';
+import { Check, X } from 'lucide-react';
 import { useData } from '@/hooks/use-data';
 import type { User } from '@/lib/types';
 
@@ -31,7 +30,7 @@ export default function OnboardingPage() {
       email: onboardedUser.email,
       avatar: `https://picsum.photos/seed/${onboardedUser.email}/100/100`,
       role: 'Apprentice',
-      password: onboardedUser.password || '123456'
+      password: onboardedUser.password, // Ensure password is carried over
     };
     
     const userExists = users.find(u => u.email === newApprentice.email);
