@@ -7,17 +7,14 @@ import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { DataProvider } from '@/hooks/use-data';
+import { DataProvider, useData } from '@/hooks/use-data';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter' });
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+function AppContent({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [isDashboard, setIsDashboard] = useState(false);
+  const { isInitialized } = useData();
 
   useEffect(() => {
     const theme = localStorage.getItem('theme');
@@ -30,6 +27,23 @@ export default function RootLayout({
     setIsDashboard(dashboardRoutes.some(route => pathname.startsWith(route)));
   }, [pathname]);
 
+  if (!isInitialized) {
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <p>Loading application data...</p>
+      </div>
+    )
+  }
+
+  return <>{children}</>;
+}
+
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html lang="en">
        <head>
@@ -38,9 +52,11 @@ export default function RootLayout({
       </head>
       <body className={`${inter.variable} font-body antialiased`}>
         <DataProvider>
-          {children}
+          <AppContent>
+            {children}
+          </AppContent>
+          <Toaster />
         </DataProvider>
-        <Toaster />
       </body>
     </html>
   );

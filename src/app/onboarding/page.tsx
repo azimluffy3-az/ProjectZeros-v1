@@ -12,10 +12,12 @@ import { Logo } from '@/components/logo';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { Eye, EyeOff } from 'lucide-react';
+import { useData } from '@/hooks/use-data';
 
 export default function OnboardingPage() {
   const router = useRouter();
   const { toast } = useToast();
+  const { data, setData } = useData();
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -39,12 +41,9 @@ export default function OnboardingPage() {
       password,
       onboardedAt: new Date().toISOString(),
     };
-
-    if (typeof window !== 'undefined') {
-      const onboardedUsers = JSON.parse(localStorage.getItem('onboardedUsers') || '[]');
-      onboardedUsers.push(newOnboardedUser);
-      localStorage.setItem('onboardedUsers', JSON.stringify(onboardedUsers));
-    }
+    
+    const updatedOnboardedUsers = [...data.onboardedUsers, newOnboardedUser];
+    setData({ ...data, onboardedUsers: updatedOnboardedUsers });
 
     toast({
       title: 'Onboarding Complete!',
