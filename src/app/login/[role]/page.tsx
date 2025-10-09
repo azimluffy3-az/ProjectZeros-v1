@@ -13,13 +13,13 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Logo } from '@/components/logo';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useRouter, useParams } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Terminal, ArrowLeft, Eye, EyeOff } from 'lucide-react';
 import type { Role } from '@/lib/types';
-import { users } from '@/lib/data';
+import { useData } from '@/hooks/use-data';
 
 const roleMappings: Record<string, Role> = {
   orchestrator: 'Orchestrator',
@@ -35,6 +35,12 @@ export default function RoleLoginPage() {
   const router = useRouter();
   const params = useParams();
   const { toast } = useToast();
+  const { data } = useData();
+  const [isClient, setIsClient] = useState(false);
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   const roleSlug = Array.isArray(params.role) ? params.role[0] : params.role;
   const role = roleMappings[roleSlug] || 'User';
@@ -43,7 +49,7 @@ export default function RoleLoginPage() {
     e.preventDefault();
     setError('');
 
-    const user = users.find(
+    const user = data.users.find(
       (u) => u.role === role && u.email === email
     );
 
@@ -78,6 +84,10 @@ export default function RoleLoginPage() {
         break;
     }
   };
+  
+  if (!isClient) {
+    return null;
+  }
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background p-4">
