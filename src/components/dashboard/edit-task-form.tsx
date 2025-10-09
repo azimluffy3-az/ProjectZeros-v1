@@ -28,6 +28,12 @@ export function EditTaskForm({ task, children, onEditTask }: { task: Task, child
     const [date, setDate] = useState<Date | undefined>(new Date(task.deadline));
     const [taskFile, setTaskFile] = useState<File | null>(task.file || null);
     const [isOpen, setIsOpen] = useState(false);
+    const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+
+    const handleDateSelect = (selectedDate: Date | undefined) => {
+        setDate(selectedDate);
+        setIsCalendarOpen(false);
+    };
     
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -87,7 +93,7 @@ export function EditTaskForm({ task, children, onEditTask }: { task: Task, child
                 <Label htmlFor="deadline" className="text-right">
                 Deadline
                 </Label>
-                 <Popover>
+                 <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
                     <PopoverTrigger asChild>
                       <Button
                         variant={"outline"}
@@ -104,7 +110,7 @@ export function EditTaskForm({ task, children, onEditTask }: { task: Task, child
                       <Calendar
                         mode="single"
                         selected={date}
-                        onSelect={setDate}
+                        onSelect={handleDateSelect}
                         disabled={(date) => {
                             const today = new Date();
                             today.setHours(0, 0, 0, 0);

@@ -28,9 +28,11 @@ export function CreateTaskForm({ onAddTask }: { onAddTask: (task: Task) => void 
     const [date, setDate] = useState<Date>();
     const [taskFile, setTaskFile] = useState<File | null>(null);
     const [isDialogOpen, setIsDialogOpen] = useState(false);
+    const [isCalendarOpen, setIsCalendarOpen] = useState(false);
 
     const handleDateSelect = (selectedDate: Date | undefined) => {
         setDate(selectedDate);
+        setIsCalendarOpen(false);
     };
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -98,7 +100,7 @@ export function CreateTaskForm({ onAddTask }: { onAddTask: (task: Task) => void 
                 <Label htmlFor="deadline" className="text-right">
                 Deadline
                 </Label>
-                <Popover>
+                <Popover open={isCalendarOpen} onOpenChange={setIsCalendarOpen}>
                     <PopoverTrigger asChild>
                       <Button
                         variant={"outline"}
@@ -115,7 +117,7 @@ export function CreateTaskForm({ onAddTask }: { onAddTask: (task: Task) => void 
                       <Calendar
                         mode="single"
                         selected={date}
-                        onSelect={setDate}
+                        onSelect={handleDateSelect}
                         disabled={(date) => {
                             const today = new Date();
                             today.setHours(0, 0, 0, 0);
