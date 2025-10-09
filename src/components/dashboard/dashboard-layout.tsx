@@ -1,4 +1,6 @@
 
+'use client';
+
 import type { LucideIcon } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
@@ -37,10 +39,17 @@ interface DashboardLayoutProps {
 export function DashboardLayout({ children, navItems, userRole }: DashboardLayoutProps) {
   const pathname = usePathname();
   const [hasNewAnnouncement, setHasNewAnnouncement] = useState(false);
-  const { data } = useData();
+  const { data, isInitialized } = useData();
   const { announcements } = data;
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
+    setIsClient(true);
+  }, []);
+
+  useEffect(() => {
+    if (!isClient || !isInitialized) return;
+
     if (userRole !== 'Apprentice' || announcements.length === 0) return;
 
     const lastVisited = localStorage.getItem('lastVisitedAnnouncements');
@@ -63,7 +72,16 @@ export function DashboardLayout({ children, navItems, userRole }: DashboardLayou
         setHasNewAnnouncement(false);
     }
 
-  }, [announcements, userRole, pathname]);
+  }, [announcements, userRole, pathname, isClient, isInitialized]);
+  
+  if (!isClient || !isInitialized) {
+    // Render a placeholder or loading state on the server and during initial client render
+    return (
+      <div className="flex items-center justify-center min-h-screen">
+        <p>Loading...</p>
+      </div>
+    );
+  }
 
   return (
     <SidebarProvider>
